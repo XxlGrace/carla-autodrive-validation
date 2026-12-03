@@ -190,6 +190,8 @@ def main():
         out = row["out_dir"]
         os.makedirs(out, exist_ok=True)
         summary = os.path.join(out, "summary.json")
+        if args.force and os.path.exists(summary):  # force_remove
+            os.remove(summary)
         if not args.force and os.path.exists(summary):
             try:
                 if json.load(open(summary)).get("status") == "final":

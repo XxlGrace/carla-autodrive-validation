@@ -134,6 +134,7 @@ class _V4State:
         self.p_off = None
         self.p_time = None
         self.p_speed = None
+        self.ego_crossed = None
 
     def camera_cb(self, tag):
         def cb(image):
@@ -753,6 +754,26 @@ class PedCollisionTrigger(AtomicBehavior):
         return py_trees.common.Status.RUNNING
 
 
+class EgoCrossed(AtomicBehavior):
+    """SCHED_V1: the ego's front bumper passed the crossing line."""
+
+    def __init__(self, state, ego, crossing_loc, name="EgoCrossed"):
+        super(EgoCrossed, self).__init__(name)
+        self.state = state
+        self.ego = ego
+        self.crossing_loc = crossing_loc
+
+    def update(self):
+        try:
+            loc = CarlaDataProvider.get_location(self.ego)
+        except Exception:
+            return py_trees.common.Status.RUNNING
+        if _flat_dist(loc, self.crossing_loc) - EGO_HALF_LENGTH <= 0.0:
+            self.state.ego_crossed = GameTime.get_time()
+            return py_trees.common.Status.SUCCESS
+        return py_trees.common.Status.RUNNING
+
+
 class GhostPedestrianV4(BasicScenario):
     """Urban roadside-parking ghost pedestrian (map-derived, physics walker)."""
 
@@ -1080,8 +1101,12 @@ class GhostPedestrianV4(BasicScenario):
             wait = py_trees.composites.Parallel(
                 name="WaitEnd",
                 policy=py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
-            wait.add_child(DriveDistance(self.ego_vehicles[0], end_dist,
-                                         name="EgoPassed"))
+            if self.release_mode == "schedule":
+                wait.add_child(EgoCrossed(
+                    self.state, self.ego_vehicles[0], self._crossing_loc))
+            else:
+                wait.add_child(DriveDistance(self.ego_vehicles[0], end_dist,
+                                             name="EgoPassed"))
             wait.add_child(PedCollisionTrigger(self.state))
             wait.add_child(GhostTimeout(
                 20.0 if self.release_mode == "schedule"
