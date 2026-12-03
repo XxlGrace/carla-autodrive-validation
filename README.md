@@ -43,6 +43,12 @@ bash scripts/stop_carla.sh
 
 🧪 VAD 对照（跨版本探索）：同一鬼探头场景换成 VAD-Base，四组因子对照（空道路/仅遮挡车/仅行人/遮挡+行人）定位制动触发源——**VAD 的早刹是为路侧停放的 SUV，不是被遮挡的行人**；控制器保持/滞回只减少脉冲、不改善通过车速与最近距离。20 m 速度匹配下 LEAD 3 次撞 2 次、VAD 0 次。见 [`ghost_pedestrian_vad/`](ghost_pedestrian_vad/)。
 
+🧭 VAD 已迁移到 CARLA 0.9.16（2026-12-04）：py3.10 + torch 2.0.1 + 自带 GNSS/指南针符号修正，
+与 LEAD 同一版本、同一场景闭环；迁移步骤、补丁与验证记录见 [`ghost_pedestrian_vad/MIGRATION_0.9.16.md`](ghost_pedestrian_vad/MIGRATION_0.9.16.md)。
+
+📏 一维不可行域扫描 V1（A 批，进行中）：E1 出现时间差 / E2 行人速度 / E3 自车初速，
+LEAD 与 VAD 各 38 点 × 5 次；时间调度、Tp 标定、批跑与出图脚本在 [`ghost_pedestrian_v1/`](ghost_pedestrian_v1/)。
+
 🎬 v4 演示视频：[碰撞（20 m，被遮挡后撞上）](ghost_pedestrian_v4/demos/demo_collision.mp4) · [安全（40 m）](ghost_pedestrian_v4/demos/demo_safe.mp4) · [Oracle 首次可见即刹](ghost_pedestrian_v4/demos/demo_oracle.mp4) · [仅遮挡车基线](ghost_pedestrian_v4/demos/demo_occluder_only.mp4) · [四格对照](ghost_pedestrian_v4/demos/demo_comparison.mp4)
 
 ## 接口边界

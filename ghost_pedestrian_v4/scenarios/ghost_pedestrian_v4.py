@@ -122,6 +122,18 @@ class _V4State:
         self.last_walker_cmd = None
         self.walker_mode = "unknown"
         self.in_fov_before_release = None
+        # SCHED_V1: time-scheduled release bookkeeping
+        self.t0 = None
+        self.t0_speed = None
+        self.release_plan_time = None
+        self.release_lag = None
+        self.delta_t_target = None
+        self.d0 = None
+        self.vref_cmd = None
+        self.tp_used = None
+        self.p_off = None
+        self.p_time = None
+        self.p_speed = None
 
     def camera_cb(self, tag):
         def cb(image):
@@ -254,6 +266,30 @@ class _V4State:
                                else round(self.min_dist, 3)),
             "min_distance_time_s": self.min_dist_time,
             "release_time_s": self.release_time,
+            "release_plan_time_s": self.release_plan_time,
+            "release_lag_s": (
+                round(self.release_time - self.release_plan_time, 3)
+                if self.release_time is not None
+                and self.release_plan_time is not None else None),
+            "t0_s": self.t0,
+            "speed_at_t0_mps": self.t0_speed,
+            "vref_cmd_mps": self.vref_cmd,
+            "delta_t_target_s": self.delta_t_target,
+            "d0_m": self.d0,
+            "tp_used_s": self.tp_used,
+            "p_off_m": self.p_off,
+            "t_p_s": self.p_time,
+            "p_target_time_s": (
+                round(self.t0 + self.d0 / self.vref_cmd + self.delta_t_target, 3)
+                if self.t0 is not None and self.d0 is not None
+                and self.vref_cmd and self.delta_t_target is not None else None),
+            "p_time_error_s": (
+                round(self.p_time - (self.t0 + self.d0 / self.vref_cmd
+                                     + self.delta_t_target), 3)
+                if self.p_time is not None and self.t0 is not None
+                and self.d0 is not None and self.vref_cmd
+                and self.delta_t_target is not None else None),
+            "walker_speed_at_p_mps": self.p_speed,
             "brake_onset_s": self.brake_onset,
             "brake_onset_after_release_s": (
                 round(self.brake_onset - self.release_time, 3)
@@ -401,6 +437,7 @@ class RecordMetrics(AtomicBehavior):
         self.right = right if right is not None else carla.Vector3D(1, 0, 0)
         self._prev_speed = None
         self._prev_t = None
+        self._prev_wloc = None
 
     def _visibility(self, wloc):
         """Fraction of the pedestrian body hidden from LEAD's front camera.
@@ -480,6 +517,12 @@ class RecordMetrics(AtomicBehavior):
         ego_speed = float(CarlaDataProvider.get_velocity(self.ego))
         ctrl = self.ego.get_control()
         t = GameTime.get_time()
+        prev_t = self._prev_t
+        prev_wloc = self._prev_wloc
+        walker_speed = None
+        if (wloc is not None and prev_wloc is not None
+                and prev_t is not None and t > prev_t):
+            walker_speed = round(_flat_dist(wloc, prev_wloc) / (t - prev_t), 3)
         dist = _flat_dist(eloc, wloc) if wloc else None
         cross_dist = _flat_dist(eloc, self.crossing_loc)
         if (self.state.released
@@ -501,6 +544,14 @@ class RecordMetrics(AtomicBehavior):
         ped_lateral = None if wloc is None else round(
             (wloc.x - self.crossing_loc.x) * self.right.x
             + (wloc.y - self.crossing_loc.y) * self.right.y, 3)
+        self._prev_wloc = wloc
+        if (self.state.released and self.state.p_time is None
+                and ped_lateral is not None and self.state.p_off is not None
+                and ped_lateral <= self.state.p_off):
+            self.state.p_time = t
+            self.state.p_speed = walker_speed
+            _log("P reached t={:.3f} lateral={:.3f} walker_v={}".format(
+                t, ped_lateral, walker_speed))
         ego_front_cross = round(cross_dist - EGO_HALF_LENGTH, 3)
         if (self.state.released and self.state.visible_time is None
                 and wloc is not None and occ is not None and occ < 0.5):
@@ -532,6 +583,7 @@ class RecordMetrics(AtomicBehavior):
             "decel": decel,
             "ped_lateral": ped_lateral,
             "ego_front_cross": ego_front_cross,
+            "walker_speed": walker_speed,
             "walker_cmd": self.state.last_walker_cmd,
             "walker_cmd_n": self.state.walker_cmd_applied,
         })
@@ -637,6 +689,58 @@ class GhostTimeout(AtomicBehavior):
         return py_trees.common.Status.RUNNING
 
 
+class HandoverSpeed(AtomicBehavior):
+    """SCHED_V1: t0 = first scenario tick; inject vref and plan the release."""
+
+    def __init__(self, state, ego, vref, d0, delta_t, tp,
+                 name="HandoverSpeed"):
+        super(HandoverSpeed, self).__init__(name)
+        self.state = state
+        self.ego = ego
+        self.vref = float(vref)
+        self.d0 = float(d0)
+        self.delta_t = float(delta_t)
+        self.tp = float(tp)
+
+    def update(self):
+        if self.state.t0 is None:
+            self.state.t0 = GameTime.get_time()
+            self.state.vref_cmd = self.vref
+            self.state.release_plan_time = (
+                self.state.t0 + self.d0 / self.vref + self.delta_t - self.tp)
+            try:
+                fwd = self.ego.get_transform().get_forward_vector()
+                self.ego.set_target_velocity(carla.Vector3D(
+                    fwd.x * self.vref, fwd.y * self.vref, 0.0))
+            except Exception as exc:
+                _log("handover velocity failed: {}".format(exc))
+            _log("HANDOVER t0={:.3f} vref={:.2f} d0={:.1f} dt={:+.2f} "
+                 "tp={:.3f} plan_release={:.3f}".format(
+                     self.state.t0, self.vref, self.d0, self.delta_t,
+                     self.tp, self.state.release_plan_time))
+            return py_trees.common.Status.RUNNING
+        if self.state.t0_speed is None:
+            self.state.t0_speed = round(
+                float(CarlaDataProvider.get_velocity(self.ego)), 3)
+            _log("HANDOVER speed_at_t0={:.3f}".format(self.state.t0_speed))
+        return py_trees.common.Status.SUCCESS
+
+
+class WaitReleaseTime(AtomicBehavior):
+    """SCHED_V1: hold until the planned sim-clock release time."""
+
+    def __init__(self, state, name="WaitReleaseTime"):
+        super(WaitReleaseTime, self).__init__(name)
+        self.state = state
+
+    def update(self):
+        if self.state.release_plan_time is None:
+            return py_trees.common.Status.RUNNING
+        if GameTime.get_time() >= self.state.release_plan_time:
+            return py_trees.common.Status.SUCCESS
+        return py_trees.common.Status.RUNNING
+
+
 class PedCollisionTrigger(AtomicBehavior):
     def __init__(self, state, name="PedCollisionTrigger"):
         super(PedCollisionTrigger, self).__init__(name)
@@ -660,12 +764,21 @@ class GhostPedestrianV4(BasicScenario):
             return float(p.get(key, default))
 
         self.trigger_distance = gf("trigger_distance", 22.0)
+        self.release_mode = (p.get("release_mode", "") or "distance").strip()
+        self.d0 = gf("d0", 55.0)
+        self.delta_t = gf("delta_t", 0.0)
+        self.vref = gf("vref", 7.5)
+        self.p_off = gf("p_off", 1.75)
         self.walker_speed = gf("walker_speed", 1.5)
         self.crossing_ahead = gf("crossing_ahead", 55.0)
         self.occluder_before = gf("occluder_before", 2.0)
         self.occluder_nose = gf("occluder_nose", 1.2)
         self.walker_start_off = gf("walker_start_off", 4.0)
         self.walker_end_off = gf("walker_end_off", -5.0)
+        _tp = p.get("tp")
+        self.tp = (float(_tp) if _tp not in (None, "")
+                   else (self.walker_start_off - self.p_off)
+                   / max(1e-3, self.walker_speed))
         self.end_after = gf("end_after", 18.0)
         self.walker_enabled = int(gf("walker_enabled", 1)) == 1
         self.occluder_enabled = int(gf("occluder_enabled", 1)) == 1
@@ -690,6 +803,11 @@ class GhostPedestrianV4(BasicScenario):
                               max_frames=self.max_frames,
                               cam_w=self.cam_w, cam_h=self.cam_h)
         self.state.oracle_mode = self.oracle_mode or None
+        self.state.p_off = self.p_off
+        self.state.d0 = self.d0
+        self.state.delta_t_target = self.delta_t
+        self.state.vref_cmd = self.vref
+        self.state.tp_used = self.tp
         self._trigger_location = config.trigger_points[0].location
         self._wmap = CarlaDataProvider.get_map()
         self._walker = None
@@ -930,16 +1048,31 @@ class GhostPedestrianV4(BasicScenario):
             self.state, self.ego_vehicles[0], self._walker, self._camera,
             self._occluder, self._crossing_loc, self._crossing_right))
         seq = py_trees.composites.Sequence(name="GhostSequence")
-        seq.add_child(InTriggerDistanceToLocation(
-            self.ego_vehicles[0], self._crossing_loc, self.trigger_distance))
         end_dist = self.crossing_ahead + self.end_after
-        if self.walker_enabled:
+        if self.release_mode == "schedule" and self.walker_enabled:
+            seq.add_child(HandoverSpeed(
+                self.state, self.ego_vehicles[0], self.vref, self.d0,
+                self.delta_t, self.tp))
+            seq.add_child(WaitReleaseTime(self.state))
             seq.add_child(ReleasePedestrian(
                 self.state, self.ego_vehicles[0], self._walker,
                 self._crossing_loc, self.walker_speed))
+        else:
+            seq.add_child(InTriggerDistanceToLocation(
+                self.ego_vehicles[0], self._crossing_loc,
+                self.trigger_distance))
+            if self.walker_enabled:
+                seq.add_child(ReleasePedestrian(
+                    self.state, self.ego_vehicles[0], self._walker,
+                    self._crossing_loc, self.walker_speed))
+        if self.walker_enabled:
+            # SCHED_V1: in schedule mode the run must not end when the walker
+            # finishes; the ego still has to pass the crossing (or time out).
+            _policy = (py_trees.common.ParallelPolicy.SUCCESS_ON_ALL
+                       if self.release_mode == "schedule"
+                       else py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
             move = py_trees.composites.Parallel(
-                name="CrossAndPass",
-                policy=py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
+                name="CrossAndPass", policy=_policy)
             move.add_child(WalkerControlBehavior(
                 self.state, self._walker, self._walker_start,
                 self._walker_end, self.walker_speed,
@@ -950,7 +1083,9 @@ class GhostPedestrianV4(BasicScenario):
             wait.add_child(DriveDistance(self.ego_vehicles[0], end_dist,
                                          name="EgoPassed"))
             wait.add_child(PedCollisionTrigger(self.state))
-            wait.add_child(GhostTimeout(max(14.0, 10.0 + 0.5)))
+            wait.add_child(GhostTimeout(
+                20.0 if self.release_mode == "schedule"
+                else max(14.0, 10.0 + 0.5)))
             move.add_child(wait)
             seq.add_child(move)
             seq.add_child(ActorDestroy(self._walker, name="DestroyWalker"))

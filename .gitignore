@@ -30,3 +30,11 @@ carla-runs/
 .vscode/
 .idea/
 .DS_Store
+
+# V1 one-dimensional sweep: results are small and tracked deliberately
+!ghost_pedestrian_v1/results/
+!ghost_pedestrian_v1/results/*.csv
+!ghost_pedestrian_v1/results/*.md
+!ghost_pedestrian_v1/results/figures/
+!ghost_pedestrian_v1/results/figures/*.png
+!ghost_pedestrian_v1/results/figures/*.pdf
