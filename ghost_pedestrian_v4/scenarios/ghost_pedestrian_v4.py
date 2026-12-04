@@ -351,8 +351,9 @@ class WalkerControlBehavior(AtomicBehavior):
     """Drives the pedestrian with carla.WalkerControl (physics enabled)."""
 
     def __init__(self, state, walker, start, end, speed, walk_yaw=None,
-                 name="WalkerControlBehavior"):
+                 never_succeed=False, name="WalkerControlBehavior"):
         super(WalkerControlBehavior, self).__init__(name)
+        self.never_succeed = never_succeed
         self.state = state
         self.walker = walker
         self.start = start
@@ -387,6 +388,8 @@ class WalkerControlBehavior(AtomicBehavior):
         if _flat_dist(loc, self.end) < 0.6:
             if not self._fallback and self.state.walker_mode == "unknown":
                 self.state.walker_mode = "physics"
+            if self.never_succeed:
+                return py_trees.common.Status.RUNNING
             return py_trees.common.Status.SUCCESS
         # Verify that physics actually moves the walker; if not, fall back to
         # a deterministic path so the scenario remains reproducible.
@@ -754,31 +757,6 @@ class PedCollisionTrigger(AtomicBehavior):
         return py_trees.common.Status.RUNNING
 
 
-class WalkerForever(AtomicBehavior):
-    """SCHED_V1: tick the walker control but never report SUCCESS.
-
-    In schedule mode the run ends on ego-crossing / collision / window, never
-    because the walker reached its end (which can stall on some assets).
-    """
-
-    def __init__(self, child, name="WalkerForever"):
-        super(WalkerForever, self).__init__(name)
-        self.child = child
-
-    def initialise(self):
-        try:
-            self.child.initialise()
-        except Exception:
-            pass
-
-    def update(self):
-        try:
-            self.child.tick()
-        except Exception:
-            pass
-        return py_trees.common.Status.RUNNING
-
-
 class EgoCrossed(AtomicBehavior):
     """SCHED_V1: the ego's front bumper passed the crossing line."""
 
@@ -1117,13 +1095,11 @@ class GhostPedestrianV4(BasicScenario):
             move = py_trees.composites.Parallel(
                 name="CrossAndPass",
                 policy=py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
-            _walker_behavior = WalkerControlBehavior(
+            move.add_child(WalkerControlBehavior(
                 self.state, self._walker, self._walker_start,
                 self._walker_end, self.walker_speed,
-                walk_yaw=self._walker_walk_yaw)
-            move.add_child(WalkerForever(_walker_behavior)
-                           if self.release_mode == "schedule"
-                           else _walker_behavior)
+                walk_yaw=self._walker_walk_yaw,
+                never_succeed=(self.release_mode == "schedule")))
             wait = py_trees.composites.Parallel(
                 name="WaitEnd",
                 policy=py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)

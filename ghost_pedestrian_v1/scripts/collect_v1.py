@@ -8,7 +8,8 @@ import os
 FIELDS = [
     "model", "carla_version", "run_id", "seed", "variable", "target_value",
     "d0", "vref_cmd", "vp", "delta_t_target", "tp",
-    "t0_s", "speed_at_t0_mps", "release_time_s", "release_plan_time_s",
+    "t0_s", "speed_at_t0_mps", "v0_error", "release_time_s",
+    "release_plan_time_s",
     "release_lag_s", "actual_trigger_distance_m", "t_p_s",
     "p_time_error_s", "walker_speed_at_p_mps",
     "collision_pedestrian", "collision_other", "collision_speed",
@@ -96,6 +97,9 @@ def main():
             "vref_cmd": d.get("vref_cmd_mps", ""),
             "t0_s": d.get("t0_s", ""),
             "speed_at_t0_mps": d.get("speed_at_t0_mps", ""),
+            "v0_error": (round(d["speed_at_t0_mps"] - d["vref_cmd_mps"], 3)
+                         if d.get("speed_at_t0_mps") is not None
+                         and d.get("vref_cmd_mps") else ""),
             "release_time_s": d.get("release_time_s", ""),
             "release_plan_time_s": d.get("release_plan_time_s", ""),
             "release_lag_s": d.get("release_lag_s", ""),
@@ -124,11 +128,9 @@ def main():
         perr = d.get("p_time_error_s")
         if perr is not None and abs(perr) > 0.10:
             reasons.append("p_time_error")
-        vdev = None
-        if d.get("speed_at_t0_mps") is not None and d.get("vref_cmd_mps"):
-            vdev = abs(d["speed_at_t0_mps"] - d["vref_cmd_mps"])
-            if vdev > 0.60:
-                reasons.append("v0_dev")
+        # The measured t0 speed error is recorded (v0_error) but is not a
+        # validity gate: a model damping the injected v_ref on the first tick
+        # is model behaviour, not a scheduling error.
         if (d.get("num_records") or 0) < 60:
             reasons.append("short_run")
         rec["valid"] = int(not reasons)
