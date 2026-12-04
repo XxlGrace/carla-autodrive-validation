@@ -47,7 +47,7 @@ bash scripts/stop_carla.sh
 与 LEAD 同一版本、同一场景闭环；迁移步骤、补丁与验证记录见 [`ghost_pedestrian_vad/MIGRATION_0.9.16.md`](ghost_pedestrian_vad/MIGRATION_0.9.16.md)。
 
 📏 一维不可行域扫描 V1（A 批完成，2026-12-04）：E1 出现时间差 / E2 行人速度 / E3 自车初速，
-LEAD 与 VAD 各 38 点 × 5 次；时间调度、Tp 标定、批跑与出图脚本在 [`ghost_pedestrian_v1/`](ghost_pedestrian_v1/)。
+LEAD 与 VAD 各 38 点 × 5 次；时间调度、Tp 标定、批跑与出图脚本在 [`ghost_pedestrian_v1/`](ghost_pedestrian_v1/)，完整报告见 [`docs/EXPERIMENT_V1_REPORT.md`](docs/EXPERIMENT_V1_REPORT.md)。
 
 🎬 v4 演示视频：[碰撞（20 m，被遮挡后撞上）](ghost_pedestrian_v4/demos/demo_collision.mp4) · [安全（40 m）](ghost_pedestrian_v4/demos/demo_safe.mp4) · [Oracle 首次可见即刹](ghost_pedestrian_v4/demos/demo_oracle.mp4) · [仅遮挡车基线](ghost_pedestrian_v4/demos/demo_occluder_only.mp4) · [四格对照](ghost_pedestrian_v4/demos/demo_comparison.mp4)
 

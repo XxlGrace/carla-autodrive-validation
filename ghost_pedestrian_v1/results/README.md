@@ -1,5 +1,7 @@
 # V1 A 批结果（完成）
 
+> 完整报告（方法、实现要点、全部表格与结论）：[`../../docs/EXPERIMENT_V1_REPORT.md`](../../docs/EXPERIMENT_V1_REPORT.md)
+
 2026-12-04。LEAD（TransFuser）与 VAD-Base 在 **CARLA 0.9.16** 上各跑完 190 条
 （E1 17 点 / E2 11 点 / E3 10 点 × 5 seeds）。
 
