@@ -37,7 +37,7 @@ def log(msg):
 
 
 def carla_down():
-    subprocess.run(["bash", ROOT + "/v4_kill_carla.sh", PORT],
+    subprocess.run(["bash", ROOT + "/v4_kill_carla_port.sh", PORT],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -167,7 +167,8 @@ def run_vad(row, timeout):
            "--debug-checkpoint", os.path.join(row["out_dir"], "live.txt"),
            "--agent", ZOO + "/team_code/vad_b2d_agent.py",
            "--agent-config", "%s+%s+%s" % (VAD_CFG, VAD_CKPT, row["run_id"]),
-           "--port", PORT, "--debug", "0"]
+           "--port", PORT, "--traffic-manager-port", TM_PORT,
+           "--debug", "0"]
     return cmd, VAD_DIR, env
 
 
@@ -179,8 +180,13 @@ def main():
     ap.add_argument("--timeout", type=float, default=480.0)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--no-restart", action="store_true")
+    ap.add_argument("--port", default="2000")
+    ap.add_argument("--tm-port", default="9100")
     args = ap.parse_args()
 
+    global PORT, TM_PORT
+    PORT = str(args.port)
+    TM_PORT = str(args.tm_port)
     rows = list(csv.DictReader(open(args.manifest)))
     log("manifest %s: %d rows" % (args.manifest, len(rows)))
     done = 0
