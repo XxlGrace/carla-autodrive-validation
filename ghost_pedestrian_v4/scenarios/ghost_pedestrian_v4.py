@@ -754,6 +754,31 @@ class PedCollisionTrigger(AtomicBehavior):
         return py_trees.common.Status.RUNNING
 
 
+class WalkerForever(AtomicBehavior):
+    """SCHED_V1: tick the walker control but never report SUCCESS.
+
+    In schedule mode the run ends on ego-crossing / collision / window, never
+    because the walker reached its end (which can stall on some assets).
+    """
+
+    def __init__(self, child, name="WalkerForever"):
+        super(WalkerForever, self).__init__(name)
+        self.child = child
+
+    def initialise(self):
+        try:
+            self.child.initialise()
+        except Exception:
+            pass
+
+    def update(self):
+        try:
+            self.child.tick()
+        except Exception:
+            pass
+        return py_trees.common.Status.RUNNING
+
+
 class EgoCrossed(AtomicBehavior):
     """SCHED_V1: the ego's front bumper passed the crossing line."""
 
@@ -1089,15 +1114,16 @@ class GhostPedestrianV4(BasicScenario):
         if self.walker_enabled:
             # SCHED_V1: in schedule mode the run must not end when the walker
             # finishes; the ego still has to pass the crossing (or time out).
-            _policy = (py_trees.common.ParallelPolicy.SUCCESS_ON_ALL
-                       if self.release_mode == "schedule"
-                       else py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
             move = py_trees.composites.Parallel(
-                name="CrossAndPass", policy=_policy)
-            move.add_child(WalkerControlBehavior(
+                name="CrossAndPass",
+                policy=py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
+            _walker_behavior = WalkerControlBehavior(
                 self.state, self._walker, self._walker_start,
                 self._walker_end, self.walker_speed,
-                walk_yaw=self._walker_walk_yaw))
+                walk_yaw=self._walker_walk_yaw)
+            move.add_child(WalkerForever(_walker_behavior)
+                           if self.release_mode == "schedule"
+                           else _walker_behavior)
             wait = py_trees.composites.Parallel(
                 name="WaitEnd",
                 policy=py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
@@ -1109,7 +1135,7 @@ class GhostPedestrianV4(BasicScenario):
                                              name="EgoPassed"))
             wait.add_child(PedCollisionTrigger(self.state))
             wait.add_child(GhostTimeout(
-                20.0 if self.release_mode == "schedule"
+                15.0 if self.release_mode == "schedule"
                 else max(14.0, 10.0 + 0.5)))
             move.add_child(wait)
             seq.add_child(move)
