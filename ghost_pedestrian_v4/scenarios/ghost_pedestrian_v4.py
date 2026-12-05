@@ -46,6 +46,39 @@ from srunner.scenarios.basic_scenario import BasicScenario
 GP_TAG = "GP4"
 LANE_HALFWIDTH = 1.2   # ego half-width + pedestrian radius
 EGO_HALF_LENGTH = 2.45
+CLEAR_MARGIN_M = 1.0  # V1_1: rear bumper must pass the line by this much
+
+
+def _seed_everything():  # V1_1
+    import os
+    seed = os.environ.get("V1_SEED")
+    if seed is None:
+        return
+    seed = int(seed)
+    import random as _random
+    _random.seed(seed)
+    try:
+        import numpy as _np
+        _np.random.seed(seed)
+    except Exception:
+        pass
+    try:
+        import torch as _torch
+        _torch.manual_seed(seed)
+        if _torch.cuda.is_available():
+            _torch.cuda.manual_seed_all(seed)
+        _torch.backends.cudnn.benchmark = False
+        _torch.backends.cudnn.deterministic = True
+        if os.environ.get("V1_STRICT_DET") == "1":
+            try:
+                _torch.use_deterministic_algorithms(True, warn_only=True)
+            except Exception:
+                pass
+    except Exception:
+        pass
+
+
+_seed_everything()
 
 # LEAD's front camera (sensor rig: rgb_2 at (0.25, 0, 2.25), 384x384, fov 60).
 # The occlusion / observability check uses this pose, not the demo camera, so
@@ -135,6 +168,11 @@ class _V4State:
         self.p_time = None
         self.p_speed = None
         self.ego_crossed = None
+        self.ego_cleared_time = None
+        self.ped_cleared_time = None
+        self.termination_reason = None
+        self.termination_time = None
+        self.window_s = None
 
     def camera_cb(self, tag):
         def cb(image):
@@ -156,8 +194,12 @@ class _V4State:
 
     def collision_cb(self, event):
         other = event.other_actor.type_id if event.other_actor else "unknown"
-        self.collisions.append({"t": round(GameTime.get_time(), 3),
-                                "other": other})
+        imp = event.normal_impulse
+        self.collisions.append({
+            "t": round(GameTime.get_time(), 3),
+            "other": other,
+            "impulse": round((imp.x ** 2 + imp.y ** 2 + imp.z ** 2) ** 0.5, 3),
+        })
 
     def append_record(self, record):
         if self.dumped:
@@ -224,8 +266,32 @@ class _V4State:
                 m["required_stop_dist_m"] = round(req, 2)
                 m["physical_margin_m"] = round(
                     m["available_dist_at_release_m"] - req, 2)
+        ped_hit = any("walker" in c["other"] for c in self.collisions)
+        other_hit = any("walker" not in c["other"] for c in self.collisions)
+        if ped_hit:
+            self.termination_reason = "pedestrian_collision"
+        elif other_hit:
+            self.termination_reason = "other_collision"
+        elif self.ego_cleared_time is not None:
+            self.termination_reason = "safe_pass"
+        elif self.release_time is None:
+            self.termination_reason = "technical_error"
+        else:
+            self.termination_reason = "scenario_timeout"
+        self.termination_time = GameTime.get_time()
         summary = {
             "status": "final",
+            "termination_reason": self.termination_reason,
+            "termination_time_s": (
+                round(self.termination_time, 3)
+                if self.termination_time is not None else None),
+            "ego_cleared_time_s": (
+                round(self.ego_cleared_time, 3)
+                if self.ego_cleared_time is not None else None),
+            "ped_cleared_time_s": (
+                round(self.ped_cleared_time, 3)
+                if self.ped_cleared_time is not None else None),
+            "window_s": self.window_s,
             "town": self.geom.get("town"),
             "trigger_distance_m": self.trigger_distance,
             "actual_trigger_distance_m": self.actual_trigger_distance_m,
@@ -388,6 +454,8 @@ class WalkerControlBehavior(AtomicBehavior):
         if _flat_dist(loc, self.end) < 0.6:
             if not self._fallback and self.state.walker_mode == "unknown":
                 self.state.walker_mode = "physics"
+            if self.state.ped_cleared_time is None:
+                self.state.ped_cleared_time = GameTime.get_time()
             if self.never_succeed:
                 return py_trees.common.Status.RUNNING
             return py_trees.common.Status.SUCCESS
@@ -757,11 +825,11 @@ class PedCollisionTrigger(AtomicBehavior):
         return py_trees.common.Status.RUNNING
 
 
-class EgoCrossed(AtomicBehavior):
-    """SCHED_V1: the ego's front bumper passed the crossing line."""
+class EgoCleared(AtomicBehavior):
+    """V1_1: the ego's REAR bumper left the conflict zone by CLEAR_MARGIN_M."""
 
-    def __init__(self, state, ego, crossing_loc, name="EgoCrossed"):
-        super(EgoCrossed, self).__init__(name)
+    def __init__(self, state, ego, crossing_loc, name="EgoCleared"):
+        super(EgoCleared, self).__init__(name)
         self.state = state
         self.ego = ego
         self.crossing_loc = crossing_loc
@@ -771,8 +839,16 @@ class EgoCrossed(AtomicBehavior):
             loc = CarlaDataProvider.get_location(self.ego)
         except Exception:
             return py_trees.common.Status.RUNNING
-        if _flat_dist(loc, self.crossing_loc) - EGO_HALF_LENGTH <= 0.0:
-            self.state.ego_crossed = GameTime.get_time()
+        # V1_1b: the road/crossing direction, NOT the ego heading.  The ego
+        # can yaw while manoeuvring; projecting on its own forward axis made
+        # the clearance flip sign and ended runs before the ego arrived.
+        yaw = math.radians(self.state.geom.get("crossing_yaw", 0.0))
+        s = ((loc.x - self.crossing_loc.x) * math.cos(yaw)
+             + (loc.y - self.crossing_loc.y) * math.sin(yaw))
+        if s - EGO_HALF_LENGTH >= CLEAR_MARGIN_M:
+            self.state.ego_cleared_time = GameTime.get_time()
+            _log("EGO CLEARED t={:.3f} s={:.2f} m".format(
+                self.state.ego_cleared_time, s))
             return py_trees.common.Status.SUCCESS
         return py_trees.common.Status.RUNNING
 
@@ -832,6 +908,7 @@ class GhostPedestrianV4(BasicScenario):
         self.state.delta_t_target = self.delta_t
         self.state.vref_cmd = self.vref
         self.state.tp_used = self.tp
+        self.state.window_s = 20.0
         self._trigger_location = config.trigger_points[0].location
         self._wmap = CarlaDataProvider.get_map()
         self._walker = None
@@ -949,7 +1026,9 @@ class GhostPedestrianV4(BasicScenario):
         # Pedestrian: find a free spawn behind the occluder on the far side.
         world = CarlaDataProvider.get_world()
         if self.walker_enabled:
-            walker_bp = bp_lib.filter("walker.pedestrian.*")[0]
+            _walkers = bp_lib.filter("walker.pedestrian.*")
+            walker_bp = (_walkers[self.seed % len(_walkers)] if _walkers
+                         else bp_lib.filter("walker.*")[0])
             walker_bp.set_attribute("role_name", "gp4_walker")
             ground = cross_tf.location.z
             chosen = None
@@ -1104,14 +1183,14 @@ class GhostPedestrianV4(BasicScenario):
                 name="WaitEnd",
                 policy=py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
             if self.release_mode == "schedule":
-                wait.add_child(EgoCrossed(
+                wait.add_child(EgoCleared(
                     self.state, self.ego_vehicles[0], self._crossing_loc))
             else:
                 wait.add_child(DriveDistance(self.ego_vehicles[0], end_dist,
                                              name="EgoPassed"))
             wait.add_child(PedCollisionTrigger(self.state))
             wait.add_child(GhostTimeout(
-                15.0 if self.release_mode == "schedule"
+                20.0 if self.release_mode == "schedule"
                 else max(14.0, 10.0 + 0.5)))
             move.add_child(wait)
             seq.add_child(move)

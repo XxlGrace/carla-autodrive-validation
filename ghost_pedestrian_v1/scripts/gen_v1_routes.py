@@ -105,6 +105,7 @@ def main():
     ap.add_argument("--carla-version", default="")
     ap.add_argument("--exps", default="e1,e2,e3")
     ap.add_argument("--seeds", default="0,1,2,3,4")
+    ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--tp-table", default="")
     ap.add_argument("--dt-star", type=float, default=DT_STAR)
     args = ap.parse_args()
@@ -136,12 +137,15 @@ def main():
         variable, values = grid(exp)
         for value in values:
             for seed in seeds:
+              for repeat in range(args.repeats):
                 vp = value if variable == "vp" else 1.5
                 vref = value if variable == "vref" else 7.5
                 dt = value if variable == "delta_t" else args.dt_star
                 tp = tp_table[round(vp, 2)]
                 short = {"delta_t": "dt", "vp": "vp", "vref": "vr"}[variable]
-                run_id = "%s_%s%s_s%d" % (exp, short, tag_num(value), seed)
+                suffix = "_r%d" % repeat if args.repeats > 1 else ""
+                run_id = "%s_%s%s_s%d%s" % (exp, short, tag_num(value),
+                                            seed, suffix)
                 out_dir = os.path.join(runs_dir, run_id)
                 name = "GP4_v1_%s" % run_id
                 xml = build_xml(name, out_dir, vp, dt, vref, tp, seed)
@@ -154,6 +158,7 @@ def main():
                     "carla_version": carla_version,
                     "run_id": run_id,
                     "seed": seed,
+                    "repeat": repeat,
                     "variable": variable,
                     "target_value": "%.3f" % value,
                     "d0": "%.1f" % D0,

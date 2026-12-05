@@ -4,7 +4,7 @@
 Resumable: a run whose summary.json is final is skipped.
 
 Usage:
-  run_v1.py --manifest /root/autodl-tmp/v1_runs/lead/manifest_lead.csv
+  run_v1.py --manifest /home/lab2439/Work/XXL/v1_runs/lead/manifest_lead.csv
   run_v1.py --manifest ... --limit 3 --only e1_dtm1p00_s0
 """
 import argparse
@@ -17,13 +17,13 @@ import subprocess
 import sys
 import time
 
-ROOT = "/root/autodl-tmp"
+ROOT = "/home/lab2439/Work/XXL"
 CARLA_ROOT = ROOT + "/CARLA_0.9.16"
-LEAD_DIR = ROOT + "/third_party/lead"
+LEAD_DIR = ROOT + "/code/lead"
 LEAD_PY = ROOT + "/envs/lead/bin/python"
-VAD_PY = ROOT + "/envs/vad-b2d-310/bin/python"
-VAD_DIR = ROOT + "/third_party/bench2drive"
-ZOO = ROOT + "/third_party/Bench2DriveZoo"
+VAD_PY = ROOT + "/envs/vad/vad-b2d-310/bin/python"
+VAD_DIR = ROOT + "/code/bench2drive"
+ZOO = ROOT + "/code/Bench2DriveZoo"
 VAD_CFG = ZOO + "/adzoo/vad/configs/VAD/VAD_base_e2e_b2d.py"
 VAD_CKPT = VAD_DIR + "/ckpts/vad_b2d_base.pth"
 
@@ -117,7 +117,7 @@ def base_env():
         "LEADERBOARD_ROOT": VAD_DIR + "/leaderboard",
         "PYTHONPATH": ":".join([
             CARLA_ROOT + "/PythonAPI/carla",
-            ROOT + "/third_party",
+            ROOT + "/code",
             ZOO,
             VAD_DIR,
             VAD_DIR + "/leaderboard",
@@ -143,17 +143,22 @@ def clean_env():
 def run_lead(row, timeout):
     env = clean_env()
     env.update({"NUMBA_NUM_THREADS": "16", "OMP_NUM_THREADS": "16"})
+    seed = str(row.get("seed", "0") or "0")
+    env["V1_SEED"] = seed
     cmd = [LEAD_PY, "-m", "lead",
            "--checkpoint", LEAD_DIR + "/checkpoints/transfuser",
            "--routes", row["route_xml"],
            "--port", PORT, "--traffic-manager-port", TM_PORT,
+           "--traffic-manager-seed", seed,
            "--timeout", "300"]
     return cmd, LEAD_DIR, env
 
 
 def run_vad(row, timeout):
     env = base_env()
+    seed = str(row.get("seed", "0") or "0")
     env.update({
+        "V1_SEED": seed,
         "VAD_EXTERNAL_CARLA": "1",
         "IS_BENCH2DRIVE": "1",
         "VAD_COMPASS_0916": "1",
@@ -168,6 +173,7 @@ def run_vad(row, timeout):
            "--agent", ZOO + "/team_code/vad_b2d_agent.py",
            "--agent-config", "%s+%s+%s" % (VAD_CFG, VAD_CKPT, row["run_id"]),
            "--port", PORT, "--traffic-manager-port", TM_PORT,
+           "--traffic-manager-seed", seed,
            "--debug", "0"]
     return cmd, VAD_DIR, env
 
