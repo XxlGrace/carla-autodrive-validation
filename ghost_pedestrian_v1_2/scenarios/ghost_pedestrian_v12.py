@@ -188,6 +188,8 @@ class _V4State:
         self.init_speed_error = None
         self.init_position_error = None
         self.init_heading_error = None
+        self.lateral_at_handover = None
+        self.approach_time_error = None
         self.p_plan = None
         self.governor_end_time = None
         self.governor_overrides = 0
@@ -343,6 +345,8 @@ class _V4State:
             "ego_cleared_time_s": (
                 round(self.ego_cleared_time, 3)
                 if self.ego_cleared_time is not None else None),
+            "lateral_at_handover_m": self.lateral_at_handover,
+            "approach_time_error_s": self.approach_time_error,
             "clear_s_long_m": self.clear_s,
             "rear_clearance_at_clear_m": (
                 round(self.clear_s - EGO_HALF_LENGTH, 3)
@@ -1012,7 +1016,10 @@ class WarmupHandover(AtomicBehavior):
         else:
             self.stable = 0
 
-        if (d_front <= self.state.d_target and self.stable >= 10):
+        # V1.2b: hand over at the FIRST frame at the position trigger.  If the
+        # speed is not settled by then the run is invalid (checked later);
+        # we never drive past the target to wait for stability.
+        if d_front <= self.state.d_target:
             self.state.handover_time = now
             self.state.t0 = now
             self.state.handover_speed = round(speed, 4)
@@ -1033,6 +1040,21 @@ class WarmupHandover(AtomicBehavior):
                 road_yaw = self.state.geom.get("crossing_yaw", 0.0)
             dh = (yaw - road_yaw + 180.0) % 360.0 - 180.0
             self.state.init_heading_error = round(abs(dh), 3)
+            lat_h = None
+            try:
+                wp_h = CarlaDataProvider.get_map().get_waypoint(
+                    loc, project_to_road=True,
+                    lane_type=carla.LaneType.Driving)
+                wl_h = wp_h.transform.location
+                wr_h = wp_h.transform.get_right_vector()
+                lat_h = ((loc.x - wl_h.x) * wr_h.x
+                         + (loc.y - wl_h.y) * wr_h.y)
+            except Exception:
+                lat_h = None
+            self.state.lateral_at_handover = (
+                None if lat_h is None else round(lat_h, 3))
+            self.state.approach_time_error = round(
+                abs(self.state.t_approach_actual - self.t_approach), 4)
             self.state.release_plan_time = (
                 now + self.state.t_approach_actual + self.delta_t - self.tp)
             self.state.p_plan = (
@@ -1056,20 +1078,21 @@ class WarmupHandover(AtomicBehavior):
         self.state.model_control = (round(ctrl.throttle, 3),
                                     round(ctrl.brake, 3),
                                     round(ctrl.steer, 3))
-        # Lane keeping by the initialization controller (the model's lateral
-        # command is not used before handover).  Road right vector: positive
-        # lateral error means the ego is right of the lane centre.
+        # Lane keeping by the initialization controller: Stanley on the
+        # crossing road axis (the map waypoint direction is not used: this
+        # route runs against the lane direction, which flipped every sign).
         try:
-            wp = CarlaDataProvider.get_map().get_waypoint(
-                loc, project_to_road=True, lane_type=carla.LaneType.Driving)
-            wl = wp.transform.location
-            wr = wp.transform.get_right_vector()
-            lat = (loc.x - wl.x) * wr.x + (loc.y - wl.y) * wr.y
-            h = math.radians((yaw - wp.transform.rotation.yaw + 180.0)
+            cyaw = math.radians(self.state.geom.get("crossing_yaw", 0.0))
+            cpt = self.state.geom.get("crossing")
+            # CARLA right(yaw) = (-sin yaw, cos yaw); +x is the ego's left
+            # on this northbound road.  Positive steer turns right.
+            rx, ry = -math.sin(cyaw), math.cos(cyaw)
+            lat = (loc.x - cpt[0]) * rx + (loc.y - cpt[1]) * ry
+            h = math.radians((yaw - math.degrees(cyaw) + 180.0)
                              % 360.0 - 180.0)
-            self.lat_integral = max(-2.0, min(2.0,
+            self.lat_integral = max(-0.3, min(0.3,
                                              self.lat_integral + lat * 0.05))
-            steer = -(h + math.atan(2.0 * lat / max(1.0, speed)))                 - 0.02 * self.lat_integral
+            steer = (-0.06 * lat - 0.6 * h - 0.02 * self.lat_integral)
             steer = max(-0.7, min(0.7, steer))
         except Exception:
             steer = ctrl.steer

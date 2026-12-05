@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Generate V1.2 (scheme D) routes and a manifest for a point list.
+"""Generate V1.2 (scheme D) routes and a manifest for E1/E2/E3 point lists.
 
-usage:
-  gen_v12_routes.py --model lead --points "4,6,8" --t-approach 3 --dt -1 \
-      --reps 1 --out /tmp/pilot_lead.csv
+  # E3: ego speed sweep at fixed dt/vp
+  gen_v12_routes.py --model lead --variable vref --points 4,5,6,7,8 \
+      --dt -1 --vp 1.5 --tag e3 --reps 3 --out /tmp/e3_lead.csv
+  # E1: dt sweep at fixed v=7.5, vp=1.5
+  gen_v12_routes.py --model lead --variable dt --points -1,0,1 \
+      --v-target 7.5 --vp 1.5 --tag e1 --out /tmp/e1_lead.csv
+  # E2: pedestrian speed sweep at fixed v=7.5, dt=0
+  gen_v12_routes.py --model lead --variable vp --points 1.0,1.5,2.5 \
+      --v-target 7.5 --dt 0 --tag e2 --out /tmp/e2_lead.csv
 """
 import argparse
 import csv
@@ -15,6 +21,7 @@ WALKER_START_OFF = 4.0
 WALKER_END_OFF = -5.0
 OCCLUDER_NOSE = 1.2
 CROSSING_AHEAD = 55.0
+TP = {1.0: 2.60, 1.5: 1.85, 2.5: 1.25}
 
 WEATHER = [
     ("cloudiness", "10.0"), ("precipitation", "0.0"),
@@ -77,15 +84,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, choices=["lead", "vad"])
     ap.add_argument("--root", default="/home/lab2439/Work/XXL/v12_runs")
-    ap.add_argument("--points", required=True,
-                    help="comma list of v_target values, e.g. 4,6,8")
-    ap.add_argument("--t-approach", type=float, default=3.0)
+    ap.add_argument("--variable", default="vref",
+                    choices=["vref", "vp", "dt"])
+    ap.add_argument("--points", required=True)
+    ap.add_argument("--v-target", type=float, default=7.5)
     ap.add_argument("--dt", type=float, default=-1.0)
     ap.add_argument("--vp", type=float, default=1.5)
-    ap.add_argument("--tp", type=float, default=1.85)
+    ap.add_argument("--t-approach", type=float, default=3.0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--reps", type=int, default=1)
-    ap.add_argument("--tag", default="p3")
+    ap.add_argument("--rep-start", type=int, default=0)
+    ap.add_argument("--tag", required=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -95,27 +104,38 @@ def main():
     os.makedirs(routes_dir, exist_ok=True)
     os.makedirs(runs_dir, exist_ok=True)
 
+    short = {"vref": "vr", "vp": "vp", "dt": "dt"}[args.variable]
     rows = []
     for raw in args.points.split(","):
-        v = round(float(raw), 2)
-        for rep in range(args.reps):
-            run_id = "%s_%s_v%s_s%d_r%d" % (args.tag, args.model, tag_num(v),
-                                            args.seed, rep)
+        value = round(float(raw), 2)
+        v = args.v_target
+        vp = args.vp
+        dt = args.dt
+        if args.variable == "vref":
+            v = value
+        elif args.variable == "vp":
+            vp = value
+        else:
+            dt = value
+        tp = TP.get(round(vp, 2), 2.25 / vp)
+        for rep in range(args.rep_start, args.rep_start + args.reps):
+            run_id = "%s_%s%s_s%d_r%d" % (args.tag, short, tag_num(value),
+                                          args.seed, rep)
             out_dir = os.path.join(runs_dir, run_id)
             name = "GP12_%s" % run_id
-            xml = build_xml(name, out_dir, args.vp, args.dt, v, args.tp,
-                            args.seed, args.t_approach)
+            xml = build_xml(name, out_dir, vp, dt, v, tp, args.seed,
+                            args.t_approach)
             route_path = os.path.join(routes_dir, run_id + ".xml")
             with open(route_path, "w") as fh:
                 fh.write(xml)
             rows.append({
                 "model": args.model, "carla_version": "0.9.16",
                 "run_id": run_id, "seed": args.seed, "repeat": rep,
-                "variable": "vref", "target_value": "%.3f" % v,
+                "variable": args.variable,
+                "target_value": "%.3f" % value,
                 "v_target": "%.3f" % v,
-                "t_approach": "%.3f" % args.t_approach,
-                "delta_t_target": "%+.2f" % args.dt,
-                "vp": "%.2f" % args.vp, "tp": "%.3f" % args.tp,
+                "delta_t_target": "%+.2f" % dt,
+                "vp": "%.2f" % vp, "tp": "%.3f" % tp,
                 "route_xml": route_path, "out_dir": out_dir,
             })
     with open(args.out, "w", newline="") as fh:

@@ -9,11 +9,13 @@ import os
 EGO_HALF_LENGTH = 2.45
 
 FIELDS = [
-    "model", "run_id", "seed", "repeat", "v_target", "t_approach_target",
+    "model", "run_id", "seed", "repeat", "variable", "target_value",
+    "v_target", "t_approach_target",
     "delta_t_target", "vp", "tp",
     "handover_ok", "t_handover", "v_at_handover", "d_at_handover",
     "yaw_at_handover", "t_approach_actual", "init_speed_error",
-    "init_position_error", "init_heading_error", "init_collision",
+    "init_position_error", "init_heading_error", "lateral_at_handover",
+    "approach_time_error", "init_collision",
     "governor_end_time", "governor_overrides", "post_handover_override_count",
     "release_plan", "release_actual", "release_lag", "release_clamped",
     "release_speed", "d_at_release",
@@ -22,6 +24,8 @@ FIELDS = [
     "collision_first_object", "collision_first_time", "collision_speed",
     "rear_clearance_m", "passed", "early_clear", "termination_reason",
     "termination_time", "timeout", "valid", "invalid_reason",
+    "warmup_s", "model_throttle_1s_before", "applied_throttle_at_handover",
+    "accel_0p5s", "pre_handover_saturation",
     "num_records", "wall_s", "summary_ok", "out_dir",
 ]
 
@@ -62,7 +66,8 @@ def main():
         out = row["out_dir"]
         sp = os.path.join(out, "summary.json")
         rec = {f: "" for f in FIELDS}
-        for key in ("model", "run_id", "seed", "repeat", "v_target",
+        for key in ("model", "run_id", "seed", "repeat", "variable",
+                    "target_value", "v_target",
                     "delta_t_target", "vp", "tp", "out_dir"):
             rec[key] = row.get(key, "")
         rec["t_approach_target"] = row.get("t_approach", "")
@@ -134,6 +139,8 @@ def main():
             "init_speed_error": d.get("init_speed_error_mps", ""),
             "init_position_error": d.get("init_position_error_m", ""),
             "init_heading_error": d.get("init_heading_error_deg", ""),
+            "lateral_at_handover": d.get("lateral_at_handover_m", ""),
+            "approach_time_error": d.get("approach_time_error_s", ""),
             "init_collision": int(bool(d.get("init_collision"))),
             "governor_end_time": d.get("governor_end_time_s", ""),
             "governor_overrides": d.get("governor_overrides", ""),
@@ -167,6 +174,57 @@ def main():
             if p is not None:
                 near = min(trace, key=lambda r: abs(r.get("t", 0) - p))
                 rec["v_at_p"] = near.get("ego_speed")
+        # lateral at handover and post-handover override count from the trace
+        post_override = 0
+        if trace and d.get("t_handover_s") is not None:
+            th = d["t_handover_s"]
+            post = [x for x in trace if x.get("phase") == "interaction"]
+            for x in post:
+                if x.get("model_throttle") is None:
+                    continue
+                if (abs((x.get("model_throttle") or 0)
+                        - (x.get("applied_throttle") or 0)) > 1e-3
+                        or abs((x.get("model_brake") or 0)
+                               - (x.get("applied_brake") or 0)) > 1e-3
+                        or abs((x.get("model_steer") or 0)
+                               - (x.get("applied_steer") or 0)) > 1e-3):
+                    post_override += 1
+            rec["post_handover_override_count"] = post_override
+            if rec["lateral_at_handover"] == "":
+                near = min(trace, key=lambda r: abs(r.get("t", 0) - th))
+                rec["lateral_at_handover"] = near.get(
+                    "ego_lateral_offset", "")
+        if trace and d.get("t_handover_s") is not None:
+            th = d["t_handover_s"]
+            pre = [x for x in trace if th - 1.0 <= x.get("t", 0) < th]
+            post = [x for x in trace if x.get("t", 0) >= th]
+            if pre:
+                mt = [x.get("model_throttle") for x in pre
+                      if x.get("model_throttle") is not None]
+                rec["model_throttle_1s_before"] = (
+                    round(sum(mt) / len(mt), 3) if mt else "")
+                sat = [abs((x.get("model_throttle") or 0)
+                           - (x.get("applied_throttle") or 0)) > 0.2
+                       for x in pre]
+                rec["pre_handover_saturation"] = round(
+                    sum(sat) / float(len(sat)), 3)
+            if post:
+                rec["applied_throttle_at_handover"] = post[0].get(
+                    "applied_throttle", "")
+                v0 = post[0].get("ego_speed", 0.0)
+                later = [x for x in post if x.get("t", 0) >= th + 0.5]
+                if later:
+                    rec["accel_0p5s"] = round(
+                        (later[0].get("ego_speed", 0.0) - v0) / 0.5, 2)
+            rec["warmup_s"] = round(th - trace[0].get("t", 0.0), 2)
+        if rec["approach_time_error"] == "" and rec["t_approach_actual"] != "":
+            try:
+                rec["approach_time_error"] = round(abs(
+                    float(rec["t_approach_actual"])
+                    - float(rec["t_approach_target"])), 4)
+            except Exception:
+                pass
+
         reasons = []
         if not d.get("handover_ok"):
             reasons.append("no_handover")
@@ -186,6 +244,24 @@ def main():
             reasons.append("p_error")
         if (d.get("num_records") or 0) < 20:
             reasons.append("short_run")
+        vt = fnum(rec["v_target"]) or 0.0
+        se = fnum(rec["init_speed_error"])
+        if se is not None and se > 0.10:
+            reasons.append("speed_error")
+        pe = fnum(rec["init_position_error"])
+        if pe is not None and pe > vt * 0.05 + 0.02:
+            reasons.append("position_error")
+        ae = fnum(rec["approach_time_error"])
+        if ae is not None and ae > 0.05:
+            reasons.append("approach_time_error")
+        lh = fnum(rec["lateral_at_handover"])
+        if lh is not None and abs(lh) > 0.10:
+            reasons.append("lateral")
+        he = fnum(rec["init_heading_error"])
+        if he is not None and he > 1.0:
+            reasons.append("heading")
+        if post_override > 0:
+            reasons.append("post_override")
         rec["valid"] = int(not reasons)
         rec["invalid_reason"] = "|".join(reasons)
         out_rows.append(rec)
