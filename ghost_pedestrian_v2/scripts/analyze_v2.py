@@ -191,6 +191,8 @@ def main():
                     if not rr:
                         continue
                     term = rr[0].get("termination_reason", "")
+                    if rr[0].get("valid") != "1":
+                        term = "technical_invalid"
                     ax.add_patch(Rectangle((x - 0.43, yi - 0.43), 0.86, 0.86,
                                            color=OUT_COLOR.get(term, "white"),
                                            ec="black", lw=0.4))
@@ -218,21 +220,18 @@ def main():
             if not st:
                 continue
             xs = [s["x"] for s in st]
+            dy = -0.025 if m == "lead" else 0.025
             for tau, mk in ((0.2, "o"), (0.5, "s"), (0.8, "^")):
                 lo = [s["lo_p"] for s in st]
                 hi = [s["hi_p"] for s in st]
                 cols = ["#d62728" if l >= tau else
                         ("#2ca02c" if h < tau else "#ff7f0e")
                         for l, h in zip(lo, hi)]
-                ax.scatter([x for x, c in zip(xs, cols) if c == "#d62728"],
-                           [tau] * len([1 for c in cols if c == "#d62728"]),
-                           marker=mk, s=22, color="#d62728")
-                ax.scatter([x for x, c in zip(xs, cols) if c == "#2ca02c"],
-                           [tau] * len([1 for c in cols if c == "#2ca02c"]),
-                           marker=mk, s=22, color="#2ca02c")
-                ax.scatter([x for x, c in zip(xs, cols) if c == "#ff7f0e"],
-                           [tau] * len([1 for c in cols if c == "#ff7f0e"]),
-                           marker=mk, s=22, color="#ff7f0e")
+                for c in ("#d62728", "#2ca02c", "#ff7f0e"):
+                    sel = [x for x, cc in zip(xs, cols) if cc == c]
+                    if sel:
+                        ax.scatter(sel, [tau + dy] * len(sel), marker=mk,
+                                   s=20, color=c, label=None)
             # empirical rate line for context
             ax.plot(xs, [s["kp"] / s["n"] for s in st], color=COLOR[m],
                     lw=0.8, alpha=0.6)
@@ -289,27 +288,30 @@ def main():
     plt.close(fig)
 
     # --------------------------------------------- representative traces (E3)
-    picks = []
-    for v in (5.0, 5.5, 6.0, 6.5, 7.0):
-        for m in ("lead", "vad"):
+    vals = (5.0, 6.0, 6.5, 7.0, 7.5)
+    fig, axes = plt.subplots(2, len(vals), figsize=(2.3 * len(vals), 5.4),
+                             sharey=True, squeeze=False)
+    for j, v in enumerate(vals):
+        for i, m in enumerate(("lead", "vad")):
+            ax = axes[i][j]
             rs = [r for r in mem["vref"] if r["model"] == m
                   and abs(r["_x"] - v) < 1e-6 and r.get("valid") == "1"]
-            rs.sort(key=lambda r: (0 if r.get("collision_pedestrian") == "1"
-                                   else 1,
+            if not rs:
+                ax.set_title("%s v=%g (no valid run)" % (NAME[m], v),
+                             fontsize=7)
+                continue
+            kp = sum(1 for r in rs if r.get("collision_pedestrian") == "1")
+            want_coll = kp * 2 >= len(rs)
+            rs.sort(key=lambda r: (0 if (r.get("collision_pedestrian") == "1")
+                                   == want_coll else 1,
                                    int(fnum(r.get("repeat"), 0) or 0)))
-            if rs:
-                picks.append((m, v, rs[0]))
-    if picks:
-        ncol = len(picks)
-        fig, axes = plt.subplots(1, ncol, figsize=(2.4 * ncol, 3.2),
-                                 sharey=True, squeeze=False)
-        for ax, (m, v, r) in zip(axes[0], picks):
+            r = rs[0]
             tr = load_trace(r["out_dir"])
             if not tr:
                 continue
             th = fnum(r.get("t_handover"))
             tt = [x["t"] - th for x in tr]
-            ax.plot(tt, [x["ego_speed"] for x in tr], color=COLOR[m], lw=1.3)
+            ax.plot(tt, [x["ego_speed"] for x in tr], color=COLOR[m], lw=1.2)
             for key2, c, ls in (("release_actual", "orange", ":"),
                                 ("p_actual", "purple", "-.")):
                 tval = fnum(r.get(key2))
@@ -323,16 +325,18 @@ def main():
             elif term in ("safe_pass", "early_clear"):
                 ax.axvline(fnum(r.get("termination_time")) - th,
                            color="green", lw=1.0)
-            ax.set_title("%s v=%g (%s)" % (NAME[m], v,
-                                          OUT_SHORT.get(term, term)),
-                         fontsize=7)
+            ax.set_title("%s v=%g  %d/%d ped" % (
+                NAME[m], v, kp, len(rs)), fontsize=7)
             ax.grid(alpha=0.2)
-            ax.set_xlabel("t - handover (s)", fontsize=7)
-        axes[0][0].set_ylabel("ego speed (m/s)")
-        fig.suptitle("Representative E3 traces at the 5–7 m/s edge")
-        fig.tight_layout()
-        fig.savefig(os.path.join(args.figdir, "v2_fig6_traces.png"), dpi=170)
-        plt.close(fig)
+            if i == 1:
+                ax.set_xlabel("t - handover (s)", fontsize=7)
+            if j == 0:
+                ax.set_ylabel("ego speed (m/s)", fontsize=7)
+    fig.suptitle("Representative E3 traces at the 5–7.5 m/s edge "
+                 "(majority outcome)")
+    fig.tight_layout()
+    fig.savefig(os.path.join(args.figdir, "v2_fig6_traces.png"), dpi=170)
+    plt.close(fig)
 
     # ---------------------------------------------------------- summary CSV
     out_rows = []
