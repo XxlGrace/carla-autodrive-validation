@@ -143,7 +143,7 @@ def main():
         ax.grid(alpha=0.25)
         ax.legend(fontsize=7)
     axes[0].set_ylabel("pedestrian collision rate")
-    fig.suptitle("V2-A pedestrian collision rate, 5 repetitions per point")
+    fig.suptitle("Pedestrian collision rate — V2-A + V2-B (5–20 runs per point)")
     fig.tight_layout()
     fig.savefig(os.path.join(args.figdir, "v2_fig1_ped_rate.png"), dpi=170)
     plt.close(fig)
@@ -168,14 +168,20 @@ def main():
         ax.grid(alpha=0.25)
         ax.legend(fontsize=6)
     axes[0].set_ylabel("rate")
-    fig.suptitle("V2-A any-collision and task-failure rate "
+    fig.suptitle("Any-collision and task-failure rate "
                  "(failure = collision or timeout)")
     fig.tight_layout()
     fig.savefig(os.path.join(args.figdir, "v2_fig2_any_failure.png"), dpi=170)
     plt.close(fig)
 
     # ------------------------------------------------------- outcome matrix
-    fig, axes = plt.subplots(1, 3, figsize=(11.5, 4.2))
+    maxrep = 1
+    for key in ("dt", "vp", "vref"):
+        for m in ("lead", "vad"):
+            rs = [r for r in mem[key] if r["model"] == m]
+            maxrep = max(maxrep, len({int(fnum(r.get("repeat"), 0) or 0)
+                                      for r in rs}) * 2)
+    fig, axes = plt.subplots(1, 3, figsize=(11.5, max(4.2, 0.16 * maxrep + 2)))
     for ax, key in zip(axes, ("dt", "vp", "vref")):
         xs = sorted({round(r["_x"], 3) for r in mem[key]})
         ylab = []
@@ -206,7 +212,7 @@ def main():
         ax.set_ylim(len(ylab) - 0.5, -0.5)
         ax.set_xlabel(VAR[key], fontsize=8)
         ax.set_title(TITLE[key], fontsize=9)
-    fig.suptitle("V2-A per-run outcome matrix")
+    fig.suptitle("Per-run outcome matrix (V2-A + V2-B)")
     fig.tight_layout()
     fig.savefig(os.path.join(args.figdir, "v2_fig3_matrix.png"), dpi=170)
     plt.close(fig)
