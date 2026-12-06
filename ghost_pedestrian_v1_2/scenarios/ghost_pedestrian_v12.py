@@ -1503,6 +1503,11 @@ class GhostPedestrianV12(BasicScenario):
             policy=py_trees.common.ParallelPolicy.SUCCESS_ON_ONE)
         # Backstop only: all normal endings go through the sequence.
         root.add_child(GhostTimeout(120.0, name="ScenarioGuardTimeout"))
+        if self.oracle_mode:
+            # diagnostic only (empty in all formal runs): force a full stop
+            root.add_child(OracleBrake(
+                self.state, self.ego_vehicles[0], self.oracle_mode,
+                brake=self.oracle_brake, delay=self.oracle_delay))
         seq = py_trees.composites.Sequence(name="V12Sequence")
         if self.walker_enabled:
             seq.add_child(WarmupHandover(
