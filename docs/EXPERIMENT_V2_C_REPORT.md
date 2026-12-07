@@ -105,4 +105,4 @@ true geometric clearance is claimed.
   figures).
 * Scripts: `gen_v2c.py`, `finalize_v2c.py`, `analyze_v2c.py`,
   `final_overlap_v2c.py`, `mech_v2c.py`.
-* V2-C commit: (fill after commit).
+* V2-C commit: 6a1908c.
