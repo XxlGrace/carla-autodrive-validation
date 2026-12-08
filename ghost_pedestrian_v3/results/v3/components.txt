@@ -1,0 +1,27 @@
+tau=0.2 lead high neigh=4 comps=4 max=2 has6=True has7.5=True connected=False
+tau=0.2 lead high neigh=8 comps=3 max=3 has6=True has7.5=True connected=False
+tau=0.2 lead possible neigh=4 comps=1 max=34 has6=True has7.5=True connected=True
+tau=0.2 lead possible neigh=8 comps=1 max=34 has6=True has7.5=True connected=True
+tau=0.2 vad high neigh=4 comps=2 max=5 has6=True has7.5=True connected=True
+tau=0.2 vad high neigh=8 comps=1 max=6 has6=True has7.5=True connected=True
+tau=0.2 vad possible neigh=4 comps=1 max=31 has6=True has7.5=True connected=True
+tau=0.2 vad possible neigh=8 comps=1 max=31 has6=True has7.5=True connected=True
+tau=0.5 lead high neigh=4 comps=2 max=2 has6=True has7.5=False connected=False
+tau=0.5 lead high neigh=8 comps=2 max=2 has6=True has7.5=False connected=False
+tau=0.5 lead possible neigh=4 comps=5 max=7 has6=True has7.5=True connected=False
+tau=0.5 lead possible neigh=8 comps=2 max=11 has6=True has7.5=True connected=True
+tau=0.5 vad high neigh=4 comps=3 max=1 has6=True has7.5=True connected=False
+tau=0.5 vad high neigh=8 comps=2 max=2 has6=True has7.5=True connected=False
+tau=0.5 vad possible neigh=4 comps=3 max=8 has6=True has7.5=True connected=True
+tau=0.5 vad possible neigh=8 comps=2 max=9 has6=True has7.5=True connected=True
+tau=0.8 lead high neigh=4 comps=1 max=1 has6=True has7.5=False connected=False
+tau=0.8 lead high neigh=8 comps=1 max=1 has6=True has7.5=False connected=False
+tau=0.8 lead possible neigh=4 comps=3 max=2 has6=True has7.5=False connected=False
+tau=0.8 lead possible neigh=8 comps=2 max=3 has6=True has7.5=False connected=False
+tau=0.8 vad high neigh=4 comps=0 max=0 has6=False has7.5=False connected=False
+tau=0.8 vad high neigh=8 comps=0 max=0 has6=False has7.5=False connected=False
+tau=0.8 vad possible neigh=4 comps=2 max=5 has6=True has7.5=True connected=True
+tau=0.8 vad possible neigh=8 comps=1 max=6 has6=True has7.5=True connected=True
+Jaccard tau=0.2 LEAD=6 VAD=6 inter=0 union=12 J=0.000
+Jaccard tau=0.5 LEAD=3 VAD=3 inter=0 union=6 J=0.000
+Jaccard tau=0.8 LEAD=1 VAD=0 inter=0 union=1 J=0.000

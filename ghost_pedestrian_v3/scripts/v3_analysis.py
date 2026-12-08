@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+"""V3 2-D analysis: heatmaps, thresholds, slices, overlap, components."""
+import argparse
+import csv
+import math
+import os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+import numpy as np
+
+VS = (5.5, 6.0, 6.5, 7.0, 7.5, 8.0)
+DTS = (-1.0, -0.5, 0.0, 0.5, 1.0, 1.5)
+MODELS = ("lead", "vad")
+NAME = {"lead": "LEAD", "vad": "VAD-Base"}
+CLASS_COLOR = {"high": "#d62728", "low": "#2ca02c",
+               "uncertain": "#ff7f0e", "undefined": "#dddddd"}
+
+
+def f(x, d=None):
+    try:
+        return float(x)
+    except Exception:
+        return d
+
+
+def wilson(k, n, z=1.96):
+    if n <= 0:
+        return (float("nan"), float("nan"))
+    p = k / float(n)
+    dd = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / dd
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / dd
+    return max(0.0, c - h), min(1.0, c + h)
+
+
+def load_grid(path):
+    cells = {}
+    for r in csv.DictReader(open(path)):
+        cells[(r["model"], round(float(r["v"]), 2),
+               round(float(r["dt"]), 2))] = r
+    return cells
+
+
+def matrix(cells, m, key):
+    a = np.full((len(DTS), len(VS)), np.nan)
+    for i, dt in enumerate(DTS):
+        for j, v in enumerate(VS):
+            r = cells.get((m, v, dt))
+            if not r or r["n_valid"] == "0":
+                continue
+            a[i, j] = f(r[key])
+    return a
+
+
+def annot(cells, m, ax, key_k="k_ped", key_n="n_valid"):
+    for i, dt in enumerate(DTS):
+        for j, v in enumerate(VS):
+            r = cells.get((m, v, dt))
+            if not r or r["n_valid"] == "0":
+                ax.text(j, i, "–", ha="center", va="center", fontsize=6,
+                        color="#777")
+            else:
+                ax.text(j, i, "%s/%s" % (r[key_k], r[key_n]),
+                        ha="center", va="center", fontsize=6.5,
+                        color="black")
+
+
+def components(cells, m, tau, level="high", neigh=4):
+    """level high: class high; possible: high or uncertain."""
+    pts = set()
+    for i, dt in enumerate(DTS):
+        for j, v in enumerate(VS):
+            r = cells.get((m, v, dt))
+            if not r or r["n_valid"] == "0":
+                continue
+            c = r["class20"] if tau == 0.2 else (
+                r["class50"] if tau == 0.5 else r["class80"])
+            if c == "high" or (level == "possible"
+                               and c == "uncertain"):
+                pts.add((i, j))
+    adj = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+    if neigh == 8:
+        adj += [(-1, -1), (-1, 1), (1, -1), (1, 1)]
+    seen, comps = set(), []
+    for p in pts:
+        if p in seen:
+            continue
+        stack, comp = [p], []
+        seen.add(p)
+        while stack:
+            i, j = stack.pop()
+            comp.append((i, j))
+            for di, dj in adj:
+                q = (i + di, j + dj)
+                if q in pts and q not in seen:
+                    seen.add(q)
+                    stack.append(q)
+        comps.append(comp)
+    comps.sort(key=len, reverse=True)
+    return comps
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--grid", required=True)
+    ap.add_argument("--figdir", required=True)
+    ap.add_argument("--outdir", required=True)
+    a = ap.parse_args()
+    os.makedirs(a.figdir, exist_ok=True)
+    cells = load_grid(a.grid)
+
+    # ------------------------------------------------------- fig1 rates
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
+    for ax, m in zip(axes, MODELS):
+        rate = matrix(cells, m, "rate_ped")
+        im = ax.imshow(rate, vmin=0, vmax=1, cmap="RdYlGn_r",
+                       interpolation="nearest", aspect="auto")
+        annot(cells, m, ax)
+        ax.set_xticks(range(len(VS)))
+        ax.set_xticklabels(["%g" % v for v in VS])
+        ax.set_yticks(range(len(DTS)))
+        ax.set_yticklabels(["%+g" % d for d in DTS])
+        ax.set_xlabel("v_e (m/s)")
+        ax.set_ylabel("Δt (s)")
+        ax.set_title("%s — pedestrian collision rate (k/n)" % NAME[m])
+        ax.set_xticks(np.arange(-0.5, len(VS), 1), minor=True)
+        ax.set_yticks(np.arange(-0.5, len(DTS), 1), minor=True)
+        ax.grid(which="minor", color="white", lw=0.6)
+        ax.tick_params(which="minor", length=0)
+    fig.colorbar(im, ax=axes, fraction=0.03, pad=0.02,
+                 label="empirical rate (no interpolation)")
+    fig.savefig(os.path.join(a.figdir, "v3_fig1_rate_heatmap.png"), dpi=170)
+    plt.close(fig)
+
+    # -------------------------------------------------- fig2 any/failure
+    fig, axes = plt.subplots(2, 2, figsize=(10.5, 8))
+    for i, m in enumerate(MODELS):
+        for k, (key, title) in enumerate((("rate_any", "any collision"),
+                                          ("rate_fail", "task failure"))):
+            ax = axes[i][k]
+            rate = matrix(cells, m, key)
+            im = ax.imshow(rate, vmin=0, vmax=1, cmap="RdYlGn_r",
+                           interpolation="nearest", aspect="auto")
+            annot(cells, m, ax, key_k=("k_any" if key == "rate_any"
+                                       else "k_fail"))
+            ax.set_xticks(range(len(VS)))
+            ax.set_xticklabels(["%g" % v for v in VS])
+            ax.set_yticks(range(len(DTS)))
+            ax.set_yticklabels(["%+g" % d for d in DTS])
+            ax.set_title("%s — %s" % (NAME[m], title))
+            ax.set_xlabel("v_e (m/s)")
+            ax.set_ylabel("Δt (s)")
+    fig.colorbar(im, ax=axes, fraction=0.03, pad=0.02, label="rate")
+    fig.tight_layout()
+    fig.savefig(os.path.join(a.figdir, "v3_fig2_any_failure.png"), dpi=170)
+    plt.close(fig)
+
+    # ------------------------------------------------- fig3 thresholds
+    for tau, key in ((0.2, "class20"), (0.5, "class50"), (0.8, "class80")):
+        fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
+        for ax, m in zip(axes, MODELS):
+            for i, dt in enumerate(DTS):
+                for j, v in enumerate(VS):
+                    r = cells.get((m, v, dt))
+                    c = (r[key] if r and r["n_valid"] != "0"
+                         else "undefined")
+                    ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1,
+                                               color=CLASS_COLOR[c]))
+                    if r and r["n_valid"] != "0":
+                        ax.text(j, i, "%s/%s" % (r["k_ped"], r["n_valid"]),
+                                ha="center", va="center", fontsize=6,
+                                color="white" if c in ("high", "low") else
+                                "black")
+            ax.set_xlim(-0.5, len(VS) - 0.5)
+            ax.set_ylim(len(DTS) - 0.5, -0.5)
+            ax.set_xticks(range(len(VS)))
+            ax.set_xticklabels(["%g" % v for v in VS])
+            ax.set_yticks(range(len(DTS)))
+            ax.set_yticklabels(["%+g" % d for d in DTS])
+            ax.set_xlabel("v_e (m/s)")
+            ax.set_ylabel("Δt (s)")
+            ax.set_title("%s — Wilson class at %.0f%%" % (NAME[m], tau * 100))
+        handles = [Patch(color=CLASS_COLOR[c], label=c) for c in
+                   ("high", "low", "uncertain", "undefined")]
+        fig.legend(handles=handles, ncol=4, fontsize=7, loc="lower center")
+        fig.tight_layout(rect=(0, 0.06, 1, 1))
+        fig.savefig(os.path.join(a.figdir,
+                                 "v3_fig3_class_%02d.png" % int(tau * 100)),
+                    dpi=170)
+        plt.close(fig)
+
+    # ------------------------------------------------------ fig4 slices
+    fig, axes = plt.subplots(2, 3, figsize=(11, 6.5), sharex=True, sharey=True)
+    for k, dt in enumerate(DTS):
+        ax = axes[k // 3][k % 3]
+        for m in MODELS:
+            xs, ys, lo, hi = [], [], [], []
+            for v in VS:
+                r = cells.get((m, v, dt))
+                if not r or r["n_valid"] == "0":
+                    continue
+                xs.append(v)
+                ys.append(f(r["rate_ped"]))
+                lo.append(f(r["lo_ped"]))
+                hi.append(f(r["hi_ped"]))
+            ax.errorbar(xs, ys,
+                        yerr=[[y - l for y, l in zip(ys, lo)],
+                              [h - y for y, h in zip(ys, hi)]],
+                        fmt="-o", ms=3, capsize=2,
+                        color="#1f77b4" if m == "lead" else "#d62728",
+                        label=NAME[m])
+        ax.axhline(0.2, color="gray", lw=0.8, ls="--")
+        ax.set_title("Δt = %+g s" % dt)
+        ax.grid(alpha=0.2)
+        ax.set_ylim(-0.03, 1.03)
+        if k >= 3:
+            ax.set_xlabel("v_e (m/s)")
+        if k % 3 == 0:
+            ax.set_ylabel("pedestrian collision rate")
+    axes[0][0].legend(fontsize=7)
+    fig.suptitle("Velocity slices at each Δt (mean with Wilson 95%)")
+    fig.tight_layout()
+    fig.savefig(os.path.join(a.figdir, "v3_fig4_slices.png"), dpi=170)
+    plt.close(fig)
+
+    # ------------------------------------------------ fig5 overlap 20%
+    COMBO = {("high", "high"): ("both high", "#9467bd"),
+             ("high", "low"): ("LEAD only (VAD low)", "#1f77b4"),
+             ("high", "uncertain"): ("LEAD only (VAD unc.)", "#aec7e8"),
+             ("low", "high"): ("VAD only (LEAD low)", "#d62728"),
+             ("uncertain", "high"): ("VAD only (LEAD unc.)", "#ff9896"),
+             ("low", "low"): ("both low", "#2ca02c"),
+             ("undefined", "undefined"): ("no data", "#dddddd")}
+    fig, ax = plt.subplots(figsize=(6.4, 5.2))
+    for i, dt in enumerate(DTS):
+        for j, v in enumerate(VS):
+            rl = cells.get(("lead", v, dt))
+            rv = cells.get(("vad", v, dt))
+            cl = rl["class20"] if rl and rl["n_valid"] != "0" else "undefined"
+            cv = rv["class20"] if rv and rv["n_valid"] != "0" else "undefined"
+            label, color = COMBO.get((cl, cv), ("other/uncertain", "#c7c7c7"))
+            ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1,
+                                       color=color))
+            ax.text(j, i, "%s/%s" % (cl[:3], cv[:3]), ha="center",
+                    va="center", fontsize=5.5)
+    ax.set_xlim(-0.5, len(VS) - 0.5)
+    ax.set_ylim(len(DTS) - 0.5, -0.5)
+    ax.set_xticks(range(len(VS)))
+    ax.set_xticklabels(["%g" % v for v in VS])
+    ax.set_yticks(range(len(DTS)))
+    ax.set_yticklabels(["%+g" % d for d in DTS])
+    ax.set_xlabel("v_e (m/s)")
+    ax.set_ylabel("Δt (s)")
+    ax.set_title("Model class comparison at 20% (LEAD/VAD)")
+    handles = [Patch(color=c, label=l) for (l, c) in
+               [(v[0], v[1]) for v in COMBO.values()]]
+    handles.append(Patch(color="#c7c7c7", label="other/uncertain"))
+    ax.legend(handles=handles, fontsize=5.5, loc="center left",
+              bbox_to_anchor=(1.02, 0.5))
+    fig.tight_layout()
+    fig.savefig(os.path.join(a.figdir, "v3_fig5_overlap.png"), dpi=170)
+    plt.close(fig)
+
+    # ------------------------------------------------- fig6 components
+    lines = []
+    for tau in (0.2, 0.5, 0.8):
+        for m in MODELS:
+            for level in ("high", "possible"):
+                for neigh in (4, 8):
+                    comps = components(cells, m, tau, level, neigh)
+                    has6 = has75 = False
+                    both = False
+                    for c in comps:
+                        vs = {round(VS[j], 2) for i, j in c}
+                        c6 = any(abs(x - 6.0) < 1e-6 for x in vs)
+                        c75 = any(abs(x - 7.5) < 1e-6 for x in vs)
+                        has6 = has6 or c6
+                        has75 = has75 or c75
+                        if c6 and c75:
+                            both = True
+                    lines.append(
+                        "tau=%.1f %s %s neigh=%d comps=%d max=%d "
+                        "has6=%s has7.5=%s connected=%s"
+                        % (tau, m, level, neigh, len(comps),
+                           max([len(c) for c in comps], default=0),
+                           has6, has75, both))
+    # Jaccard of the high sets at each threshold
+    for tau in (0.2, 0.5, 0.8):
+        sets = {}
+        for m in MODELS:
+            key = ("class20" if tau == 0.2 else
+                   ("class50" if tau == 0.5 else "class80"))
+            sets[m] = {(v, dt) for v in VS for dt in DTS
+                       if (lambda r: r is not None and r["n_valid"] != "0"
+                           and r[key] == "high")(cells.get((m, v, dt)))}
+        inter = sets["lead"] & sets["vad"]
+        union = sets["lead"] | sets["vad"]
+        j = (float("nan") if not union else len(inter) / float(len(union)))
+        lines.append("Jaccard tau=%.1f LEAD=%d VAD=%d inter=%d union=%d J=%s"
+                     % (tau, len(sets["lead"]), len(sets["vad"]),
+                        len(inter), len(union),
+                        "undefined" if math.isnan(j) else "%.3f" % j))
+    with open(os.path.join(a.outdir, "components.txt"), "w") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+    # component map (high, 20%, 4-neigh)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
+    cmap = plt.get_cmap("tab10")
+    for ax, m in zip(axes, MODELS):
+        comps = components(cells, m, 0.2, "high", 4)
+        for ci, c in enumerate(comps):
+            for i, j in c:
+                ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1,
+                                           color=cmap(ci % 10), alpha=0.85))
+                ax.text(j, i, "%d" % (ci + 1), ha="center", va="center",
+                        fontsize=7, color="white")
+        for i, dt in enumerate(DTS):
+            for j, v in enumerate(VS):
+                r = cells.get((m, v, dt))
+                if not r or r["n_valid"] == "0" or r["class20"] != "high":
+                    ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1,
+                                               color="white", ec="#ddd"))
+        ax.set_xlim(-0.5, len(VS) - 0.5)
+        ax.set_ylim(len(DTS) - 0.5, -0.5)
+        ax.set_xticks(range(len(VS)))
+        ax.set_xticklabels(["%g" % v for v in VS])
+        ax.set_yticks(range(len(DTS)))
+        ax.set_yticklabels(["%+g" % d for d in DTS])
+        ax.set_title("%s — high components at 20%%, 4-neigh" % NAME[m])
+        ax.set_xlabel("v_e (m/s)")
+        ax.set_ylabel("Δt (s)")
+    fig.tight_layout()
+    fig.savefig(os.path.join(a.figdir, "v3_fig6_components.png"), dpi=170)
+    plt.close(fig)
+    print("figures written to", a.figdir)
+
+
+if __name__ == "__main__":
+    main()
