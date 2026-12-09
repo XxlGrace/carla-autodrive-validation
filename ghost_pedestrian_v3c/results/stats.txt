@@ -1,0 +1,4 @@
+observed: LEAD=15 VAD=10 inter=2 union=23 J=0.0870
+high20: LEAD=6 VAD=6 inter=0 union=12 J=0.0000
+high50: LEAD=3 VAD=4 inter=0 union=7 J=0.0000
+high80: LEAD=1 VAD=0 inter=0 union=1 J=0.0000

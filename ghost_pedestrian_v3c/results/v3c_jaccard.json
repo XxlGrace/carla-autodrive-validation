@@ -1,0 +1,38 @@
+{
+  "observed": {
+    "lead": 15,
+    "vad": 10,
+    "inter": 2,
+    "union": 23,
+    "J": 0.087,
+    "lead_only": 13,
+    "vad_only": 8
+  },
+  "high20": {
+    "lead": 6,
+    "vad": 6,
+    "inter": 0,
+    "union": 12,
+    "J": 0.0,
+    "lead_only": 6,
+    "vad_only": 6
+  },
+  "high50": {
+    "lead": 3,
+    "vad": 4,
+    "inter": 0,
+    "union": 7,
+    "J": 0.0,
+    "lead_only": 3,
+    "vad_only": 4
+  },
+  "high80": {
+    "lead": 1,
+    "vad": 0,
+    "inter": 0,
+    "union": 1,
+    "J": 0.0,
+    "lead_only": 1,
+    "vad_only": 0
+  }
+}

@@ -1,0 +1,32 @@
+tau=0.2 lead high neigh=4 comps=4 max=2 connected_6_7.5=False sizes=2,2,1,1
+tau=0.2 lead high neigh=8 comps=3 max=3 connected_6_7.5=False sizes=3,2,1
+tau=0.2 lead possible neigh=4 comps=1 max=30 connected_6_7.5=True sizes=30
+tau=0.2 lead possible neigh=8 comps=1 max=30 connected_6_7.5=True sizes=30
+tau=0.2 vad high neigh=4 comps=2 max=5 connected_6_7.5=True sizes=5,1
+tau=0.2 vad high neigh=8 comps=1 max=6 connected_6_7.5=True sizes=6
+tau=0.2 vad possible neigh=4 comps=1 max=31 connected_6_7.5=True sizes=31
+tau=0.2 vad possible neigh=8 comps=1 max=31 connected_6_7.5=True sizes=31
+tau=0.5 lead high neigh=4 comps=2 max=2 connected_6_7.5=False sizes=2,1
+tau=0.5 lead high neigh=8 comps=2 max=2 connected_6_7.5=False sizes=2,1
+tau=0.5 lead possible neigh=4 comps=6 max=4 connected_6_7.5=False sizes=4,2,1,1,1,1
+tau=0.5 lead possible neigh=8 comps=4 max=5 connected_6_7.5=False sizes=5,3,1,1
+tau=0.5 vad high neigh=4 comps=4 max=1 connected_6_7.5=False sizes=1,1,1,1
+tau=0.5 vad high neigh=8 comps=2 max=2 connected_6_7.5=False sizes=2,2
+tau=0.5 vad possible neigh=4 comps=3 max=8 connected_6_7.5=True sizes=8,1,1
+tau=0.5 vad possible neigh=8 comps=2 max=9 connected_6_7.5=True sizes=9,1
+tau=0.8 lead high neigh=4 comps=1 max=1 connected_6_7.5=False sizes=1
+tau=0.8 lead high neigh=8 comps=1 max=1 connected_6_7.5=False sizes=1
+tau=0.8 lead possible neigh=4 comps=3 max=2 connected_6_7.5=False sizes=2,2,1
+tau=0.8 lead possible neigh=8 comps=2 max=3 connected_6_7.5=False sizes=3,2
+tau=0.8 vad high neigh=4 comps=0 max=0 connected_6_7.5=False sizes=
+tau=0.8 vad high neigh=8 comps=0 max=0 connected_6_7.5=False sizes=
+tau=0.8 vad possible neigh=4 comps=2 max=5 connected_6_7.5=True sizes=5,1
+tau=0.8 vad possible neigh=8 comps=1 max=6 connected_6_7.5=True sizes=6
+C1 row tau=0.2 high_dt=-0.25 segments=-0.25..-0.25(n=20)
+C1 row tau=0.5 high_dt=-0.25 segments=-0.25..-0.25(n=20)
+C3 tau=0.2 high_cells=1 comps=1 sizes=1
+C3 tau=0.5 high_cells=0 comps=0 sizes=
+Jaccard observed LEAD=15 VAD=10 inter=2 union=23 J=0.0870 lead_only=13 vad_only=8
+Jaccard high20 LEAD=6 VAD=6 inter=0 union=12 J=0.0000 lead_only=6 vad_only=6
+Jaccard high50 LEAD=3 VAD=4 inter=0 union=7 J=0.0000 lead_only=3 vad_only=4
+Jaccard high80 LEAD=1 VAD=0 inter=0 union=1 J=0.0000 lead_only=1 vad_only=0

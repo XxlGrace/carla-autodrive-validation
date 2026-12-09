@@ -1,0 +1,432 @@
+{
+  "n_runs": 1469,
+  "models": {
+    "lead": {
+      "collision": {
+        "n": 134,
+        "v_zone": 7.135,
+        "dose_zone": 0.4,
+        "brake_onset": 0.65,
+        "stop_frac": 0.075,
+        "stop_margin": 0.534,
+        "rear_clear": -2.192,
+        "window": 0.075
+      },
+      "safe": {
+        "n": 759,
+        "v_zone": 7.043,
+        "dose_zone": 0.95,
+        "brake_onset": 0.55,
+        "stop_frac": 0.464,
+        "stop_margin": 3.064,
+        "rear_clear": 1.122,
+        "window": 5.45
+      }
+    },
+    "vad": {
+      "collision": {
+        "n": 115,
+        "v_zone": 6.545,
+        "dose_zone": 0.6,
+        "brake_onset": 1.15,
+        "stop_frac": 0.0,
+        "stop_margin": null,
+        "rear_clear": -4.087,
+        "window": 0.0
+      },
+      "safe": {
+        "n": 460,
+        "v_zone": 5.278,
+        "dose_zone": 0.85,
+        "brake_onset": 0.9,
+        "stop_frac": 0.167,
+        "stop_margin": 10.169,
+        "rear_clear": 1.194,
+        "window": 2.0
+      }
+    }
+  },
+  "dose_bins": {
+    "0-0.5": {
+      "lead_all": {
+        "n": 397,
+        "k": 86
+      },
+      "lead_collision": {
+        "n": 86,
+        "k": 86
+      },
+      "vad_all": {
+        "n": 82,
+        "k": 35
+      },
+      "vad_collision": {
+        "n": 35,
+        "k": 35
+      }
+    },
+    "0.5-1": {
+      "lead_all": {
+        "n": 101,
+        "k": 30
+      },
+      "lead_collision": {
+        "n": 30,
+        "k": 30
+      },
+      "vad_all": {
+        "n": 341,
+        "k": 72
+      },
+      "vad_collision": {
+        "n": 72,
+        "k": 72
+      }
+    },
+    "1-2": {
+      "lead_all": {
+        "n": 56,
+        "k": 18
+      },
+      "lead_collision": {
+        "n": 18,
+        "k": 18
+      },
+      "vad_all": {
+        "n": 78,
+        "k": 8
+      },
+      "vad_collision": {
+        "n": 8,
+        "k": 8
+      }
+    },
+    "2-10": {
+      "lead_all": {
+        "n": 321,
+        "k": 0
+      },
+      "lead_collision": {
+        "n": 0,
+        "k": 0
+      },
+      "vad_all": {
+        "n": 74,
+        "k": 0
+      },
+      "vad_collision": {
+        "n": 0,
+        "k": 0
+      }
+    }
+  },
+  "window_bins": {
+    "-6--1": {
+      "lead": {
+        "n": 1,
+        "k": 0
+      },
+      "vad": {
+        "n": 0,
+        "k": 0
+      }
+    },
+    "-1--0.5": {
+      "lead": {
+        "n": 93,
+        "k": 0
+      },
+      "vad": {
+        "n": 26,
+        "k": 0
+      }
+    },
+    "-0.5-0": {
+      "lead": {
+        "n": 107,
+        "k": 42
+      },
+      "vad": {
+        "n": 68,
+        "k": 53
+      }
+    },
+    "0-0.5": {
+      "lead": {
+        "n": 71,
+        "k": 71
+      },
+      "vad": {
+        "n": 30,
+        "k": 30
+      }
+    },
+    "0.5-1": {
+      "lead": {
+        "n": 5,
+        "k": 5
+      },
+      "vad": {
+        "n": 40,
+        "k": 24
+      }
+    },
+    "1-1.5": {
+      "lead": {
+        "n": 17,
+        "k": 12
+      },
+      "vad": {
+        "n": 47,
+        "k": 0
+      }
+    },
+    "1.5-2.5": {
+      "lead": {
+        "n": 4,
+        "k": 0
+      },
+      "vad": {
+        "n": 227,
+        "k": 0
+      }
+    },
+    "2.5-5": {
+      "lead": {
+        "n": 7,
+        "k": 0
+      },
+      "vad": {
+        "n": 16,
+        "k": 0
+      }
+    },
+    "5-13": {
+      "lead": {
+        "n": 336,
+        "k": 0
+      },
+      "vad": {
+        "n": 75,
+        "k": 0
+      }
+    }
+  },
+  "timing": {
+    "collision": {
+      "n": 249,
+      "overlap_pos": 243,
+      "overlap_med_pos": 0.15,
+      "censored": 249,
+      "gap_n": 0,
+      "gap_med": null,
+      "relation": {
+        "overlap": 243,
+        "disjoint": 6,
+        "ego_only": 0,
+        "ped_only": 0,
+        "none": 0
+      },
+      "box_min": -0.35,
+      "box_med": -0.237
+    },
+    "safe": {
+      "n": 1219,
+      "overlap_pos": 314,
+      "overlap_med_pos": 0.325,
+      "censored": 200,
+      "gap_n": 598,
+      "gap_med": 4.05,
+      "relation": {
+        "overlap": 314,
+        "disjoint": 619,
+        "ego_only": 286,
+        "ped_only": 0,
+        "none": 0
+      },
+      "box_min": -0.35,
+      "box_med": 0.94
+    }
+  },
+  "narrow_cells": {
+    "7.375_-1.000": {
+      "n": 20,
+      "k": 0,
+      "window": 7.925,
+      "stop_frac": 1.0,
+      "dose": 6.65
+    },
+    "7.500_-1.000": {
+      "n": 20,
+      "k": 10,
+      "window": 1.75,
+      "stop_frac": 0.45,
+      "dose": 0.9
+    },
+    "7.625_-1.000": {
+      "n": 20,
+      "k": 0,
+      "window": 5.15,
+      "stop_frac": 1.0,
+      "dose": 4.2
+    }
+  },
+  "vp_scan": [
+    {
+      "model": "lead",
+      "vp": "1.000",
+      "n": "5",
+      "k": "3"
+    },
+    {
+      "model": "lead",
+      "vp": "1.250",
+      "n": "5",
+      "k": "1"
+    },
+    {
+      "model": "lead",
+      "vp": "1.750",
+      "n": "5",
+      "k": "4"
+    },
+    {
+      "model": "lead",
+      "vp": "2.000",
+      "n": "5",
+      "k": "2"
+    },
+    {
+      "model": "lead",
+      "vp": "2.250",
+      "n": "5",
+      "k": "5"
+    },
+    {
+      "model": "lead",
+      "vp": "2.500",
+      "n": "5",
+      "k": "4"
+    },
+    {
+      "model": "lead",
+      "vp": "2.750",
+      "n": "5",
+      "k": "5"
+    },
+    {
+      "model": "lead",
+      "vp": "3.000",
+      "n": "5",
+      "k": "5"
+    },
+    {
+      "model": "vad",
+      "vp": "1.000",
+      "n": "5",
+      "k": "2"
+    },
+    {
+      "model": "vad",
+      "vp": "1.250",
+      "n": "5",
+      "k": "0"
+    },
+    {
+      "model": "vad",
+      "vp": "1.750",
+      "n": "5",
+      "k": "0"
+    },
+    {
+      "model": "vad",
+      "vp": "2.000",
+      "n": "5",
+      "k": "0"
+    },
+    {
+      "model": "vad",
+      "vp": "2.250",
+      "n": "5",
+      "k": "0"
+    },
+    {
+      "model": "vad",
+      "vp": "2.500",
+      "n": "5",
+      "k": "0"
+    },
+    {
+      "model": "vad",
+      "vp": "2.750",
+      "n": "5",
+      "k": "0"
+    },
+    {
+      "model": "vad",
+      "vp": "3.000",
+      "n": "5",
+      "k": "0"
+    }
+  ],
+  "jaccard_p0": {
+    "observed": {
+      "lead": 15,
+      "vad": 10,
+      "inter": 2,
+      "union": 23,
+      "J": 0.087
+    },
+    "high20": {
+      "lead": 6,
+      "vad": 6,
+      "inter": 0,
+      "union": 12,
+      "J": 0.0
+    },
+    "high50": {
+      "lead": 3,
+      "vad": 3,
+      "inter": 0,
+      "union": 6,
+      "J": 0.0
+    },
+    "high80": {
+      "lead": 1,
+      "vad": 0,
+      "inter": 0,
+      "union": 1,
+      "J": 0.0
+    }
+  },
+  "jaccard_all": {
+    "observed": {
+      "lead": 15,
+      "vad": 10,
+      "inter": 2,
+      "union": 23,
+      "J": 0.087
+    },
+    "high20": {
+      "lead": 6,
+      "vad": 6,
+      "inter": 0,
+      "union": 12,
+      "J": 0.0
+    },
+    "high50": {
+      "lead": 3,
+      "vad": 4,
+      "inter": 0,
+      "union": 7,
+      "J": 0.0
+    },
+    "high80": {
+      "lead": 1,
+      "vad": 0,
+      "inter": 0,
+      "union": 1,
+      "J": 0.0
+    }
+  }
+}
