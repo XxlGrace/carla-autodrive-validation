@@ -1,0 +1,36 @@
+h=0.500 tau=0.2 lead neigh=4 high_bins=7 uncertain=29 comps=3 sizes=[3, 2, 2] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.500 tau=0.2 lead neigh=8 high_bins=7 uncertain=29 comps=1 sizes=[7] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.500 tau=0.2 vad neigh=4 high_bins=8 uncertain=30 comps=1 sizes=[8] connected=(6, 0.5)-(7.5, 1):True;(7.5, 1)-(8, 1.5):True
+h=0.500 tau=0.2 vad neigh=8 high_bins=8 uncertain=30 comps=1 sizes=[8] connected=(6, 0.5)-(7.5, 1):True;(7.5, 1)-(8, 1.5):True
+h=0.500 tau=0.5 lead neigh=4 high_bins=3 uncertain=8 comps=2 sizes=[2, 1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.500 tau=0.5 lead neigh=8 high_bins=3 uncertain=8 comps=1 sizes=[3] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.500 tau=0.5 vad neigh=4 high_bins=4 uncertain=8 comps=4 sizes=[1, 1, 1, 1] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False
+h=0.500 tau=0.5 vad neigh=8 high_bins=4 uncertain=8 comps=2 sizes=[2, 2] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):True
+h=0.500 tau=0.8 lead neigh=4 high_bins=1 uncertain=2 comps=1 sizes=[1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.500 tau=0.8 lead neigh=8 high_bins=1 uncertain=2 comps=1 sizes=[1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.500 tau=0.8 vad neigh=4 high_bins=1 uncertain=3 comps=1 sizes=[1] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False
+h=0.500 tau=0.8 vad neigh=8 high_bins=1 uncertain=3 comps=1 sizes=[1] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False
+h=0.250 tau=0.2 lead neigh=4 high_bins=14 uncertain=51 comps=5 sizes=[6, 5, 1, 1, 1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.250 tau=0.2 lead neigh=8 high_bins=14 uncertain=51 comps=5 sizes=[6, 5, 1, 1, 1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.250 tau=0.2 vad neigh=4 high_bins=16 uncertain=50 comps=4 sizes=[9, 3, 2, 2] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):True
+h=0.250 tau=0.2 vad neigh=8 high_bins=16 uncertain=50 comps=4 sizes=[9, 3, 2, 2] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):True
+h=0.250 tau=0.5 lead neigh=4 high_bins=4 uncertain=20 comps=2 sizes=[3, 1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.250 tau=0.5 lead neigh=8 high_bins=4 uncertain=20 comps=2 sizes=[3, 1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.250 tau=0.5 vad neigh=4 high_bins=9 uncertain=11 comps=5 sizes=[4, 2, 1, 1, 1] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False
+h=0.250 tau=0.5 vad neigh=8 high_bins=9 uncertain=11 comps=4 sizes=[5, 2, 1, 1] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):True
+h=0.250 tau=0.8 lead neigh=4 high_bins=1 uncertain=9 comps=1 sizes=[1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.250 tau=0.8 lead neigh=8 high_bins=1 uncertain=9 comps=1 sizes=[1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.250 tau=0.8 vad neigh=4 high_bins=1 uncertain=12 comps=1 sizes=[1] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False
+h=0.250 tau=0.8 vad neigh=8 high_bins=1 uncertain=12 comps=1 sizes=[1] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False
+h=0.125 tau=0.2 lead neigh=4 high_bins=19 uncertain=69 comps=15 sizes=[3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.125 tau=0.2 lead neigh=8 high_bins=19 uncertain=69 comps=14 sizes=[3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.125 tau=0.2 vad neigh=4 high_bins=21 uncertain=55 comps=9 sizes=[13, 1, 1, 1, 1, 1, 1, 1, 1] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False
+h=0.125 tau=0.2 vad neigh=8 high_bins=21 uncertain=55 comps=9 sizes=[13, 1, 1, 1, 1, 1, 1, 1, 1] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False
+h=0.125 tau=0.5 lead neigh=4 high_bins=5 uncertain=27 comps=5 sizes=[1, 1, 1, 1, 1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.125 tau=0.5 lead neigh=8 high_bins=5 uncertain=27 comps=5 sizes=[1, 1, 1, 1, 1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.125 tau=0.5 vad neigh=4 high_bins=13 uncertain=13 comps=7 sizes=[7, 1, 1, 1, 1, 1, 1] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False
+h=0.125 tau=0.5 vad neigh=8 high_bins=13 uncertain=13 comps=7 sizes=[7, 1, 1, 1, 1, 1, 1] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False
+h=0.125 tau=0.8 lead neigh=4 high_bins=1 uncertain=13 comps=1 sizes=[1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.125 tau=0.8 lead neigh=8 high_bins=1 uncertain=13 comps=1 sizes=[1] connected=(6, -1)-(7.5, -1):False;(7, -0.25)-(7.5, -1):False
+h=0.125 tau=0.8 vad neigh=4 high_bins=0 uncertain=20 comps=0 sizes=[] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False
+h=0.125 tau=0.8 vad neigh=8 high_bins=0 uncertain=20 comps=0 sizes=[] connected=(6, 0.5)-(7.5, 1):False;(7.5, 1)-(8, 1.5):False

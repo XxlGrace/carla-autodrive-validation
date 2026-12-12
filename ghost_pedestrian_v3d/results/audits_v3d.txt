@@ -1,0 +1,7 @@
+P8 {"n": 1820, "valid": 1809, "no_summary": 0, "no_trace": 0, "not_final": 0, "no_geometry": 0, "no_model_control": 0, "no_applied_control": 0, "no_pose": 0, "nonmonotonic": 0, "th_not_in_trace": 0, "collision_not_in_trace": 0}
+P6 runs=1820 xml_mismatch=100
+P6 pair 7.5000/7.5625 means 7.4867/7.5654 sd 0.0000/0.0000
+P6 pair 7.5625/7.6250 means 7.5654/7.6106 sd 0.0000/0.0018
+P6 pair 7.6250/7.6875 means 7.6106/7.6907 sd 0.0018/0.0035
+P5 {"n_safe_overlap": 214, "oriented_n": 214, "oriented_min": -0.35, "oriented_median": -0.254, "oriented_le0": 199, "oriented_le_m02": 124}
+P7 {"formal_runs": 1820, "formal_valid": 1809, "diagnostic_d4": 50, "diagnostic_d4b": 10, "d4_cells": 6}
