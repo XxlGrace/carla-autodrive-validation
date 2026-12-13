@@ -46,7 +46,7 @@ Seeds are passed to the scenario and the traffic manager as in V2/V3.
   `v4_analysis.py` (contact model, figures), `v4_tables.py`,
   `audit_v4.py`, `v4_stats.py`.
 * `results/`: `v4all_runs.csv` (raw summaries), `all_v4_runs.csv` /
-  `all_v4_cells.csv` (merged 2320-run database after V4-C),
+  `all_v4_cells.csv` (merged 2470-run database after V4-C),
   `v4_a_cells.csv`, `v4_b_cells.csv`, `v4_add_cells.csv`,
   `v4_tables.md`, `v4_stats.json`, `audit_v4.txt`, `figures/`.
 
