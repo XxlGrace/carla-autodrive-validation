@@ -8,6 +8,15 @@ This round follows 二维实验3's recommended stages 1–3: V3-D-Revision
 real closed-loop). V4-A/B, the pre-crash ML comparison (Experiment 5)
 and the adaptive search (Experiment 6) are deliberately not started.
 
+> **Correction (2026-12-13, V4 round).** Re-reading E3-B against the
+> merged run database showed three transcription errors in the first
+> version of this report: 7.5/−1 is 12/25 (48 %), not 15/25; the 7.5625
+> and 7.6875 cells have 5 runs at each of Δt = −1/−0.875/−0.75 (15 across
+> the three, not 15 at Δt=−1); and 7.625/−0.875 is high at 7/15, so the
+> Δt=−0.875/−0.75 rows are not all zero. The corrected reading is a
+> diagonal high band, §4.3. The correction changes the "sub-0.0625 m/s"
+> wording, not the behaviour/physics conclusion.
+
 ## Executive summary
 
 * **V3-D-Revision (P1–P8).** P1 extracts independent behaviour states: 17
@@ -36,8 +45,10 @@ and the adaptive search (Experiment 6) are deliberately not started.
   not an impossible environment.
 * **Experiment 3.** E3-A reconnects 6.5/−0.5 to 7.0/−0.25 at 0.25 through
   6.75 and extends the cluster to 7.25/−0.125; the 7.5 row is 0. E3-B
-  shows the 7.5/−1 peak (15/25, 60 %) vanishes at 7.5625/−1 (0/15): the
-  width is <0.0625 m/s. E3-C confirms all three historical 5-run cells as
+  resolves the Δt=−1 edge as 7.5/−1 12/25 (48 %) versus 7.625/−1 0/25,
+  with a second high cell at 7.625/−0.875 (7/15): the high set is a
+  diagonal band in (v_e, Δt), not a single speed point (corrected in the
+  V4 round; see §4.3). E3-C confirms all three historical 5-run cells as
   high with 20 fresh runs: 8/0 14/25 (56 %), 8/+0.5 12/25 (48 %), VAD
   6.5/+0.5 16/25 (64 %); the 100 % five-run estimates were optimistic.
   E3-D fills the VAD 7.625–7.875 gap at +1/+1.25 (29/40 = 72.5 %), with
@@ -288,7 +299,7 @@ counterexample to "a high cell always needs a behaviour transition".
 | 11.0 | 5 | 0.00 | 0.00 | 1.00 | 1.00 | 0.05 | -2.75 |
 
 At Δt=−1 the LEAD high block at v_e ≈ 5.5–6.0 (5.5 6/10, 5.75 5/5,
-6.0 20/20) and the 7.5 cell (15/25 after E3-B) correspond to go runs,
+6.0 20/20) and the 7.5 cell (12/25 after E3-B) correspond to go runs,
 while v_e = 6.5, 7 and 8 are dominated by stops and are safe. The
 behaviour is non-monotone in speed, so the high set is non-monotone. The
 VAD is stop/yield at Δt=−1 for every speed and has no collisions there.
@@ -370,23 +381,31 @@ densification shows they belong to one 2-D high cluster. The 1-D Δt=−1
 separation between the 6 and 7.5 islands is therefore a slice artifact
 for the 6–7.0 part; the 7.5 island is genuinely separate.
 
-### 4.3 E3-B — the peak is narrower than 0.0625 m/s
+### 4.3 E3-B — the Δt = −1 edge and the diagonal high band
 
-E3-B adds 60 runs: 7.5625/7.6875 edges (15 each) and top-ups at
-7.5/7.625. The result is a razor-thin peak:
+E3-B adds 60 runs: five each at 7.5625 and 7.6875 m/s for
+Δt = −1/−0.875/−0.75, plus top-ups at 7.5 and 7.625. Read against the
+merged database, two cells are high:
 
-* **7.5/−1: 15/25 (60 %, Wilson 41–77 %)**
-* **7.5625/−1: 0/15 (upper 22 %)**
-* **7.625/−1: 0/25**
-* **7.6875/−1: 0/15** (upper 22 %)
-* Δt = −0.875/−0.75: all zero at every speed.
+* **7.5/−1: 12/25 (48 %, Wilson 30–67 %)**
+* **7.625/−0.875: 7/15 (47 %, Wilson 25–70 %)**
 
-The 7.5 and 7.5625 Wilson intervals do not overlap (0.41 > 0.22), so the
-0.0625 m/s step is resolved. The handover speed audit supports this: the
-actual speed SD is 0.0036 at 7.6875, and the 7.5 top-up mean is 7.4867
-versus 7.5654 at 7.5625; the step is ≈17 times the SD. A 0.0625 m/s
-change therefore removes the collision. The peak is a genuine
-sub-0.0625 m/s controller decision boundary, not a smooth speed effect.
+At Δt = −1 the next speed steps are empty: 7.5625/−1 0/5, 7.625/−1 0/25
+(upper 13 %), 7.6875/−1 0/5 (upper 43 %). At Δt = −0.875 the 7.5 cell is
+0/15 while 7.625 is 7/15. The high set is therefore a diagonal band in
+(v_e, Δt): as the handover speed rises from 7.5 to 7.625 m/s the high Δt
+moves from −1 to −0.875, i.e. the band follows approximately constant
+arrival geometry. A 1-D slice at fixed Δt cannot see the whole band; at
+Δt = −1 the edge lies between 7.5 (12/25) and 7.625 (0/25), a width of
+<0.125 m/s, and 7.5625 (0/5) is consistent with the edge but too small
+to resolve it on its own.
+
+The handover-speed audit still shows the points are well separated
+(2026-12-13 re-read): mean actual handover speed 7.4867 at 7.5, 7.5654
+at 7.5625, 7.6104 at 7.625 and 7.6907 at 7.6875 m/s, with SD ≤ 0.004.
+The controller offset (up to 0.015 m/s below target) is smaller than the
+7.5 → 7.625 step but not negligible at 0.0625 spacing, which is why the
+corrected text no longer claims a sub-0.0625 m/s boundary.
 
 ### 4.4 E3-C — independent confirmation of three 5-run cells
 

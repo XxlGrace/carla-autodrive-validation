@@ -1,0 +1,21 @@
+manifest 650 rows 650
+valid 630
+invalid Counter({'release_clamped|release_lag|p_error': 20})
+unique out_dir 650
+missing summaries 0 []
+xml mismatches {}
+handover v=5.50 n=90 mean=5.4981 sd=0.0000 min=5.498 max=5.498
+handover v=6.00 n=60 mean=6.0075 sd=0.0000 min=6.008 max=6.008
+handover v=6.50 n=60 mean=6.4894 sd=0.0000 min=6.489 max=6.489
+handover v=7.00 n=60 mean=7.0050 sd=0.0000 min=7.005 max=7.005
+handover v=7.50 n=270 mean=7.4867 sd=0.0000 min=7.487 max=7.487
+handover v=8.00 n=90 mean=7.9841 sd=0.0000 min=7.984 max=7.984
+v_at_p  v=5.50 n=90 mean=3.749 sd=2.7357
+v_at_p  v=6.00 n=60 mean=5.390 sd=2.4820
+v_at_p  v=6.50 n=60 mean=5.787 sd=2.2895
+v_at_p  v=7.00 n=60 mean=6.015 sd=2.3966
+v_at_p  v=7.50 n=249 mean=5.096 sd=2.6782
+v_at_p  v=8.00 n=90 mean=3.787 sd=2.3392
+cells 100 sizes Counter({5: 90, 20: 6, 15: 4})
+termination Counter({'safe_pass': 445, 'pedestrian_collision': 182, 'scenario_timeout': 3})
+ped collisions 182
