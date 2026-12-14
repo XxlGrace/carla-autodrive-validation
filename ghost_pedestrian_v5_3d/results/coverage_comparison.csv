@@ -1,0 +1,13 @@
+model,tau,scheme,n_high,covered,R,identified,R_ident
+lead,0.2,1-D lines,30,5,0.167,5,0.167
+lead,0.2,all 2-D planes,30,14,0.467,14,0.467
+lead,0.2,3-D reference,30,30,1.000,30,1.000
+lead,0.5,1-D lines,15,2,0.133,2,0.133
+lead,0.5,all 2-D planes,15,4,0.267,4,0.267
+lead,0.5,3-D reference,15,15,1.000,15,1.000
+vad,0.2,1-D lines,38,1,0.026,1,0.026
+vad,0.2,all 2-D planes,38,24,0.632,24,0.632
+vad,0.2,3-D reference,38,38,1.000,38,1.000
+vad,0.5,1-D lines,25,1,0.040,1,0.040
+vad,0.5,all 2-D planes,25,15,0.600,15,0.600
+vad,0.5,3-D reference,25,25,1.000,25,1.000

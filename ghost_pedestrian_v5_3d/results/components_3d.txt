@@ -1,0 +1,51 @@
+# V5 3-D connectivity
+
+Grid: v_e [5.5, 6.0, 6.5, 7.0, 7.5, 8.0], vp [1.0, 1.5, 2.0, 2.5, 3.0], dt [-1.0, -0.5, 0.0, 0.5, 1.0, 1.5].
+Confirmed high: Wilson lower >= tau; potential: upper >= tau.
+A=(6.0,1.5,-1.0), B=(7.5,1.5,-1.0) (LEAD).
+
+lead tau=0.2 rule=6 confirmed nodes= 30 comps= 3 sizes=25,4,1 A=in(25) B=in(1) AB=diff
+lead tau=0.2 rule=6 potential nodes=162 comps= 1 sizes=162 A=in(162) B=in(162) AB=same
+lead tau=0.2 rule=18 confirmed nodes= 30 comps= 2 sizes=29,1 A=in(29) B=in(1) AB=diff
+lead tau=0.2 rule=18 potential nodes=162 comps= 1 sizes=162 A=in(162) B=in(162) AB=same
+lead tau=0.2 rule=26 confirmed nodes= 30 comps= 2 sizes=29,1 A=in(29) B=in(1) AB=diff
+lead tau=0.2 rule=26 potential nodes=162 comps= 1 sizes=162 A=in(162) B=in(162) AB=same
+lead tau=0.5 rule=6 confirmed nodes= 15 comps= 2 sizes=13,2 A=in(13) B=out(0) AB=-
+lead tau=0.5 rule=6 potential nodes= 54 comps= 8 sizes=43,4,2,1,1,1,1,1 A=in(43) B=in(1) AB=diff
+lead tau=0.5 rule=18 confirmed nodes= 15 comps= 1 sizes=15 A=in(15) B=out(0) AB=-
+lead tau=0.5 rule=18 potential nodes= 54 comps= 1 sizes=54 A=in(54) B=in(54) AB=same
+lead tau=0.5 rule=26 confirmed nodes= 15 comps= 1 sizes=15 A=in(15) B=out(0) AB=-
+lead tau=0.5 rule=26 potential nodes= 54 comps= 1 sizes=54 A=in(54) B=in(54) AB=same
+lead tau=0.8 rule=6 confirmed nodes=  2 comps= 2 sizes=1,1 A=in(1) B=out(0) AB=-
+lead tau=0.8 rule=6 potential nodes= 27 comps= 3 sizes=25,1,1 A=in(25) B=out(0) AB=-
+lead tau=0.8 rule=18 confirmed nodes=  2 comps= 2 sizes=1,1 A=in(1) B=out(0) AB=-
+lead tau=0.8 rule=18 potential nodes= 27 comps= 2 sizes=26,1 A=in(26) B=out(0) AB=-
+lead tau=0.8 rule=26 confirmed nodes=  2 comps= 2 sizes=1,1 A=in(1) B=out(0) AB=-
+lead tau=0.8 rule=26 potential nodes= 27 comps= 2 sizes=26,1 A=in(26) B=out(0) AB=-
+
+vad tau=0.2 rule=6 confirmed nodes= 38 comps= 1 sizes=38 A=out(0) B=out(0) AB=-
+vad tau=0.2 rule=6 potential nodes=158 comps= 1 sizes=158 A=out(0) B=out(0) AB=-
+vad tau=0.2 rule=18 confirmed nodes= 38 comps= 1 sizes=38 A=out(0) B=out(0) AB=-
+vad tau=0.2 rule=18 potential nodes=158 comps= 1 sizes=158 A=out(0) B=out(0) AB=-
+vad tau=0.2 rule=26 confirmed nodes= 38 comps= 1 sizes=38 A=out(0) B=out(0) AB=-
+vad tau=0.2 rule=26 potential nodes=158 comps= 1 sizes=158 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=6 confirmed nodes= 25 comps= 2 sizes=23,2 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=6 potential nodes= 53 comps= 1 sizes=53 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=18 confirmed nodes= 25 comps= 1 sizes=25 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=18 potential nodes= 53 comps= 1 sizes=53 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=26 confirmed nodes= 25 comps= 1 sizes=25 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=26 potential nodes= 53 comps= 1 sizes=53 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=6 confirmed nodes=  1 comps= 1 sizes=1 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=6 potential nodes= 35 comps= 1 sizes=35 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=18 confirmed nodes=  1 comps= 1 sizes=1 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=18 potential nodes= 35 comps= 1 sizes=35 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=26 confirmed nodes=  1 comps= 1 sizes=1 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=26 potential nodes= 35 comps= 1 sizes=35 A=out(0) B=out(0) AB=-
+
+# lead confirmed high cells (tau=0.2, 26-neigh)
+C1 (29): (v=8.0,vp=1.00,dt=+0.0:3/5) (v=5.5,vp=1.50,dt=-1.0:6/10) (v=6.0,vp=1.50,dt=-1.0:20/20) (v=6.5,vp=1.50,dt=-0.5:4/5) (v=8.0,vp=1.50,dt=+0.0:14/25) (v=8.0,vp=1.50,dt=+0.5:12/25) (v=5.5,vp=2.00,dt=-1.0:4/5) (v=6.0,vp=2.00,dt=-1.0:5/5) (v=6.5,vp=2.00,dt=-0.5:4/5) (v=8.0,vp=2.00,dt=+0.0:3/5) (v=5.5,vp=2.50,dt=-1.0:3/5) (v=6.0,vp=2.50,dt=-1.0:5/5) (v=5.5,vp=2.50,dt=-0.5:5/5) (v=6.0,vp=2.50,dt=-0.5:5/5) (v=6.5,vp=2.50,dt=-0.5:5/5) (v=7.0,vp=2.50,dt=-0.5:5/5) (v=7.0,vp=2.50,dt=+0.0:5/5) (v=7.5,vp=2.50,dt=+0.0:4/5) (v=8.0,vp=2.50,dt=+0.5:5/5) (v=6.0,vp=3.00,dt=-1.0:5/5) (v=5.5,vp=3.00,dt=-0.5:3/5) (v=6.0,vp=3.00,dt=-0.5:5/5) (v=6.5,vp=3.00,dt=-0.5:4/5) (v=7.0,vp=3.00,dt=-0.5:5/5) (v=6.5,vp=3.00,dt=+0.0:3/5) (v=7.0,vp=3.00,dt=+0.0:5/5) (v=7.5,vp=3.00,dt=+0.0:20/20) (v=8.0,vp=3.00,dt=+0.0:3/5) (v=8.0,vp=3.00,dt=+0.5:5/5)
+C2 (1): (v=7.5,vp=1.50,dt=-1.0:12/25)
+
+# vad confirmed high cells (tau=0.2, 26-neigh)
+C1 (38): (v=5.5,vp=1.00,dt=+0.0:10/20) (v=6.0,vp=1.00,dt=+0.0:4/5) (v=5.5,vp=1.00,dt=+0.5:5/5) (v=6.0,vp=1.00,dt=+0.5:5/5) (v=6.5,vp=1.00,dt=+0.5:5/5) (v=7.0,vp=1.00,dt=+0.5:5/5) (v=7.5,vp=1.00,dt=+0.5:20/20) (v=8.0,vp=1.00,dt=+0.5:3/5) (v=7.5,vp=1.00,dt=+1.0:5/5) (v=8.0,vp=1.00,dt=+1.0:19/20) (v=8.0,vp=1.00,dt=+1.5:5/5) (v=6.0,vp=1.50,dt=+0.5:5/5) (v=6.5,vp=1.50,dt=+0.5:16/25) (v=6.5,vp=1.50,dt=+1.0:5/5) (v=7.0,vp=1.50,dt=+1.0:4/5) (v=7.5,vp=1.50,dt=+1.0:10/10) (v=8.0,vp=1.50,dt=+1.5:15/20) (v=5.5,vp=2.00,dt=+0.5:5/5) (v=6.0,vp=2.00,dt=+0.5:5/5) (v=7.0,vp=2.00,dt=+0.5:3/5) (v=6.5,vp=2.00,dt=+1.0:5/5) (v=7.0,vp=2.00,dt=+1.0:4/5) (v=7.5,vp=2.00,dt=+1.0:5/5) (v=5.5,vp=2.50,dt=+0.5:4/5) (v=6.0,vp=2.50,dt=+0.5:5/5) (v=5.5,vp=2.50,dt=+1.0:4/5) (v=6.5,vp=2.50,dt=+1.0:4/5) (v=7.0,vp=2.50,dt=+1.0:5/5) (v=7.5,vp=2.50,dt=+1.0:5/5) (v=5.5,vp=3.00,dt=+0.5:5/5) (v=6.0,vp=3.00,dt=+0.5:5/5) (v=7.0,vp=3.00,dt=+0.5:3/5) (v=5.5,vp=3.00,dt=+1.0:5/5) (v=6.0,vp=3.00,dt=+1.0:4/5) (v=6.5,vp=3.00,dt=+1.0:5/5) (v=7.0,vp=3.00,dt=+1.0:5/5) (v=7.5,vp=3.00,dt=+1.0:5/5) (v=7.5,vp=3.00,dt=+1.5:9/20)
+
