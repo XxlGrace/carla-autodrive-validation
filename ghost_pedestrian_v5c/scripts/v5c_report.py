@@ -320,7 +320,8 @@ A("* `fig3_grid_*`, `fig3_stacked_*` — all 34 base-grid slices "
   "(small multiples with k/n; stacked views).")
 A("* `fig4a–d` — VAD danger phase, p*, window widths, interval plot.")
 A("* `fig5_lead_B_zoom` — LEAD local peak B with C4-A grid and C4-B cells.")
-A("* `fig6a_overlay`, `fig6b_difference` — model overlay and D map.")
+A("* `fig6a_overlay`, `fig6b_difference` — model overlay and D map; "
+  "`interactive/fig6_overlay.html` (three scenes, hover with k/n and D).")
 A("* `fig7_resolution_coverage` — coverage and yield by stage.")
 A("* `figS1_c2_offset_map` — C2 classification against corners.\n")
 
