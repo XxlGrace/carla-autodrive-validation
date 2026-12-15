@@ -676,6 +676,44 @@ def fig6():
     cb = fig.colorbar(sc, ax=ax, fraction=.03, pad=.1)
     cb.set_label("D (blue = VAD higher, red = LEAD higher)")
     save(fig, "fig6b_difference")
+    # interactive overlay + difference
+    try:
+        import plotly.graph_objects as go
+        from plotly.subplots import make_subplots
+        hf = make_subplots(rows=1, cols=3,
+                           specs=[[{"type": "scene"}] * 3],
+                           subplot_titles=("LEAD high", "VAD high",
+                                           "D = p_LEAD - p_VAD"))
+        for pi, (m, ttl) in enumerate((("lead", "LEAD"), ("vad", "VAD"))):
+            hi = [(v, vp, dt) for v, vp, dt, cl, cv in common
+                  if is_high(cl if m == "lead" else cv)]
+            hf.add_trace(go.Scatter3d(
+                x=[p[0] for p in hi], y=[p[1] for p in hi],
+                z=[p[2] for p in hi], mode="markers",
+                marker=dict(size=5, color=LEAD_C if m == "lead" else VAD_C,
+                            line=dict(width=.3, color="black")),
+                text=["%s: v_e=%.2f vp=%.2f dt=%+.2f" % (ttl, p[0], p[1], p[2])
+                      for p in hi], hoverinfo="text", name=ttl + " high"),
+                row=1, col=pi + 1)
+        txt = ["v_e=%.2f vp=%.2f dt=%+.2f<br>LEAD %d/%d (%.2f)<br>VAD %d/%d (%.2f)<br>D=%+.2f"
+               % (v, vp, dt, cl["k"], cl["n"], cl["rate"], cv["k"], cv["n"],
+                  cv["rate"], cl["rate"] - cv["rate"])
+               for v, vp, dt, cl, cv in common]
+        hf.add_trace(go.Scatter3d(
+            x=[p[0] for p in common], y=[p[1] for p in common],
+            z=[p[2] for p in common], mode="markers",
+            marker=dict(size=5, color=ds, colorscale="RdBu_r", cmin=-1,
+                        cmax=1, line=dict(width=.3, color="black")),
+            text=txt, hoverinfo="text", name="D"), row=1, col=3)
+        for j in (1, 2, 3):
+            hf.update_scenes(xaxis_title="v_e", yaxis_title="vp",
+                             zaxis_title="dt", row=1, col=j)
+        hf.update_layout(title="V5-C model comparison (hover for k/n, rate, D)",
+                         height=620)
+        hf.write_html(os.path.join(INT, "fig6_overlay.html"),
+                      include_plotlyjs=True)
+    except Exception as e:
+        print("fig6 html skipped", e)
     print("fig6 done")
 
 

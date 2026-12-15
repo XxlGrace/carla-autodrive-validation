@@ -392,7 +392,7 @@ Yield figures compare stages with different budgets and are descriptive only. `b
 * `fig3_grid_*`, `fig3_stacked_*` — all 34 base-grid slices (small multiples with k/n; stacked views).
 * `fig4a–d` — VAD danger phase, p*, window widths, interval plot.
 * `fig5_lead_B_zoom` — LEAD local peak B with C4-A grid and C4-B cells.
-* `fig6a_overlay`, `fig6b_difference` — model overlay and D map.
+* `fig6a_overlay`, `fig6b_difference` — model overlay and D map; `interactive/fig6_overlay.html` (three scenes, hover with k/n and D).
 * `fig7_resolution_coverage` — coverage and yield by stage.
 * `figS1_c2_offset_map` — C2 classification against corners.
 
