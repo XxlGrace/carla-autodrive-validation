@@ -1,0 +1,43 @@
+# V5-C base-grid connectivity (0.5 m/s, 0.5 s; base cells only)
+
+Confirmed high: Wilson lower >= tau; potential: upper >= tau.
+A=(6.0,1.5,-1.0), B=(7.5,1.5,-1.0).
+
+lead tau=0.2 rule=6 confirmed nodes= 32 comps= 3 sizes=27,4,1 A=in(27) B=in(1) AB=diff
+lead tau=0.2 rule=6 potential nodes=157 comps= 2 sizes=156,1 A=in(156) B=in(1) AB=diff
+lead tau=0.2 rule=18 confirmed nodes= 32 comps= 1 sizes=32 A=in(32) B=in(32) AB=same
+lead tau=0.2 rule=18 potential nodes=157 comps= 1 sizes=157 A=in(157) B=in(157) AB=same
+lead tau=0.2 rule=26 confirmed nodes= 32 comps= 1 sizes=32 A=in(32) B=in(32) AB=same
+lead tau=0.2 rule=26 potential nodes=157 comps= 1 sizes=157 A=in(157) B=in(157) AB=same
+lead tau=0.5 rule=6 confirmed nodes= 16 comps= 2 sizes=14,2 A=in(14) B=out(0) AB=-
+lead tau=0.5 rule=6 potential nodes= 53 comps= 8 sizes=42,4,2,1,1,1,1,1 A=in(42) B=in(1) AB=diff
+lead tau=0.5 rule=18 confirmed nodes= 16 comps= 1 sizes=16 A=in(16) B=out(0) AB=-
+lead tau=0.5 rule=18 potential nodes= 53 comps= 2 sizes=52,1 A=in(52) B=in(1) AB=diff
+lead tau=0.5 rule=26 confirmed nodes= 16 comps= 1 sizes=16 A=in(16) B=out(0) AB=-
+lead tau=0.5 rule=26 potential nodes= 53 comps= 1 sizes=53 A=in(53) B=in(53) AB=same
+lead tau=0.8 rule=6 confirmed nodes=  3 comps= 3 sizes=1,1,1 A=in(1) B=out(0) AB=-
+lead tau=0.8 rule=6 potential nodes= 28 comps= 3 sizes=26,1,1 A=in(26) B=out(0) AB=-
+lead tau=0.8 rule=18 confirmed nodes=  3 comps= 3 sizes=1,1,1 A=in(1) B=out(0) AB=-
+lead tau=0.8 rule=18 potential nodes= 28 comps= 2 sizes=27,1 A=in(27) B=out(0) AB=-
+lead tau=0.8 rule=26 confirmed nodes=  3 comps= 3 sizes=1,1,1 A=in(1) B=out(0) AB=-
+lead tau=0.8 rule=26 potential nodes= 28 comps= 2 sizes=27,1 A=in(27) B=out(0) AB=-
+
+vad tau=0.2 rule=6 confirmed nodes= 38 comps= 1 sizes=38 A=out(0) B=out(0) AB=-
+vad tau=0.2 rule=6 potential nodes=157 comps= 1 sizes=157 A=out(0) B=out(0) AB=-
+vad tau=0.2 rule=18 confirmed nodes= 38 comps= 1 sizes=38 A=out(0) B=out(0) AB=-
+vad tau=0.2 rule=18 potential nodes=157 comps= 1 sizes=157 A=out(0) B=out(0) AB=-
+vad tau=0.2 rule=26 confirmed nodes= 38 comps= 1 sizes=38 A=out(0) B=out(0) AB=-
+vad tau=0.2 rule=26 potential nodes=157 comps= 1 sizes=157 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=6 confirmed nodes= 25 comps= 2 sizes=23,2 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=6 potential nodes= 52 comps= 1 sizes=52 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=18 confirmed nodes= 25 comps= 1 sizes=25 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=18 potential nodes= 52 comps= 1 sizes=52 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=26 confirmed nodes= 25 comps= 1 sizes=25 A=out(0) B=out(0) AB=-
+vad tau=0.5 rule=26 potential nodes= 52 comps= 1 sizes=52 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=6 confirmed nodes=  2 comps= 2 sizes=1,1 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=6 potential nodes= 34 comps= 1 sizes=34 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=18 confirmed nodes=  2 comps= 2 sizes=1,1 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=18 potential nodes= 34 comps= 1 sizes=34 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=26 confirmed nodes=  2 comps= 2 sizes=1,1 A=out(0) B=out(0) AB=-
+vad tau=0.8 rule=26 potential nodes= 34 comps= 1 sizes=34 A=out(0) B=out(0) AB=-
+

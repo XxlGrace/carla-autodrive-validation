@@ -1,0 +1,9 @@
+design,n_ref,covered,R,reference
+1-D lines,70,6,0.086,base_coarse
+all 2-D planes,70,39,0.557,base_coarse
+3-D coarse (V5),70,70,1.000,base_coarse
+3-D refined (V5-C),70,70,1.000,base_coarse
+1-D lines,159,6,0.038,all_refined
+all 2-D planes,159,79,0.497,all_refined
+3-D coarse (V5),159,70,0.440,all_refined
+3-D refined (V5-C),159,159,1.000,all_refined

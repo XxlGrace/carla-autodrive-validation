@@ -1,0 +1,3 @@
+C4A lead rule=6 high_nodes=2 comps=2 sizes=1,1
+C4A lead rule=18 high_nodes=2 comps=1 sizes=2
+C4A lead rule=26 high_nodes=2 comps=1 sizes=2

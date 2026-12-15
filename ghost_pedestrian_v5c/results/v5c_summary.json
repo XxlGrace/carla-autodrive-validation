@@ -1,0 +1,43 @@
+{
+ "runs_all": 4412,
+ "valid_all": 4374,
+ "v5c_runs": 1142,
+ "v5c_valid": 1142,
+ "v5c_by_set": {
+  "c1": 7,
+  "c2": 500,
+  "c3a": 145,
+  "c3b": 125,
+  "c4a": 90,
+  "c4b": 105,
+  "c5": 125,
+  "c4c": 30,
+  "c3c": 15
+ },
+ "c2_labels": {
+  "not_high": 79,
+  "extension": 21
+ },
+ "c3_peaks": 22,
+ "c3_peak_high": 22,
+ "c3_shifted": 18,
+ "c3_boundary": 0,
+ "audit": {
+  "p_error": {
+   "n": 1008,
+   "max": 0.05,
+   "median": 0.019
+  },
+  "release_lag": {
+   "n": 1142,
+   "max": 0.05,
+   "median": 0.019
+  },
+  "approach_time_error": {
+   "n": 1142,
+   "max": 0.0492,
+   "median": 0.0077
+  }
+ },
+ "xml_mismatch_v5c": 0
+}

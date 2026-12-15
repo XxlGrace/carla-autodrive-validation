@@ -1,0 +1,4 @@
+model,v,vp,dt,n,k,rate,lo,hi,class20
+lead,6.5,2.5,1.5,5,0,0.000,0.0,0.4345,uncertain
+lead,8.0,3.0,-1.0,5,0,0.000,0.0,0.4345,uncertain
+vad,8.0,2.5,-1.0,5,0,0.000,0.0,0.4345,uncertain

@@ -1,0 +1,9 @@
+# V5-C base-grid model overlap (common tested base cells)
+
+common tested cells: 168
+tau=0.2 both=0 lead_only=32 vad_only=38 jaccard=0.000
+  clear one-high-one-low (other hi < tau): 3
+tau=0.5 both=0 lead_only=16 vad_only=25 jaccard=0.000
+  clear one-high-one-low (other hi < tau): 16
+D mean -0.030 median 0.000 lead>+0.2 40 vad<-0.2 42
+base cells with Wilson-confirmed one-sided high at tau=0.2: 6
