@@ -1,0 +1,14 @@
+# V6 model overlap on 168 common base cells
+
+{'rule': 'collision', 'tau': 0.2, 'common': 168, 'lead_high': 32, 'vad_high': 38, 'both_high': 0, 'lead_only': 32, 'vad_only': 38, 'jaccard': '0.000', 'clear_diff': 6, 'uncertain_both': 84}
+{'rule': 'collision', 'tau': 0.5, 'common': 168, 'lead_high': 16, 'vad_high': 25, 'both_high': 0, 'lead_only': 16, 'vad_only': 25, 'jaccard': '0.000', 'clear_diff': 36, 'uncertain_both': 4}
+{'rule': 'collision', 'tau': 0.8, 'common': 168, 'lead_high': 3, 'vad_high': 2, 'both_high': 0, 'lead_only': 3, 'vad_only': 2, 'jaccard': '0.000', 'clear_diff': 5, 'uncertain_both': 0}
+{'rule': 'ttc<0.5', 'tau': 0.2, 'common': 168, 'lead_high': 52, 'vad_high': 67, 'both_high': 6, 'lead_only': 46, 'vad_only': 61, 'jaccard': '0.053', 'clear_diff': 9, 'uncertain_both': 50}
+{'rule': 'ttc<0.5', 'tau': 0.5, 'common': 168, 'lead_high': 33, 'vad_high': 53, 'both_high': 2, 'lead_only': 31, 'vad_only': 51, 'jaccard': '0.024', 'clear_diff': 68, 'uncertain_both': 3}
+{'rule': 'ttc<0.5', 'tau': 0.8, 'common': 168, 'lead_high': 3, 'vad_high': 7, 'both_high': 0, 'lead_only': 3, 'vad_only': 7, 'jaccard': '0.000', 'clear_diff': 10, 'uncertain_both': 5}
+{'rule': 'ttc<1.0', 'tau': 0.2, 'common': 168, 'lead_high': 66, 'vad_high': 79, 'both_high': 12, 'lead_only': 54, 'vad_only': 67, 'jaccard': '0.090', 'clear_diff': 8, 'uncertain_both': 33}
+{'rule': 'ttc<1.0', 'tau': 0.5, 'common': 168, 'lead_high': 55, 'vad_high': 63, 'both_high': 3, 'lead_only': 52, 'vad_only': 60, 'jaccard': '0.026', 'clear_diff': 89, 'uncertain_both': 4}
+{'rule': 'ttc<1.0', 'tau': 0.8, 'common': 168, 'lead_high': 10, 'vad_high': 9, 'both_high': 0, 'lead_only': 10, 'vad_only': 9, 'jaccard': '0.000', 'clear_diff': 18, 'uncertain_both': 9}
+{'rule': 'ttc<1.5', 'tau': 0.2, 'common': 168, 'lead_high': 67, 'vad_high': 114, 'both_high': 36, 'lead_only': 31, 'vad_only': 78, 'jaccard': '0.248', 'clear_diff': 7, 'uncertain_both': 22}
+{'rule': 'ttc<1.5', 'tau': 0.5, 'common': 168, 'lead_high': 60, 'vad_high': 94, 'both_high': 26, 'lead_only': 34, 'vad_only': 68, 'jaccard': '0.203', 'clear_diff': 74, 'uncertain_both': 3}
+{'rule': 'ttc<1.5', 'tau': 0.8, 'common': 168, 'lead_high': 15, 'vad_high': 13, 'both_high': 3, 'lead_only': 12, 'vad_only': 10, 'jaccard': '0.120', 'clear_diff': 13, 'uncertain_both': 24}

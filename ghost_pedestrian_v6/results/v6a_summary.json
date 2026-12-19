@@ -1,0 +1,74 @@
+{
+ "n_runs": 40,
+ "models": {
+  "lead": 20,
+  "vad": 20
+ },
+ "collisions": 19,
+ "ref_near_miss": 16,
+ "off_near_miss": 16,
+ "ref_failure": 35,
+ "off_failure": 35,
+ "failure_agreement": 40,
+ "min_ttc_abs_err_mean": 0.0107725,
+ "min_ttc_abs_err_max": 0.0957,
+ "min_ttc_abs_err_median": 0.0,
+ "first_lt1_err_mean": 0.02,
+ "first_lt1_err_max": 0.15,
+ "min_time_err_max": 0.2,
+ "frame_mae_mean": 0.01925,
+ "frame_mae_max": 0.0702,
+ "frame_class_mismatches": 54,
+ "frame_inf_mismatches": 81,
+ "yaw_mae_deg_mean": 1.351675,
+ "yaw_mae_deg_max_run": 9.347,
+ "yaw_max_deg_max": 19.318,
+ "vel_err_mean_max": 0.259,
+ "geometry": {
+  "ego_bbox_hl": [
+   2.4462,
+   2.4462
+  ],
+  "ego_bbox_hw": [
+   0.9184,
+   0.9184
+  ],
+  "ego_bbox_off_x": [
+   -0.0063,
+   -0.0063
+  ],
+  "ego_bbox_off_y": [
+   0.0,
+   0.0
+  ],
+  "ego_bbox_hz": [
+   0.7451,
+   0.7451
+  ],
+  "walker_bbox_hl": [
+   0.1877,
+   0.1877
+  ],
+  "walker_bbox_hw": [
+   0.1877,
+   0.1877
+  ],
+  "walker_bbox_hz": [
+   0.93,
+   0.93
+  ],
+  "walker_bbox_off_x": [
+   0.0,
+   0.0
+  ],
+  "walker_bbox_off_y": [
+   0.0,
+   0.0
+  ],
+  "constants": {
+   "EGO_HL": 2.4462,
+   "EGO_HW": 0.9184,
+   "PED_R": 0.2654
+  }
+ }
+}

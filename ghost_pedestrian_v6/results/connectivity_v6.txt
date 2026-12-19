@@ -1,0 +1,89 @@
+# V6 connectivity on base grid: collision vs failure (collision or TTC<1s)
+
+Confirmed high: Wilson lower >= tau; potential: upper >= tau.
+A=(6.0,1.5,-1.0), B=(7.5,1.5,-1.0).
+
+lead collision tau=0.2 rule=6 confirmed nodes= 32 comps= 3 sizes=27,4,1 A=in B=in AB=diff
+lead collision tau=0.2 rule=6 potential nodes=157 comps= 2 sizes=156,1 A=in B=in AB=diff
+lead collision tau=0.2 rule=18 confirmed nodes= 32 comps= 1 sizes=32 A=in B=in AB=same
+lead collision tau=0.2 rule=18 potential nodes=157 comps= 1 sizes=157 A=in B=in AB=same
+lead collision tau=0.2 rule=26 confirmed nodes= 32 comps= 1 sizes=32 A=in B=in AB=same
+lead collision tau=0.2 rule=26 potential nodes=157 comps= 1 sizes=157 A=in B=in AB=same
+
+lead collision tau=0.5 rule=6 confirmed nodes= 16 comps= 2 sizes=14,2 A=in B=out AB=-
+lead collision tau=0.5 rule=6 potential nodes= 53 comps= 8 sizes=42,4,2,1,1,1,1,1 A=in B=in AB=diff
+lead collision tau=0.5 rule=18 confirmed nodes= 16 comps= 1 sizes=16 A=in B=out AB=-
+lead collision tau=0.5 rule=18 potential nodes= 53 comps= 2 sizes=52,1 A=in B=in AB=diff
+lead collision tau=0.5 rule=26 confirmed nodes= 16 comps= 1 sizes=16 A=in B=out AB=-
+lead collision tau=0.5 rule=26 potential nodes= 53 comps= 1 sizes=53 A=in B=in AB=same
+
+lead collision tau=0.8 rule=6 confirmed nodes=  3 comps= 3 sizes=1,1,1 A=in B=out AB=-
+lead collision tau=0.8 rule=6 potential nodes= 28 comps= 3 sizes=26,1,1 A=in B=out AB=-
+lead collision tau=0.8 rule=18 confirmed nodes=  3 comps= 3 sizes=1,1,1 A=in B=out AB=-
+lead collision tau=0.8 rule=18 potential nodes= 28 comps= 2 sizes=27,1 A=in B=out AB=-
+lead collision tau=0.8 rule=26 confirmed nodes=  3 comps= 3 sizes=1,1,1 A=in B=out AB=-
+lead collision tau=0.8 rule=26 potential nodes= 28 comps= 2 sizes=27,1 A=in B=out AB=-
+
+lead failure   tau=0.2 rule=6 confirmed nodes= 66 comps= 2 sizes=65,1 A=in B=in AB=same
+lead failure   tau=0.2 rule=6 potential nodes=161 comps= 1 sizes=161 A=in B=in AB=same
+lead failure   tau=0.2 rule=18 confirmed nodes= 66 comps= 2 sizes=65,1 A=in B=in AB=same
+lead failure   tau=0.2 rule=18 potential nodes=161 comps= 1 sizes=161 A=in B=in AB=same
+lead failure   tau=0.2 rule=26 confirmed nodes= 66 comps= 2 sizes=65,1 A=in B=in AB=same
+lead failure   tau=0.2 rule=26 potential nodes=161 comps= 1 sizes=161 A=in B=in AB=same
+
+lead failure   tau=0.5 rule=6 confirmed nodes= 55 comps= 1 sizes=55 A=in B=in AB=same
+lead failure   tau=0.5 rule=6 potential nodes= 81 comps= 6 sizes=74,3,1,1,1,1 A=in B=in AB=same
+lead failure   tau=0.5 rule=18 confirmed nodes= 55 comps= 1 sizes=55 A=in B=in AB=same
+lead failure   tau=0.5 rule=18 potential nodes= 81 comps= 1 sizes=81 A=in B=in AB=same
+lead failure   tau=0.5 rule=26 confirmed nodes= 55 comps= 1 sizes=55 A=in B=in AB=same
+lead failure   tau=0.5 rule=26 potential nodes= 81 comps= 1 sizes=81 A=in B=in AB=same
+
+lead failure   tau=0.8 rule=6 confirmed nodes= 10 comps= 5 sizes=4,3,1,1,1 A=in B=in AB=diff
+lead failure   tau=0.8 rule=6 potential nodes= 64 comps= 2 sizes=63,1 A=in B=in AB=same
+lead failure   tau=0.8 rule=18 confirmed nodes= 10 comps= 4 sizes=7,1,1,1 A=in B=in AB=diff
+lead failure   tau=0.8 rule=18 potential nodes= 64 comps= 2 sizes=63,1 A=in B=in AB=same
+lead failure   tau=0.8 rule=26 confirmed nodes= 10 comps= 4 sizes=7,1,1,1 A=in B=in AB=diff
+lead failure   tau=0.8 rule=26 potential nodes= 64 comps= 2 sizes=63,1 A=in B=in AB=same
+
+vad collision tau=0.2 rule=6 confirmed nodes= 38 comps= 1 sizes=38 A=out B=out AB=-
+vad collision tau=0.2 rule=6 potential nodes=157 comps= 1 sizes=157 A=out B=out AB=-
+vad collision tau=0.2 rule=18 confirmed nodes= 38 comps= 1 sizes=38 A=out B=out AB=-
+vad collision tau=0.2 rule=18 potential nodes=157 comps= 1 sizes=157 A=out B=out AB=-
+vad collision tau=0.2 rule=26 confirmed nodes= 38 comps= 1 sizes=38 A=out B=out AB=-
+vad collision tau=0.2 rule=26 potential nodes=157 comps= 1 sizes=157 A=out B=out AB=-
+
+vad collision tau=0.5 rule=6 confirmed nodes= 25 comps= 2 sizes=23,2 A=out B=out AB=-
+vad collision tau=0.5 rule=6 potential nodes= 52 comps= 1 sizes=52 A=out B=out AB=-
+vad collision tau=0.5 rule=18 confirmed nodes= 25 comps= 1 sizes=25 A=out B=out AB=-
+vad collision tau=0.5 rule=18 potential nodes= 52 comps= 1 sizes=52 A=out B=out AB=-
+vad collision tau=0.5 rule=26 confirmed nodes= 25 comps= 1 sizes=25 A=out B=out AB=-
+vad collision tau=0.5 rule=26 potential nodes= 52 comps= 1 sizes=52 A=out B=out AB=-
+
+vad collision tau=0.8 rule=6 confirmed nodes=  2 comps= 2 sizes=1,1 A=out B=out AB=-
+vad collision tau=0.8 rule=6 potential nodes= 34 comps= 1 sizes=34 A=out B=out AB=-
+vad collision tau=0.8 rule=18 confirmed nodes=  2 comps= 2 sizes=1,1 A=out B=out AB=-
+vad collision tau=0.8 rule=18 potential nodes= 34 comps= 1 sizes=34 A=out B=out AB=-
+vad collision tau=0.8 rule=26 confirmed nodes=  2 comps= 2 sizes=1,1 A=out B=out AB=-
+vad collision tau=0.8 rule=26 potential nodes= 34 comps= 1 sizes=34 A=out B=out AB=-
+
+vad failure   tau=0.2 rule=6 confirmed nodes= 79 comps= 1 sizes=79 A=out B=out AB=-
+vad failure   tau=0.2 rule=6 potential nodes=164 comps= 1 sizes=164 A=in B=in AB=same
+vad failure   tau=0.2 rule=18 confirmed nodes= 79 comps= 1 sizes=79 A=out B=out AB=-
+vad failure   tau=0.2 rule=18 potential nodes=164 comps= 1 sizes=164 A=in B=in AB=same
+vad failure   tau=0.2 rule=26 confirmed nodes= 79 comps= 1 sizes=79 A=out B=out AB=-
+vad failure   tau=0.2 rule=26 potential nodes=164 comps= 1 sizes=164 A=in B=in AB=same
+
+vad failure   tau=0.5 rule=6 confirmed nodes= 63 comps= 1 sizes=63 A=out B=out AB=-
+vad failure   tau=0.5 rule=6 potential nodes= 93 comps= 1 sizes=93 A=in B=out AB=-
+vad failure   tau=0.5 rule=18 confirmed nodes= 63 comps= 1 sizes=63 A=out B=out AB=-
+vad failure   tau=0.5 rule=18 potential nodes= 93 comps= 1 sizes=93 A=in B=out AB=-
+vad failure   tau=0.5 rule=26 confirmed nodes= 63 comps= 1 sizes=63 A=out B=out AB=-
+vad failure   tau=0.5 rule=26 potential nodes= 93 comps= 1 sizes=93 A=in B=out AB=-
+
+vad failure   tau=0.8 rule=6 confirmed nodes=  9 comps= 8 sizes=2,1,1,1,1,1,1,1 A=out B=out AB=-
+vad failure   tau=0.8 rule=6 potential nodes= 77 comps= 1 sizes=77 A=out B=out AB=-
+vad failure   tau=0.8 rule=18 confirmed nodes=  9 comps= 4 sizes=4,2,2,1 A=out B=out AB=-
+vad failure   tau=0.8 rule=18 potential nodes= 77 comps= 1 sizes=77 A=out B=out AB=-
+vad failure   tau=0.8 rule=26 confirmed nodes=  9 comps= 3 sizes=6,2,1 A=out B=out AB=-
+vad failure   tau=0.8 rule=26 potential nodes= 77 comps= 1 sizes=77 A=out B=out AB=-
+

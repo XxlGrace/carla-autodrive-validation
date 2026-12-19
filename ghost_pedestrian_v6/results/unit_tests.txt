@@ -1,0 +1,14 @@
+constructed cross-check: 0 mismatches / 80, finite 80
+ped_side_stationary_ego      got 1.8375       exp 1.8375       OK
+rear_end                     got 2.4000       exp 2.4000       OK
+head_on                      got 2.1500       exp 2.1500       OK
+staggered_inf                got inf          exp inf          OK
+parallel_same_speed          got inf          exp inf          OK
+stationary_both_far          got inf          exp inf          OK
+grazing_miss                 got inf          exp inf          OK
+tangent_just_miss            got inf          exp inf          OK
+already_overlap              got 0.0000       exp 0.0000       OK
+rotated_90                   got 1.0286       exp 1.0286       OK
+corner_diag                  got 4.6000       exp 4.6000       OK
+random cross-check: 0 mismatches / 150 (inf cases 116); mism=0
+ALL_OK

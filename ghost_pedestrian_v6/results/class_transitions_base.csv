@@ -1,0 +1,7 @@
+col_class20,fail_class20,cells
+high,high,70
+low,high,8
+low,low,11
+low,uncertain,3
+uncertain,high,67
+uncertain,uncertain,177

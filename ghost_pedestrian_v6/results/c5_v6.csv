@@ -1,0 +1,9 @@
+v_e,v_p,dt,lead_n,lead_k_col,lead_p_col,lead_col_class20,lead_k_nm,lead_k_fail,lead_p_fail,lead_fail_class20,vad_n,vad_k_col,vad_p_col,vad_col_class20,vad_k_nm,vad_k_fail,vad_p_fail,vad_fail_class20
+6.0,1.5,-1.0,20,20,1.0000,high,0,20,1.0000,high,20,0,0.0000,low,7,7,0.3500,uncertain
+7.5,1.5,-1.0,25,12,0.4800,high,13,25,1.0000,high,20,0,0.0000,low,3,3,0.1500,uncertain
+7.0,1.5,1.0,20,0,0.0000,low,0,0,0.0000,low,20,9,0.4500,high,11,20,1.0000,high
+8.0,1.5,1.5,20,0,0.0000,low,0,0,0.0000,low,20,15,0.7500,high,5,20,1.0000,high
+7.5,1.5,0.5,20,0,0.0000,low,0,0,0.0000,low,20,3,0.1500,uncertain,16,19,0.9500,high
+7.5,1.5,0.0,20,7,0.3500,uncertain,4,11,0.5500,high,20,0,0.0000,low,20,20,1.0000,high
+6.0,2.5,-0.5,20,20,1.0000,high,0,20,1.0000,high,20,0,0.0000,low,0,0,0.0000,low
+7.5,3.0,1.0,20,0,0.0000,low,0,0,0.0000,low,20,20,1.0000,high,0,20,1.0000,high
