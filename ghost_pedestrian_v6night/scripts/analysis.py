@@ -628,7 +628,7 @@ def main():
             {"failure": r["off_failure"] == 1, "source": "tonight",
              "run_id": r["run_id"]})
     pools_comb = {}
-    for k in set(list(pools_old) + list(pools_ton)):
+    for k in sorted(set(list(pools_old) + list(pools_ton))):
         # historical first, tonight in logical_repeat order
         old = sorted(pools_old.get(k, []), key=lambda x: x["run_id"])
         ton = sorted(pools_ton.get(k, []), key=lambda x: x["run_id"])
