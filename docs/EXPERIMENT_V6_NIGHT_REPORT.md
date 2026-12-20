@@ -214,6 +214,16 @@ D3 排序规则：若时间差路线（D1 粗点+第一层）未全部确认高�
 
 完整逐次尝试表见 `ttc_audit.csv`，复查清单见 `ttc_review_list.csv`；参考标签与离线标签导致任务 H/L/U 的变化见 `ttc_impact.csv`（本轮改变任务数 0）。最小 TTC 恰等于 1.0 s 不算近失；碰撞直接算失效。参考标签是同一恒速模型的完整状态重建，不是未来真实碰撞的真值。
 
+### 4.1b 未碰撞且离线 minTTC=0 的逐帧审计（下一轮优先检查）
+
+本轮 196 条未碰撞近失中有 **106 条**离线 minTTC 恰为 0；全部 `collision_any=0`、`safe_pass`、`collisions_all=[]`。逐帧审计（`ttc_zero_audit_full.csv`，使用 `trace_ext.jsonl` 完整状态）结论如下：
+
+- **不是离线航向/速度重建伪影**：106/106 的完整状态参考 minTTC 同样为 0；离线与参考 yaw 差绝对值中位 0.04°、最大 2.90°；改用无中心偏移几何或只按真实 ego 矩形/包围圆计算均不改变“已接触”判断。
+- **包围圆过近似造成 9 条假性 TTC=0**：这些运行中walker外接圆（r=0.2654 m）与自车矩形判定接触，但二维实际 bbox 从未重叠，最小精确 bbox 间隙 1.4–70.1 mm（中位 25.9 mm）；其余 97 条存在精确二维 bbox 重叠（最大穿透深度中位 222 mm、范围 5.5–373 mm）。
+- **几何位置集中在角点**：按首次重叠时自车局部坐标，front-right（lx>0, ly<0）89 条、rear-left（lx<0, ly>0）17 条；无侧向中段重叠。重叠持续 1–14 帧（中位 4 帧≈0.20 s），首次重叠发生在接管后 3.85–4.95 s。
+- **存在 CARLA 碰撞传感器漏报/不对称证据**：59/106 条在重叠时刻出现 walker 明显被推挤（walker 相邻帧速度 >2.3 m/s、最高 4.86 m/s；横向位置跳变最高 0.226 m；正常 safe/记录到的 collision 运行无此现象），其中前右 55 条、后左 4 条。与之对照，81 条 CARLA 记录到的行人碰撞全部位于另一侧（局部 ly>0：前左 57、后左 24），前右角重叠没有一条被记录为行人碰撞。这说明除二维矩形/圆近似外，还涉及 CARLA 碰撞传感器与 walker 碰撞体/接触方向的系统性漏检或不对称；本轮未保存逐帧 z 与原生碰撞体状态，需下一轮联合日志确认。
+- **对主结论的影响**：这 106 条均按主定义（碰撞或 TTC<1 s）已计入 failure；若以完整状态参考标签替换离线标签，全部任务的 H/L/U 变化数为 0（见 `ttc_impact.csv`），主结论不变。但“81 次碰撞 / 196 次近失”的碰撞–近失分解是 CARLA 传感器口径；若下一轮确认部分 walker 推挤为真实接触，碰撞数可能被低估、近失数被高估，而 failure 总数不变；F3 的“仅碰撞”及放宽 TTC 判据的敏感性需单列这一影响。
+
 ### 4.2 F3 判据×概率阈值与几何敏感性
 
 | dataset | geometry | criterion | TTC<thr(s) | alpha | cells | H | U | L |
@@ -456,6 +466,7 @@ D3 排序规则：若时间差路线（D1 粗点+第一层）未全部确认高�
 - 原始轨迹与完整运动状态：服务器 `~/Work/XXL/v6night_runs` 保留全部，并归档至 `~/Work/XXL/v6night_raw_2026-12-20.tar.zst`（14,967,472 bytes，SHA256 `cf5ad7757c35de1df90943c8dd152417036f789e9dba1687f074a64f1900b070`），独立备份分支 `raw-data-backup-v6night` 保存同一归档；`run_ledger.csv` 逐次可恢复；未覆盖 V6-B 或任何历史数据库/轨迹/权重；临时扩展记录场景已恢复为原冻结哈希 `ce96114f…`；本报告不自动对外发布。
 
 **下一步建议**：
+0. **下一轮最高优先**：对上述 106 条未碰撞且离线 minTTC=0 的运行（尤其 59 条出现 walker 推挤与 81 条传感器口径碰撞）补充逐帧 z、碰撞体/骨架状态与原生 collision 事件日志，核查前右/后左角点接触与碰撞传感器漏检/不对称；离线 TTC 同时保留矩形–方形与矩形–圆两套接触判据，并把碰撞–近失分解与 failure 总数分开报告。
 1. 对预算截止未结清的 `next.csv` 行按原脚本断点续跑（先复核在途与无效记录，禁止整表重派）。
 2. 对已确认低点阻断的路线记录边界；对仍为 U 的节点只做下一轮独立固定样本确认，不把探索性追加当确认。
 3. 若需路径级统计，先冻结节点集合并预注册独立确认批次与同时置信区间方案。
@@ -465,7 +476,7 @@ D3 排序规则：若时间差路线（D1 粗点+第一层）未全部确认高�
 
 - 报告：`morning_report.md`；机器可读汇总：`results/summary.json`。
 - 账本与队列：`results/run_ledger.csv`、`results/progress.csv`、`results/next.csv`、`results/cells_by_batch.csv`、`results/path_nodes.csv`、`results/decisions.csv`。
-- TTC 与敏感性：`results/ttc_audit.csv`、`results/ttc_crosstab_by_batch.csv`、`results/ttc_impact.csv`、`results/ttc_review_list.csv`、`results/sensitivity.csv`、`results/F1_*.csv`、`results/F2_*.csv`、`results/F3_criteria_threshold.csv`、`results/F4_*.csv`、`results/geometry_flip_points.csv`、`results/C3L_resolution.csv`、`results/C3V_resolution.csv`。
+- TTC 与敏感性：`results/ttc_audit.csv`、`results/ttc_crosstab_by_batch.csv`、`results/ttc_impact.csv`、`results/ttc_review_list.csv`、`results/ttc_zero_audit.csv`、`results/ttc_zero_audit_full.csv`、`results/sensitivity.csv`、`results/F1_*.csv`、`results/F2_*.csv`、`results/F3_criteria_threshold.csv`、`results/F4_*.csv`、`results/geometry_flip_points.csv`、`results/C3L_resolution.csv`、`results/C3V_resolution.csv`。
 - 其他：`results/readback_audit.csv`、`results/E_repeatability.csv`、`results/model_overlap.csv`、`results/frozen12_before_after.csv`、`results/stats_confirmation.csv`、`results/A2_error_audit.csv`、`results/trajectory_examples_meta.csv`。
 - 论文候选图（PNG + 矢量 PDF，图中标注样本量、Wilson 95% 区间、H/L/U/未测）：
   - `results/figures/fig1_vad_dt_routes.png` / `.pdf`：VAD 原直线（dt=0，含 D0 中点）与时间差路线（dt=+0.5 粗线 + D1 绕行）。
