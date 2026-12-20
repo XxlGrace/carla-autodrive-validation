@@ -353,7 +353,7 @@ def main():
             "min_ttc_abs_err_max": ("%.6f" % max(fr_errs)) if fr_errs else "",
         })
     write_csv(RES + "/ttc_crosstab_by_batch.csv", cross_rows)
-    review = [a for a in audit_rows if (a["count_valid"] == 1 and (a["ttc_agree"] == "0" or a["ttc_quality"] != "ok")) or a["near_threshold_0p9_1p1"] == "1"]
+    review = [a for a in audit_rows if (str(a["count_valid"]) == "1" and (str(a["ttc_agree"]) == "0" or str(a["ttc_quality"]) != "ok")) or str(a["near_threshold_0p9_1p1"]) == "1"]
     write_csv(RES + "/ttc_review_list.csv", review)
 
     # TTC label impact: recompute task labels using ref vs off labels
