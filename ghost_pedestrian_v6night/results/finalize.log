@@ -1,0 +1,8 @@
+finalize start 2026-12-20T08:59:17+08:00
+offline_geo rc=0 2026-12-20T08:59:18+08:00
+analysis rc=0 2026-12-20T08:59:23+08:00
+figures rc=0 2026-12-20T08:59:27+08:00
+report rc=0 2026-12-20T08:59:27+08:00
+archive rc=0 2026-12-20T08:59:27+08:00
+-rw-rw-r-- 1 lab2439 lab2439 14967472 Dec 20 08:59 /home/lab2439/Work/XXL/v6night_raw_2026-12-20.tar.zst
+finalize done 2026-12-20T08:59:27+08:00

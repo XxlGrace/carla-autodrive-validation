@@ -1,0 +1,16 @@
+task,group,model,v,vp,dt,kind,initial_valid,topup_valid,old_k,old_n,route,order,new_done,new_valid,next_valid,priority,rule
+EFL_01,E,lead,5.50000,2.00000,+0.50000,fixed,10,0,3,5,EF,53,6,10,4,50,always
+ERL_01,E,lead,5.50000,2.00000,+0.50000,newseed,10,0,3,5,ER,54,6,10,4,50,always
+EFL_02,E,lead,7.00000,1.50000,-0.50000,fixed,10,0,45,60,EF,55,6,10,4,50,always
+ERL_02,E,lead,7.00000,1.50000,-0.50000,newseed,10,0,45,60,ER,56,6,10,4,50,always
+EFL_03,E,lead,7.50000,1.50000,-1.00000,fixed,10,0,25,25,EF,57,6,10,4,50,always
+ERL_03,E,lead,7.50000,1.50000,-1.00000,newseed,10,0,25,25,ER,58,6,10,4,50,always
+EFV_01,E,vad,7.50000,2.00000,+0.00000,fixed,10,0,3,5,EF,59,6,10,4,50,always
+ERV_01,E,vad,7.50000,2.00000,+0.00000,newseed,10,0,3,5,ER,60,6,10,4,50,always
+EFV_02,E,vad,7.50000,1.50000,+1.50000,fixed,10,0,10,25,EF,61,6,10,4,50,always
+ERV_02,E,vad,7.50000,1.50000,+1.50000,newseed,10,0,10,25,ER,62,6,10,4,50,always
+EFV_03,E,vad,7.50000,1.50000,-0.50000,fixed,10,0,3,5,EF,63,6,10,4,50,always
+ERV_03,E,vad,7.50000,1.50000,-0.50000,newseed,10,0,3,5,ER,64,5,10,5,50,always
+X2_01,X2,vad,7.50000,1.50000,-0.62500,normal,10,0,,,X2,85,0,10,10,63,C3V_gap>=0.40:C3V_02-C3V_03:0.700
+X2_02,X2,vad,7.50000,1.50000,-0.37500,normal,10,0,,,X2,86,0,10,10,63,C3V_gap>=0.40:C3V_02-C3V_03:0.700
+X2_03,X2,vad,7.50000,1.50000,+1.62500,normal,10,0,,,X2,87,0,10,10,63,C3V_gap>=0.40:C3V_02-C3V_03:0.700

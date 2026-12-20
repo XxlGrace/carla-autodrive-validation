@@ -1,0 +1,140 @@
+analysis done: valid 591 attempts 595 invalid 4
+route conclusions: {
+ "C1_dt0": {
+  "conclusion": "insufficient_evidence_U_or_missing",
+  "nH": 1,
+  "nL": 0,
+  "nU": 3,
+  "nN": 0,
+  "n_measured": 4,
+  "all_settled": 1
+ },
+ "C1_dt05": {
+  "conclusion": "all_H_settled_supported_path_in_listed_nodes",
+  "nH": 4,
+  "nL": 0,
+  "nU": 0,
+  "nN": 0,
+  "n_measured": 4,
+  "all_settled": 1
+ },
+ "D0": {
+  "conclusion": "unmeasured_or_untriggered_nodes",
+  "nH": 1,
+  "nL": 0,
+  "nU": 1,
+  "nN": 3,
+  "n_measured": 2,
+  "all_settled": 0
+ },
+ "D1": {
+  "conclusion": "unmeasured_or_untriggered_nodes",
+  "nH": 5,
+  "nL": 0,
+  "nU": 1,
+  "nN": 5,
+  "n_measured": 6,
+  "all_settled": 0
+ },
+ "D4": {
+  "conclusion": "unmeasured_or_untriggered_nodes",
+  "nH": 5,
+  "nL": 0,
+  "nU": 1,
+  "nN": 15,
+  "n_measured": 6,
+  "all_settled": 0
+ },
+ "D3": {
+  "conclusion": "unmeasured_or_untriggered_nodes",
+  "nH": 1,
+  "nL": 0,
+  "nU": 1,
+  "nN": 9,
+  "n_measured": 2,
+  "all_settled": 0
+ },
+ "C2": {
+  "conclusion": "excluded_confirmed_L",
+  "nH": 2,
+  "nL": 2,
+  "nU": 2,
+  "nN": 0,
+  "n_measured": 6,
+  "all_settled": 1
+ },
+ "X1": {
+  "conclusion": "excluded_confirmed_L",
+  "nH": 2,
+  "nL": 2,
+  "nU": 2,
+  "nN": 5,
+  "n_measured": 6,
+  "all_settled": 0
+ },
+ "D2": {
+  "conclusion": "unmeasured_or_untriggered_nodes",
+  "nH": 0,
+  "nL": 0,
+  "nU": 1,
+  "nN": 5,
+  "n_measured": 1,
+  "all_settled": 0
+ },
+ "D2R": {
+  "conclusion": "unmeasured_or_untriggered_nodes",
+  "nH": 0,
+  "nL": 0,
+  "nU": 1,
+  "nN": 5,
+  "n_measured": 1,
+  "all_settled": 0
+ },
+ "C3L": {
+  "conclusion": "insufficient_evidence_U_or_missing",
+  "nH": 2,
+  "nL": 0,
+  "nU": 3,
+  "nN": 0,
+  "n_measured": 5,
+  "all_settled": 1
+ },
+ "C3V": {
+  "conclusion": "insufficient_evidence_U_or_missing",
+  "nH": 2,
+  "nL": 0,
+  "nU": 4,
+  "nN": 0,
+  "n_measured": 6,
+  "all_settled": 1
+ },
+ "X2": {
+  "conclusion": "unmeasured_or_untriggered_nodes",
+  "nH": 2,
+  "nL": 0,
+  "nU": 4,
+  "nN": 3,
+  "n_measured": 6,
+  "all_settled": 0
+ },
+ "A2L": {
+  "conclusion": "all_H_settled_supported_path_in_listed_nodes",
+  "nH": 3,
+  "nL": 0,
+  "nU": 0,
+  "nN": 0,
+  "n_measured": 3,
+  "all_settled": 1
+ },
+ "A2V": {
+  "conclusion": "all_H_settled_supported_path_in_listed_nodes",
+  "nH": 3,
+  "nL": 0,
+  "nU": 0,
+  "nN": 0,
+  "n_measured": 3,
+  "all_settled": 1
+ }
+}
+triggers: {"c1_gap": 0, "c1_endpoints_H_middles_U": 0, "C1_dt05_all_H": 1, "D0_trigger": 0, "D1_trigger": 0, "D1_all11_H_settled": 0, "D4_trigger": 0, "D2_trigger": 0, "D2R_trigger": 0, "D3_trigger": 0, "X1_trigger": 0, "X2_trigger": 1, "C3L_trigger": 1, "C3V_trigger": 1, "A2_trigger": 1, "E_trigger": 1}
+c1/c2 supported: False False

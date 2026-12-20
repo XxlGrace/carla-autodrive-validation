@@ -1,0 +1,13 @@
+rule,ttc_threshold_s,tau_alpha,common_cells,lead_high,vad_high,both_high,lead_only_high,vad_only_high,jaccard,clear_one_sided_diff,both_low,contains_uncertain,dataset
+collision,,0.2,168,32,38,0,32,38,0.00000,6,2,160,v6b_frozen_base168
+collision_or_ttc_lt,0.5,0.2,168,52,67,6,46,61,0.05310,9,1,152,v6b_frozen_base168
+collision_or_ttc_lt,1.0,0.2,168,66,79,12,54,67,0.09023,8,1,147,v6b_frozen_base168
+collision_or_ttc_lt,1.5,0.2,168,67,114,36,31,78,0.24828,7,0,125,v6b_frozen_base168
+collision,,0.2,7,0,1,0,0,1,0.00000,1,0,6,tonight_new_shared_base
+collision_or_ttc_lt,0.5,0.2,7,2,5,1,1,4,0.16667,3,0,3,tonight_new_shared_base
+collision_or_ttc_lt,1.0,0.2,7,4,7,4,0,3,0.57143,2,0,1,tonight_new_shared_base
+collision_or_ttc_lt,1.5,0.2,7,4,7,4,0,3,0.57143,2,0,1,tonight_new_shared_base
+collision,,0.2,168,33,38,0,33,38,0.00000,8,2,158,v6b_plus_tonight_merged_base168
+collision_or_ttc_lt,0.5,0.2,168,51,66,4,47,62,0.03540,12,1,151,v6b_plus_tonight_merged_base168
+collision_or_ttc_lt,1.0,0.2,168,65,78,10,55,68,0.07519,10,1,147,v6b_plus_tonight_merged_base168
+collision_or_ttc_lt,1.5,0.2,168,66,115,36,30,79,0.24828,9,0,123,v6b_plus_tonight_merged_base168

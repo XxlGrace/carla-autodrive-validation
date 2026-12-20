@@ -1,0 +1,111 @@
+section,dataset,geometry,criterion,ttc_threshold_s,alpha,n_cells,n_H,n_U,n_L,notes
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision,,0.20,641,159,452,30,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision,,0.50,641,97,117,427,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision,,0.80,641,5,144,492,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,0.5,0.20,641,257,364,20,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,0.5,0.50,641,173,160,308,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,0.5,0.80,641,11,234,396,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,0.75,0.20,641,297,326,18,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,0.75,0.50,641,212,142,287,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,0.75,0.80,641,13,277,351,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,1.0,0.20,641,321,305,15,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,1.0,0.50,641,265,106,270,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,1.0,0.80,641,23,294,324,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,1.25,0.20,641,346,280,15,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,1.25,0.50,641,299,92,250,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,1.25,0.80,641,31,314,296,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,1.5,0.20,641,380,249,12,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,1.5,0.50,641,336,85,220,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,1.5,0.80,641,33,346,262,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision,,0.20,641,159,452,30,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision,,0.50,641,97,117,427,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision,,0.80,641,5,144,492,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,0.5,0.20,641,286,339,16,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,0.5,0.50,641,198,159,284,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,0.5,0.80,641,14,260,367,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,0.75,0.20,641,325,300,16,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,0.75,0.50,641,249,124,268,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,0.75,0.80,641,17,301,323,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,1.0,0.20,641,345,283,13,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,1.0,0.50,641,294,97,250,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,1.0,0.80,641,28,315,298,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,1.25,0.20,641,370,258,13,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,1.25,0.50,641,326,84,231,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,1.25,0.80,641,32,338,271,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,1.5,0.20,641,398,232,11,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,1.5,0.50,641,361,70,210,c1_gap=0;c2_valley=0
+F3_criterion_alpha,v6b_frozen,legacy,collision_or_ttc_lt,1.5,0.80,641,34,364,243,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision,,0.20,32,4,19,9,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision,,0.50,32,1,8,23,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision,,0.80,32,1,1,30,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,0.5,0.20,32,12,17,3,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,0.5,0.50,32,9,8,15,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,0.5,0.80,32,4,6,22,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,0.75,0.20,32,13,17,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,0.75,0.50,32,10,7,15,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,0.75,0.80,32,6,6,20,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,1.0,0.20,32,19,11,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,1.0,0.50,32,12,8,12,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,1.0,0.80,32,7,9,16,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,1.25,0.20,32,21,9,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,1.25,0.50,32,17,4,11,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,1.25,0.80,32,7,11,14,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,1.5,0.20,32,24,6,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,1.5,0.50,32,19,6,7,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_offset,collision_or_ttc_lt,1.5,0.80,32,7,14,11,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision,,0.20,32,4,19,9,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision,,0.50,32,1,8,23,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision,,0.80,32,1,1,30,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,0.5,0.20,32,12,17,3,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,0.5,0.50,32,10,7,15,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,0.5,0.80,32,4,6,22,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,0.75,0.20,32,13,17,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,0.75,0.50,32,10,7,15,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,0.75,0.80,32,6,6,20,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,1.0,0.20,32,19,11,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,1.0,0.50,32,12,8,12,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,1.0,0.80,32,7,9,16,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,1.25,0.20,32,21,9,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,1.25,0.50,32,17,4,11,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,1.25,0.80,32,7,11,14,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,1.5,0.20,32,24,6,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,1.5,0.50,32,19,6,7,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,measured_no_offset,collision_or_ttc_lt,1.5,0.80,32,7,14,11,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision,,0.20,32,4,19,9,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision,,0.50,32,1,8,23,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision,,0.80,32,1,1,30,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,0.5,0.20,32,15,15,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,0.5,0.50,32,11,9,12,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,0.5,0.80,32,6,7,19,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,0.75,0.20,32,18,12,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,0.75,0.50,32,13,9,10,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,0.75,0.80,32,6,8,18,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,1.0,0.20,32,23,7,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,1.0,0.50,32,15,9,8,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,1.0,0.80,32,7,11,14,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,1.25,0.20,32,24,6,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,1.25,0.50,32,19,6,7,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,1.25,0.80,32,7,13,12,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,1.5,0.20,32,25,5,2,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,1.5,0.50,32,21,4,7,c1_gap=0;c2_valley=0
+F3_criterion_alpha,tonight_new,legacy,collision_or_ttc_lt,1.5,0.80,32,8,15,9,c1_gap=0;c2_valley=0
+geometry,tonight_new,measured_offset,collision_or_ttc_lt,1.0,0.20,32,19,11,2,runs=591 collision=81 near_miss=196 failure=277
+geometry,tonight_new,measured_no_offset,collision_or_ttc_lt,1.0,0.20,32,19,11,2,runs=591 collision=81 near_miss=196 failure=277
+geometry,tonight_new,legacy,collision_or_ttc_lt,1.0,0.20,32,23,7,2,runs=591 collision=81 near_miss=244 failure=325
+geometry,v6b_frozen,measured_no_offset_v6b,collision_or_ttc_lt,1.0,0.20,641,321,305,15,runs=4374 collision=1057 near_miss=1229 failure=2286
+geometry,v6b_frozen,legacy,collision_or_ttc_lt,1.0,0.20,641,345,283,13,runs=4374 collision=1057 near_miss=1396 failure=2453
+monotonicity_check,v6b_frozen,measured_no_offset_v6b,all_6,,0.20/0.50/0.80,,,,,cells_with_k_nonmonotone=0;criteria_with_H_nonmonotone_alpha=0
+monotonicity_check,tonight_new,measured_offset,all_6,,0.20/0.50/0.80,,,,,cells_with_k_nonmonotone=0;criteria_with_H_nonmonotone_alpha=0
+geometry_flip,tonight_new,legacy/no_offset,collision_or_ttc_lt,1.0,0.20,,H,U,U,task=C1_02 primary=U no_offset=U legacy=H k=7/7/14
+geometry_flip,tonight_new,legacy/no_offset,collision_or_ttc_lt,1.0,0.20,,H,U,U,task=C1_03 primary=U no_offset=U legacy=H k=10/10/19
+geometry_flip,tonight_new,legacy/no_offset,collision_or_ttc_lt,1.0,0.20,,H,U,U,task=C1_04 primary=U no_offset=U legacy=H k=12/12/20
+geometry_flip,tonight_new,legacy/no_offset,collision_or_ttc_lt,1.0,0.20,,H,U,U,task=C3V_02 primary=U no_offset=U legacy=H k=3/3/9
+geometry_flip,tonight_new,legacy/no_offset,collision_or_ttc_lt,1.0,0.20,,H,U,U,task=C3V_05 primary=U no_offset=U legacy=H k=2/2/5
+geometry_flip,tonight_new,legacy/no_offset,collision_or_ttc_lt,1.0,0.20,,H,U,U,task=EFV_03 primary=U no_offset=U legacy=H k=2/2/5
+geometry_flip,tonight_new,legacy/no_offset,collision_or_ttc_lt,1.0,0.20,,H,U,U,task=ERV_01 primary=U no_offset=U legacy=H k=2/2/4
+batch_sensitivity,tonight_new,measured_offset,collision_or_ttc_lt,1.0,0.20,,2286,4374,1057,"batch=historical_V6B p=0.52263 CI=[0.50782,0.53741] label=H"
+batch_sensitivity,tonight_new,measured_offset,collision_or_ttc_lt,1.0,0.20,,152,280,52,"batch=C_first20 p=0.54286 CI=[0.48432,0.60023] label=H"
+batch_sensitivity,tonight_new,measured_offset,collision_or_ttc_lt,1.0,0.20,,22,100,3,"batch=C_topup_U p=0.22000 CI=[0.15001,0.31071] label=U"
+batch_sensitivity,tonight_new,measured_offset,collision_or_ttc_lt,1.0,0.20,,17,36,4,"batch=E_fixed p=0.47222 CI=[0.31986,0.62994] label=H"
+batch_sensitivity,tonight_new,measured_offset,collision_or_ttc_lt,1.0,0.20,,18,35,7,"batch=E_newseed p=0.51429 CI=[0.35569,0.67006] label=H"
+batch_sensitivity,tonight_new,measured_offset,collision_or_ttc_lt,1.0,0.20,,242,520,70,"batch=all_tonight_independent_nonE p=0.46538 CI=[0.42292,0.50835] label=H"

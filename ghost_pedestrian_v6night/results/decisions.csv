@@ -1,0 +1,377 @@
+time,chunk,event,task,group,detail
+2026-12-20T01:16:52,smoke,smoke_start,,,"2 runs C1_01 + C2_01, ports 2500/2510"
+2026-12-20T01:16:52,smoke,worker_launch,,,worker=w0 pid=1370840 rows=1 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/smoke_w0.log
+2026-12-20T01:17:12,smoke,worker_launch,,,worker=w1 pid=1372314 rows=1 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/smoke_w1.log
+2026-12-20T01:17:22,smoke,chunk_wait,,,"alive_workers=[0, 1]"
+2026-12-20T01:19:12,smoke,worker_exit,,,worker=w0 rc=0
+2026-12-20T01:19:12,smoke,worker_exit,,,worker=w1 rc=0
+2026-12-20T01:19:12,smoke,smoke_done,,,valid=2 invalid=0
+2026-12-20T01:20:47,,eta,,,valid_total=2 pending_lead=119 pending_vad=159 mean_wall_lead=45.0 mean_wall_vad=135.1 eta_if_no_new_triggers=2026-12-20T03:49:52
+2026-12-20T01:20:47,,queue_available,,C1,priority=10 rule=first_batch next_valid_sum=159
+2026-12-20T01:20:47,,queue_available,,C2,priority=10 rule=first_batch next_valid_sum=119
+2026-12-20T01:20:47,c0001,chunk_dispatch,,,"runs=68 active_slots=[0, 1, 2] valid_so_far=2 invalid_so_far=0 blocked=[]"
+2026-12-20T01:20:47,c0001,worker_launch,,,worker=w0 pid=1385390 rows=23 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0001_w0.log
+2026-12-20T01:20:51,c0001,worker_launch,,,worker=w1 pid=1385860 rows=23 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0001_w1.log
+2026-12-20T01:20:55,c0001,worker_launch,,,worker=w2 pid=1386325 rows=22 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0001_w2.log
+2026-12-20T01:21:05,c0001,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T01:26:05,c0001,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T01:31:05,c0001,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T01:36:06,c0001,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T01:41:06,c0001,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T01:46:06,c0001,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T01:51:07,c0001,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T01:56:07,c0001,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T02:01:07,c0001,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T02:06:07,c0001,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T02:11:08,c0001,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T02:12:28,c0001,worker_exit,,,worker=w0 rc=0
+2026-12-20T02:12:28,c0001,worker_exit,,,worker=w1 rc=0
+2026-12-20T02:12:28,c0001,worker_exit,,,worker=w2 rc=0
+2026-12-20T02:15:03,,disagreement_stop_path,C2_05,C2,valid run v6n_C2_05_r02_a0_s72020 offline/ref labels disagree; path frozen
+2026-12-20T02:15:03,,eta,,,valid_total=70 pending_lead=90 pending_vad=120 mean_wall_lead=47.7 mean_wall_vad=199.0 eta_if_no_new_triggers=2026-12-20T04:51:35
+2026-12-20T02:15:03,c0002,chunk_dispatch,,,"runs=24 active_slots=[0, 1, 2] valid_so_far=70 invalid_so_far=0 blocked=['C2_05']"
+2026-12-20T02:15:03,c0002,worker_launch,,,worker=w0 pid=1607314 rows=6 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0002_w0.log
+2026-12-20T02:15:07,c0002,worker_launch,,,worker=w1 pid=1607741 rows=9 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0002_w1.log
+2026-12-20T02:15:11,c0002,worker_launch,,,worker=w2 pid=1608190 rows=9 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0002_w2.log
+2026-12-20T02:15:21,c0002,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T02:20:21,c0002,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T02:25:21,c0002,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T02:30:22,c0002,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T02:34:42,c0002,worker_exit,,,worker=w0 rc=0
+2026-12-20T02:34:42,c0002,worker_exit,,,worker=w1 rc=0
+2026-12-20T02:34:42,c0002,worker_exit,,,worker=w2 rc=0
+2026-12-20T02:34:42,c0002,chunk_settled,,,runs=24 new_valid=24 new_invalid=0 total_valid=94 total_invalid=0 next_rows=13
+2026-12-20T02:34:42,c0003,chunk_dispatch,,,"runs=25 active_slots=[0, 1, 2] valid_so_far=94 invalid_so_far=0 blocked=['C2_05']"
+2026-12-20T02:34:42,c0003,worker_launch,,,worker=w0 pid=1681087 rows=6 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0003_w0.log
+2026-12-20T02:34:46,c0003,worker_launch,,,worker=w1 pid=1681506 rows=10 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0003_w1.log
+2026-12-20T02:34:50,c0003,worker_launch,,,worker=w2 pid=1682004 rows=9 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0003_w2.log
+2026-12-20T02:35:00,c0003,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T02:55:53,c0003,chunk_settled_recovered,,,"runs=25 new_valid=25 ledger_rows=119; C2_05 disagreement reviewed, label unchanged H, path unfrozen"
+2026-12-20T02:55:53,,ttc_disagreement_reviewed,C2_05,C2,"run v6n_C2_05_r02_a0_s72020; n=5 k_off=4 k_ref=5 label unchanged=H; offline primary retained, review list"
+2026-12-20T02:55:53,,eta,,,valid_total=119 pending_lead=73 pending_vad=88 mean_wall_lead=46.9 mean_wall_vad=196.2 eta_if_no_new_triggers=2026-12-20T04:50:50
+2026-12-20T02:55:53,c0004,chunk_dispatch,,,"runs=28 active_slots=[0, 1, 2] valid_so_far=119 invalid_so_far=0 blocked=[]"
+2026-12-20T02:55:53,c0004,worker_launch,,,worker=w0 pid=1735045 rows=10 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0004_w0.log
+2026-12-20T02:55:57,c0004,worker_launch,,,worker=w1 pid=1735261 rows=9 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0004_w1.log
+2026-12-20T02:56:01,c0004,worker_launch,,,worker=w2 pid=1735537 rows=9 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0004_w2.log
+2026-12-20T02:56:11,c0004,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:01:12,c0004,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:06:12,c0004,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:11:12,c0004,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:16:02,c0004,worker_exit,,,worker=w0 rc=0
+2026-12-20T03:16:02,c0004,worker_exit,,,worker=w1 rc=0
+2026-12-20T03:16:02,c0004,worker_exit,,,worker=w2 rc=0
+2026-12-20T03:16:03,c0004,ttc_disagreement,C2_05,C2,run_id=v6n_C2_05_r09_a0_s72090 off_fail=0 ref_fail=1
+2026-12-20T03:16:03,c0004,chunk_settled,,,runs=28 new_valid=28 new_invalid=0 total_valid=147 total_invalid=0 next_rows=14
+2026-12-20T03:16:03,,ttc_disagreement_reviewed,C2_05,C2,"run v6n_C2_05_r02_a0_s72020; n=10 k_off=5 k_ref=7 label unchanged=H; offline primary retained, review list"
+2026-12-20T03:16:03,c0005,chunk_dispatch,,,"runs=27 active_slots=[0, 1, 2] valid_so_far=147 invalid_so_far=0 blocked=[]"
+2026-12-20T03:16:03,c0005,worker_launch,,,worker=w0 pid=1753550 rows=9 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0005_w0.log
+2026-12-20T03:16:07,c0005,worker_launch,,,worker=w1 pid=1753766 rows=9 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0005_w1.log
+2026-12-20T03:16:11,c0005,worker_launch,,,worker=w2 pid=1754032 rows=9 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0005_w2.log
+2026-12-20T03:16:21,c0005,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:21:21,c0005,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:26:21,c0005,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:31:22,c0005,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:36:02,c0005,worker_exit,,,worker=w0 rc=0
+2026-12-20T03:36:02,c0005,worker_exit,,,worker=w1 rc=0
+2026-12-20T03:36:02,c0005,worker_exit,,,worker=w2 rc=0
+2026-12-20T03:36:02,c0005,ttc_disagreement,C2_05,C2,run_id=v6n_C2_05_r10_a0_s72100 off_fail=0 ref_fail=1
+2026-12-20T03:36:02,c0005,chunk_settled,,,runs=27 new_valid=27 new_invalid=0 total_valid=174 total_invalid=0 next_rows=14
+2026-12-20T03:36:02,,ttc_disagreement_reviewed,C2_05,C2,"run v6n_C2_05_r02_a0_s72020; n=12 k_off=6 k_ref=9 label unchanged=H; offline primary retained, review list"
+2026-12-20T03:36:02,,eta,,,valid_total=174 pending_lead=48 pending_vad=58 mean_wall_lead=47.8 mean_wall_vad=195.4 eta_if_no_new_triggers=2026-12-20T04:51:46
+2026-12-20T03:36:02,c0006,chunk_dispatch,,,"runs=27 active_slots=[0, 1, 2] valid_so_far=174 invalid_so_far=0 blocked=[]"
+2026-12-20T03:36:02,c0006,worker_launch,,,worker=w0 pid=1771654 rows=9 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0006_w0.log
+2026-12-20T03:36:06,c0006,worker_launch,,,worker=w1 pid=1771863 rows=9 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0006_w1.log
+2026-12-20T03:36:10,c0006,worker_launch,,,worker=w2 pid=1772137 rows=9 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0006_w2.log
+2026-12-20T03:36:20,c0006,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:41:20,c0006,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:46:21,c0006,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:51:21,c0006,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T03:55:41,c0006,worker_exit,,,worker=w0 rc=0
+2026-12-20T03:55:41,c0006,worker_exit,,,worker=w1 rc=0
+2026-12-20T03:55:41,c0006,worker_exit,,,worker=w2 rc=0
+2026-12-20T03:55:41,c0006,ttc_disagreement,C2_05,C2,run_id=v6n_C2_05_r12_a0_s72120 off_fail=0 ref_fail=1
+2026-12-20T03:55:41,c0006,ttc_disagreement,C2_05,C2,run_id=v6n_C2_05_r13_a0_s72130 off_fail=0 ref_fail=1
+2026-12-20T03:55:41,c0006,chunk_settled,,,runs=27 new_valid=27 new_invalid=0 total_valid=201 total_invalid=0 next_rows=14
+2026-12-20T03:55:41,,ttc_disagreement_reviewed,C2_05,C2,"run v6n_C2_05_r02_a0_s72020; n=14 k_off=6 k_ref=11 label unchanged=H; offline primary retained, review list"
+2026-12-20T03:55:41,c0007,chunk_dispatch,,,"runs=27 active_slots=[0, 1, 2] valid_so_far=201 invalid_so_far=0 blocked=[]"
+2026-12-20T03:55:41,c0007,worker_launch,,,worker=w0 pid=1789673 rows=9 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0007_w0.log
+2026-12-20T03:55:45,c0007,worker_launch,,,worker=w1 pid=1789916 rows=9 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0007_w1.log
+2026-12-20T03:55:49,c0007,worker_launch,,,worker=w2 pid=1790166 rows=9 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0007_w2.log
+2026-12-20T03:55:59,c0007,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:01:00,c0007,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:06:00,c0007,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:11:00,c0007,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:16:01,c0007,chunk_wait,,,"alive_workers=[0, 2]"
+2026-12-20T04:16:11,c0007,worker_exit,,,worker=w0 rc=0
+2026-12-20T04:16:11,c0007,worker_exit,,,worker=w1 rc=0
+2026-12-20T04:16:11,c0007,worker_exit,,,worker=w2 rc=0
+2026-12-20T04:16:11,c0007,chunk_settled,,,runs=27 new_valid=27 new_invalid=0 total_valid=228 total_invalid=0 next_rows=14
+2026-12-20T04:16:11,,ttc_disagreement_reviewed,C2_05,C2,"run v6n_C2_05_r02_a0_s72020; n=16 k_off=8 k_ref=13 label unchanged=H; offline primary retained, review list"
+2026-12-20T04:16:11,,eta,,,valid_total=228 pending_lead=24 pending_vad=28 mean_wall_lead=48.3 mean_wall_vad=193.8 eta_if_no_new_triggers=2026-12-20T04:52:46
+2026-12-20T04:16:11,c0008,chunk_dispatch,,,"runs=27 active_slots=[0, 1, 2] valid_so_far=228 invalid_so_far=0 blocked=[]"
+2026-12-20T04:16:11,c0008,worker_launch,,,worker=w0 pid=1808057 rows=9 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0008_w0.log
+2026-12-20T04:16:15,c0008,worker_launch,,,worker=w1 pid=1808289 rows=9 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0008_w1.log
+2026-12-20T04:16:19,c0008,worker_launch,,,worker=w2 pid=1808536 rows=9 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0008_w2.log
+2026-12-20T04:16:29,c0008,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:21:29,c0008,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:26:29,c0008,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:31:30,c0008,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:35:50,c0008,worker_exit,,,worker=w0 rc=0
+2026-12-20T04:35:50,c0008,worker_exit,,,worker=w1 rc=0
+2026-12-20T04:35:50,c0008,worker_exit,,,worker=w2 rc=0
+2026-12-20T04:35:50,c0008,chunk_settled,,,runs=27 new_valid=27 new_invalid=0 total_valid=255 total_invalid=0 next_rows=14
+2026-12-20T04:35:50,,ttc_disagreement_reviewed,C2_05,C2,"run v6n_C2_05_r02_a0_s72020; n=18 k_off=10 k_ref=15 label unchanged=H; offline primary retained, review list"
+2026-12-20T04:35:50,c0009,chunk_dispatch,,,"runs=25 active_slots=[0, 1, 2] valid_so_far=255 invalid_so_far=0 blocked=[]"
+2026-12-20T04:35:50,c0009,worker_launch,,,worker=w0 pid=1825944 rows=6 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0009_w0.log
+2026-12-20T04:35:54,c0009,worker_launch,,,worker=w1 pid=1826160 rows=10 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0009_w1.log
+2026-12-20T04:35:58,c0009,worker_launch,,,worker=w2 pid=1826430 rows=9 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0009_w2.log
+2026-12-20T04:36:08,c0009,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:41:09,c0009,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:46:09,c0009,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:51:09,c0009,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:53:09,c0009,worker_exit,,,worker=w0 rc=0
+2026-12-20T04:53:09,c0009,worker_exit,,,worker=w1 rc=0
+2026-12-20T04:53:09,c0009,worker_exit,,,worker=w2 rc=0
+2026-12-20T04:53:09,c0009,ttc_disagreement,C2_05,C2,run_id=v6n_C2_05_r19_a0_s72190 off_fail=0 ref_fail=1
+2026-12-20T04:53:09,c0009,chunk_settled,,,runs=25 new_valid=25 new_invalid=0 total_valid=280 total_invalid=0 next_rows=34
+2026-12-20T04:53:09,,ttc_disagreement_reviewed,C2_05,C2,"run v6n_C2_05_r02_a0_s72020; n=20 k_off=11 k_ref=17 label unchanged=H; offline primary retained, review list"
+2026-12-20T04:53:09,,eta,,,valid_total=280 pending_lead=165 pending_vad=195 mean_wall_lead=48.2 mean_wall_vad=193.0 eta_if_no_new_triggers=2026-12-20T09:06:22
+2026-12-20T04:53:09,,queue_available,,A2,priority=40 rule=always next_valid_sum=30
+2026-12-20T04:53:09,,queue_available,,C1,priority=5 rule=first_batch_U_topup next_valid_sum=60
+2026-12-20T04:53:09,,queue_available,,C2,priority=5 rule=first_batch_U_topup next_valid_sum=40
+2026-12-20T04:53:09,,queue_available,,C3L,priority=30 rule=always next_valid_sum=50
+2026-12-20T04:53:09,,queue_available,,C3V,priority=31 rule=always next_valid_sum=60
+2026-12-20T04:53:09,,queue_available,,E,priority=50 rule=always next_valid_sum=120
+2026-12-20T04:53:09,c0010,chunk_dispatch,,,"runs=26 active_slots=[0, 1, 2] valid_so_far=280 invalid_so_far=0 blocked=[]"
+2026-12-20T04:53:09,c0010,worker_launch,,,worker=w0 pid=1842244 rows=6 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0010_w0.log
+2026-12-20T04:53:13,c0010,worker_launch,,,worker=w1 pid=1842476 rows=10 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0010_w1.log
+2026-12-20T04:53:17,c0010,worker_launch,,,worker=w2 pid=1842722 rows=10 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0010_w2.log
+2026-12-20T04:53:27,c0010,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T04:58:28,c0010,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:03:28,c0010,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:08:28,c0010,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:13:29,c0010,chunk_wait,,,alive_workers=[1]
+2026-12-20T05:14:09,c0010,worker_exit,,,worker=w0 rc=0
+2026-12-20T05:14:09,c0010,worker_exit,,,worker=w1 rc=0
+2026-12-20T05:14:09,c0010,worker_exit,,,worker=w2 rc=0
+2026-12-20T05:14:09,c0010,near_threshold,C1_04,C1,run_id=v6n_C1_04_r24_a0_s63240 min_ttc=0.92477 ref_min_ttc=0.92501
+2026-12-20T05:14:09,c0010,chunk_settled,,,runs=26 new_valid=26 new_invalid=0 total_valid=306 total_invalid=0 next_rows=34
+2026-12-20T05:14:09,,queue_available,,C1,priority=5 rule=first_batch_U_topup|continue next_valid_sum=44
+2026-12-20T05:14:09,,queue_available,,C2,priority=5 rule=first_batch_U_topup|continue next_valid_sum=30
+2026-12-20T05:14:09,c0011,chunk_dispatch,,,"runs=26 active_slots=[0, 1, 2] valid_so_far=306 invalid_so_far=0 blocked=[]"
+2026-12-20T05:14:09,c0011,worker_launch,,,worker=w0 pid=1860149 rows=6 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0011_w0.log
+2026-12-20T05:14:13,c0011,worker_launch,,,worker=w1 pid=1860383 rows=10 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0011_w1.log
+2026-12-20T05:14:17,c0011,worker_launch,,,worker=w2 pid=1860634 rows=10 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0011_w2.log
+2026-12-20T05:14:27,c0011,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:19:27,c0011,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:24:27,c0011,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:29:28,c0011,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:33:58,c0011,worker_exit,,,worker=w0 rc=0
+2026-12-20T05:33:58,c0011,worker_exit,,,worker=w1 rc=0
+2026-12-20T05:33:58,c0011,worker_exit,,,worker=w2 rc=0
+2026-12-20T05:33:58,c0011,near_threshold,C1_04,C1,run_id=v6n_C1_04_r25_a0_s63250 min_ttc=0.99223 ref_min_ttc=0.99234
+2026-12-20T05:33:58,c0011,chunk_settled,,,runs=26 new_valid=26 new_invalid=0 total_valid=332 total_invalid=0 next_rows=34
+2026-12-20T05:33:58,,eta,,,valid_total=332 pending_lead=145 pending_vad=163 mean_wall_lead=48.0 mean_wall_vad=192.7 eta_if_no_new_triggers=2026-12-20T09:07:11
+2026-12-20T05:33:58,c0012,chunk_dispatch,,,"runs=26 active_slots=[0, 1, 2] valid_so_far=332 invalid_so_far=0 blocked=[]"
+2026-12-20T05:33:58,c0012,worker_launch,,,worker=w0 pid=1877703 rows=6 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0012_w0.log
+2026-12-20T05:34:02,c0012,worker_launch,,,worker=w1 pid=1877921 rows=10 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0012_w1.log
+2026-12-20T05:34:06,c0012,worker_launch,,,worker=w2 pid=1878170 rows=10 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0012_w2.log
+2026-12-20T05:34:16,c0012,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:39:17,c0012,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:44:17,c0012,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:49:17,c0012,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:54:17,c0012,chunk_wait,,,alive_workers=[1]
+2026-12-20T05:54:37,c0012,worker_exit,,,worker=w0 rc=0
+2026-12-20T05:54:37,c0012,worker_exit,,,worker=w1 rc=0
+2026-12-20T05:54:37,c0012,worker_exit,,,worker=w2 rc=0
+2026-12-20T05:54:38,c0012,near_threshold,C1_04,C1,run_id=v6n_C1_04_r32_a0_s63320 min_ttc=1.01066 ref_min_ttc=1.01075
+2026-12-20T05:54:38,c0012,ttc_disagreement,C2_04,C2,run_id=v6n_C2_04_r32_a0_s71320 off_fail=0 ref_fail=1
+2026-12-20T05:54:38,c0012,chunk_settled,,,runs=26 new_valid=26 new_invalid=0 total_valid=358 total_invalid=0 next_rows=34
+2026-12-20T05:54:38,,ttc_disagreement_reviewed,C2_04,C2,"run v6n_C2_04_r32_a0_s71320; n=35 k_off=8 k_ref=9 label unchanged=U; offline primary retained, review list"
+2026-12-20T05:54:38,c0013,chunk_dispatch,,,"runs=38 active_slots=[0, 1, 2] valid_so_far=358 invalid_so_far=0 blocked=[]"
+2026-12-20T05:54:38,c0013,worker_launch,,,worker=w0 pid=1895389 rows=13 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0013_w0.log
+2026-12-20T05:54:42,c0013,worker_launch,,,worker=w1 pid=1895600 rows=13 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0013_w1.log
+2026-12-20T05:54:46,c0013,worker_launch,,,worker=w2 pid=1895874 rows=12 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0013_w2.log
+2026-12-20T05:54:56,c0013,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T05:59:56,c0013,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:04:56,c0013,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:09:57,c0013,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:14:57,c0013,chunk_wait,,,"alive_workers=[0, 1]"
+2026-12-20T06:16:07,c0013,worker_exit,,,worker=w0 rc=0
+2026-12-20T06:16:07,c0013,worker_exit,,,worker=w1 rc=0
+2026-12-20T06:16:07,c0013,worker_exit,,,worker=w2 rc=0
+2026-12-20T06:16:07,c0013,near_threshold,C1_04,C1,run_id=v6n_C1_04_r38_a0_s63380 min_ttc=0.98888 ref_min_ttc=0.98881
+2026-12-20T06:16:07,c0013,near_threshold,C1_04,C1,run_id=v6n_C1_04_r39_a0_s63390 min_ttc=1.09244 ref_min_ttc=1.09257
+2026-12-20T06:16:07,c0013,chunk_settled,,,runs=38 new_valid=38 new_invalid=0 total_valid=396 total_invalid=0 next_rows=29
+2026-12-20T06:16:07,,ttc_disagreement_reviewed,C2_04,C2,"run v6n_C2_04_r32_a0_s71320; n=40 k_off=8 k_ref=9 label unchanged=U; offline primary retained, review list"
+2026-12-20T06:16:07,,eta,,,valid_total=396 pending_lead=109 pending_vad=135 mean_wall_lead=48.9 mean_wall_vad=192.1 eta_if_no_new_triggers=2026-12-20T09:09:47
+2026-12-20T06:16:07,c0014,chunk_dispatch,,,"runs=44 active_slots=[0, 1, 2] valid_so_far=396 invalid_so_far=0 blocked=[]"
+2026-12-20T06:16:07,c0014,worker_launch,,,worker=w0 pid=1918587 rows=13 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0014_w0.log
+2026-12-20T06:16:11,c0014,worker_launch,,,worker=w1 pid=1918806 rows=16 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0014_w1.log
+2026-12-20T06:16:15,c0014,worker_launch,,,worker=w2 pid=1919076 rows=15 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0014_w2.log
+2026-12-20T06:16:25,c0014,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:21:26,c0014,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:26:26,c0014,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:31:26,c0014,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:36:27,c0014,chunk_wait,,,"alive_workers=[1, 2]"
+2026-12-20T06:38:37,c0014,worker_exit,,,worker=w0 rc=0
+2026-12-20T06:38:37,c0014,worker_exit,,,worker=w1 rc=0
+2026-12-20T06:38:37,c0014,worker_exit,,,worker=w2 rc=0
+2026-12-20T06:38:37,c0014,invalid_run,C3L_05,C3L,run_id=v6n_C3L_05_r03_a0_s100030 repeat=3 attempt=0 reason=speed_error ttc_quality=ok
+2026-12-20T06:38:37,c0014,ttc_disagreement,C3L_01,C3L,run_id=v6n_C3L_01_r07_a0_s96070 off_fail=1 ref_fail=0
+2026-12-20T06:38:37,c0014,chunk_settled,,,runs=44 new_valid=43 new_invalid=1 total_valid=439 total_invalid=1 next_rows=25
+2026-12-20T06:38:37,,ttc_disagreement_reviewed,C3L_01,C3L,"run v6n_C3L_01_r07_a0_s96070; n=10 k_off=10 k_ref=9 label unchanged=H; offline primary retained, review list"
+2026-12-20T06:38:37,c0015,chunk_dispatch,,,"runs=21 active_slots=[0, 1, 2] valid_so_far=439 invalid_so_far=1 blocked=[]"
+2026-12-20T06:38:37,c0015,worker_launch,,,worker=w0 pid=1944835 rows=7 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0015_w0.log
+2026-12-20T06:38:41,c0015,worker_launch,,,worker=w1 pid=1945051 rows=7 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0015_w1.log
+2026-12-20T06:38:45,c0015,worker_launch,,,worker=w2 pid=1945322 rows=7 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0015_w2.log
+2026-12-20T06:38:55,c0015,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:39:29,c0015,chunk_dispatch,,,"runs=21 active_slots=[0, 1, 2] valid_so_far=439 invalid_so_far=1 blocked=[]"
+2026-12-20T06:39:29,c0015,worker_launch,,,worker=w0 pid=1946582 rows=7 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0015_w0.log
+2026-12-20T06:39:33,c0015,worker_launch,,,worker=w1 pid=1946798 rows=7 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0015_w1.log
+2026-12-20T06:39:37,c0015,worker_launch,,,worker=w2 pid=1947061 rows=7 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0015_w2.log
+2026-12-20T06:39:47,c0015,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:44:47,c0015,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:49:47,c0015,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:54:47,c0015,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T06:59:48,c0015,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T07:04:48,c0015,chunk_wait,,,"alive_workers=[1, 2]"
+2026-12-20T07:05:28,c0015,worker_exit,,,worker=w0 rc=0
+2026-12-20T07:05:28,c0015,worker_exit,,,worker=w1 rc=0
+2026-12-20T07:05:28,c0015,worker_exit,,,worker=w2 rc=0
+2026-12-20T07:05:28,c0015,invalid_run,C3L_05,C3L,run_id=v6n_C3L_05_r03_a1_s100030 repeat=3 attempt=1 reason=no_summary ttc_quality=missing_summary
+2026-12-20T07:05:28,c0015,near_threshold,C3V_05,C3V,run_id=v6n_C3V_05_r03_a0_s105030 min_ttc=1.02718 ref_min_ttc=1.02853
+2026-12-20T07:05:28,c0015,invalid_run,C3V_06,C3V,run_id=v6n_C3V_06_r01_a0_s106010 repeat=1 attempt=0 reason=not_final ttc_quality=not_final
+2026-12-20T07:05:28,c0015,near_threshold,A2L_01,A2,run_id=v6n_A2L_01_r00_a0_s107000 min_ttc=1.06198 ref_min_ttc=1.11281
+2026-12-20T07:05:28,c0015,invalid_run,C3V_01,C3V,run_id=v6n_C3V_01_r02_a0_s101020 repeat=2 attempt=0 reason=not_final ttc_quality=not_final
+2026-12-20T07:05:28,c0015,ttc_disagreement,A2L_02,A2,run_id=v6n_A2L_02_r00_a0_s108000 off_fail=0 ref_fail=1
+2026-12-20T07:05:28,c0015,chunk_settled,,,runs=21 new_valid=18 new_invalid=3 total_valid=457 total_invalid=4 next_rows=25
+2026-12-20T07:05:28,,disagreement_stop_path,A2L_02,A2,run v6n_A2L_02_r00_a0_s108000; n=1 k_off=0(U) k_ref=1(H); path frozen
+2026-12-20T07:05:28,,eta,,,valid_total=457 pending_lead=74 pending_vad=109 mean_wall_lead=50.3 mean_wall_vad=193.5 eta_if_no_new_triggers=2026-12-20T09:23:20
+2026-12-20T07:05:28,c0016,chunk_dispatch,,,"runs=20 active_slots=[0, 1, 2] valid_so_far=457 invalid_so_far=4 blocked=['A2L_02']"
+2026-12-20T07:05:28,c0016,worker_launch,,,worker=w0 pid=1963256 rows=7 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0016_w0.log
+2026-12-20T07:05:32,c0016,worker_launch,,,worker=w1 pid=1963491 rows=7 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0016_w1.log
+2026-12-20T07:05:36,c0016,worker_launch,,,worker=w2 pid=1963741 rows=6 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0016_w2.log
+2026-12-20T07:05:46,c0016,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T07:29:06,c0016,chunk_settled_recovered,,,runs=20 new_valid=20 ledger_rows=481; A2L_02 always-on validation unfrozen (single-run n=1 disagreement kept in audit; no path depends)
+2026-12-20T07:29:06,c0016,disagreement_unfrozen_after_review,A2L_02,A2,"n=1 off U vs ref H; A2 always-on measurement validation, no trigger depends; both labels retained in ttc audit; planned 5-run sample continues"
+2026-12-20T07:29:07,,ttc_disagreement_reviewed,A2L_02,A2,"run v6n_A2L_02_r00_a0_s108000; n=1 k_off=0 k_ref=1 label_off=U label_ref=H; always-on group A2: no trigger depends; both labels kept in audit, continue planned sample"
+2026-12-20T07:29:07,c0017,chunk_dispatch,,,"runs=20 active_slots=[0, 1, 2] valid_so_far=477 invalid_so_far=4 blocked=[]"
+2026-12-20T07:29:07,c0017,worker_launch,,,worker=w0 pid=1979209 rows=7 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0017_w0.log
+2026-12-20T07:29:11,c0017,worker_launch,,,worker=w1 pid=1979424 rows=7 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0017_w1.log
+2026-12-20T07:29:15,c0017,worker_launch,,,worker=w2 pid=1979700 rows=6 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0017_w2.log
+2026-12-20T07:29:25,c0017,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T07:34:25,c0017,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T07:39:25,c0017,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T07:44:25,c0017,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T07:48:56,c0017,worker_exit,,,worker=w0 rc=0
+2026-12-20T07:48:56,c0017,worker_exit,,,worker=w1 rc=0
+2026-12-20T07:48:56,c0017,worker_exit,,,worker=w2 rc=0
+2026-12-20T07:48:56,c0017,near_threshold,A2V_02,A2,run_id=v6n_A2V_02_r00_a0_s111000 min_ttc=0.94470 ref_min_ttc=0.94471
+2026-12-20T07:48:56,c0017,chunk_settled,,,runs=20 new_valid=20 new_invalid=0 total_valid=497 total_invalid=4 next_rows=21
+2026-12-20T07:48:56,,eta,,,valid_total=497 pending_lead=70 pending_vad=103 mean_wall_lead=50.2 mean_wall_vad=192.3 eta_if_no_new_triggers=2026-12-20T09:58:32
+2026-12-20T07:48:56,,queue_available,,X2,priority=63 rule=C3V_gap>=0.40:C3V_02-C3V_03:0.700 next_valid_sum=30
+2026-12-20T07:48:56,c0018,chunk_dispatch,,,"runs=30 active_slots=[0, 1, 2] valid_so_far=497 invalid_so_far=4 blocked=[]"
+2026-12-20T07:48:56,c0018,worker_launch,,,worker=w0 pid=1994390 rows=9 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0018_w0.log
+2026-12-20T07:49:00,c0018,worker_launch,,,worker=w1 pid=1994604 rows=9 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0018_w1.log
+2026-12-20T07:49:04,c0018,worker_launch,,,worker=w2 pid=1994876 rows=12 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0018_w2.log
+2026-12-20T07:49:14,c0018,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T07:54:14,c0018,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T07:59:15,c0018,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T08:04:15,c0018,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T08:07:25,c0018,worker_exit,,,worker=w0 rc=0
+2026-12-20T08:07:25,c0018,worker_exit,,,worker=w1 rc=0
+2026-12-20T08:07:25,c0018,worker_exit,,,worker=w2 rc=0
+2026-12-20T08:07:25,c0018,ttc_disagreement,A2L_02,A2,run_id=v6n_A2L_02_r03_a0_s108030 off_fail=0 ref_fail=1
+2026-12-20T08:07:25,c0018,near_threshold,A2V_03,A2,run_id=v6n_A2V_03_r03_a0_s112030 min_ttc=0.90572 ref_min_ttc=0.90578
+2026-12-20T08:07:25,c0018,near_threshold,EFV_01,E,run_id=v6n_EFV_01_r00_a0_s119000 min_ttc=1.09647 ref_min_ttc=1.10323
+2026-12-20T08:07:25,c0018,near_threshold,A2L_01,A2,run_id=v6n_A2L_01_r01_a0_s107010 min_ttc=0.96925 ref_min_ttc=0.32885
+2026-12-20T08:07:25,c0018,near_threshold,A2V_02,A2,run_id=v6n_A2V_02_r01_a0_s111010 min_ttc=1.03483 ref_min_ttc=1.03485
+2026-12-20T08:07:25,c0018,near_threshold,A2V_02,A2,run_id=v6n_A2V_02_r02_a0_s111020 min_ttc=1.08588 ref_min_ttc=1.08594
+2026-12-20T08:07:25,c0018,near_threshold,A2L_01,A2,run_id=v6n_A2L_01_r03_a0_s107030 min_ttc=0.96335 ref_min_ttc=0.38734
+2026-12-20T08:07:25,c0018,near_threshold,A2V_02,A2,run_id=v6n_A2V_02_r03_a0_s111030 min_ttc=0.96937 ref_min_ttc=0.96944
+2026-12-20T08:07:25,c0018,near_threshold,A2L_01,A2,run_id=v6n_A2L_01_r04_a0_s107040 min_ttc=0.97776 ref_min_ttc=0.33980
+2026-12-20T08:07:25,c0018,chunk_settled,,,runs=30 new_valid=30 new_invalid=0 total_valid=527 total_invalid=4 next_rows=15
+2026-12-20T08:07:25,,ttc_disagreement_reviewed,A2L_02,A2,"run v6n_A2L_02_r00_a0_s108000; n=5 k_off=3 k_ref=5 label_off=H label_ref=H; label unchanged; offline primary retained, review list"
+2026-12-20T08:07:25,c0019,chunk_dispatch,,,"runs=27 active_slots=[0, 1, 2] valid_so_far=527 invalid_so_far=4 blocked=[]"
+2026-12-20T08:07:25,c0019,worker_launch,,,worker=w0 pid=2015696 rows=9 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0019_w0.log
+2026-12-20T08:07:29,c0019,worker_launch,,,worker=w1 pid=2015924 rows=9 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0019_w1.log
+2026-12-20T08:07:33,c0019,worker_launch,,,worker=w2 pid=2016212 rows=9 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0019_w2.log
+2026-12-20T08:07:43,c0019,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T08:12:44,c0019,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T08:17:44,c0019,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T08:22:44,c0019,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T08:27:44,c0019,chunk_wait,,,alive_workers=[2]
+2026-12-20T08:27:54,c0019,worker_exit,,,worker=w0 rc=0
+2026-12-20T08:27:54,c0019,worker_exit,,,worker=w1 rc=0
+2026-12-20T08:27:54,c0019,worker_exit,,,worker=w2 rc=0
+2026-12-20T08:27:55,c0019,near_threshold,ERV_01,E,run_id=v6n_ERV_01_r00_a0_s120000 min_ttc=0.93550 ref_min_ttc=0.93518
+2026-12-20T08:27:55,c0019,near_threshold,ERL_02,E,run_id=v6n_ERL_02_r01_a0_s116010 min_ttc=1.09933 ref_min_ttc=1.17278
+2026-12-20T08:27:55,c0019,near_threshold,EFV_02,E,run_id=v6n_EFV_02_r00_a0_s121000 min_ttc=0.97724 ref_min_ttc=0.97759
+2026-12-20T08:27:55,c0019,chunk_settled,,,runs=27 new_valid=27 new_invalid=0 total_valid=554 total_invalid=4 next_rows=15
+2026-12-20T08:27:55,,eta,,,valid_total=554 pending_lead=42 pending_vad=74 mean_wall_lead=50.2 mean_wall_vad=190.6 eta_if_no_new_triggers=2026-12-20T09:58:00
+2026-12-20T08:27:55,c0020,chunk_dispatch,,,"runs=32 active_slots=[0, 1, 2] valid_so_far=554 invalid_so_far=4 blocked=[]"
+2026-12-20T08:27:55,c0020,worker_launch,,,worker=w0 pid=2038366 rows=10 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0020_w0.log
+2026-12-20T08:27:59,c0020,worker_launch,,,worker=w1 pid=2038584 rows=10 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0020_w1.log
+2026-12-20T08:28:03,c0020,worker_launch,,,worker=w2 pid=2038856 rows=12 port=2520 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0020_w2.log
+2026-12-20T08:28:13,c0020,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T08:33:13,c0020,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T08:38:13,c0020,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T08:43:14,c0020,chunk_wait,,,"alive_workers=[0, 1, 2]"
+2026-12-20T08:48:14,c0020,chunk_wait,,,"alive_workers=[1, 2]"
+2026-12-20T08:49:54,c0020,worker_exit,,,worker=w0 rc=0
+2026-12-20T08:49:54,c0020,worker_exit,,,worker=w1 rc=0
+2026-12-20T08:49:54,c0020,worker_exit,,,worker=w2 rc=0
+2026-12-20T08:49:54,c0020,near_threshold,ERV_01,E,run_id=v6n_ERV_01_r04_a0_s120040 min_ttc=1.02067 ref_min_ttc=1.02122
+2026-12-20T08:49:54,c0020,near_threshold,EFL_02,E,run_id=v6n_EFL_02_r03_a0_s115000 min_ttc=0.96744 ref_min_ttc=0.96222
+2026-12-20T08:49:54,c0020,near_threshold,EFV_01,E,run_id=v6n_EFV_01_r04_a0_s119000 min_ttc=0.98592 ref_min_ttc=0.98590
+2026-12-20T08:49:54,c0020,near_threshold,ERL_02,E,run_id=v6n_ERL_02_r05_a0_s116050 min_ttc=1.01128 ref_min_ttc=1.06399
+2026-12-20T08:49:54,c0020,chunk_settled,,,runs=32 new_valid=32 new_invalid=0 total_valid=586 total_invalid=4 next_rows=15
+2026-12-20T08:49:54,c0021,chunk_dispatch,,,"runs=2 active_slots=[0, 1, 2] valid_so_far=586 invalid_so_far=4 blocked=[]"
+2026-12-20T08:49:54,c0021,worker_launch,,,worker=w0 pid=2059454 rows=1 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0021_w0.log
+2026-12-20T08:49:58,c0021,worker_launch,,,worker=w1 pid=2059671 rows=1 port=2510 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0021_w1.log
+2026-12-20T08:50:12,c0021,chunk_wait,,,"alive_workers=[0, 1]"
+2026-12-20T08:52:43,c0021,worker_exit,,,worker=w0 rc=0
+2026-12-20T08:52:43,c0021,worker_exit,,,worker=w1 rc=0
+2026-12-20T08:52:43,c0021,near_threshold,EFV_01,E,run_id=v6n_EFV_01_r05_a0_s119000 min_ttc=0.98026 ref_min_ttc=0.97976
+2026-12-20T08:52:43,c0021,chunk_settled,,,runs=2 new_valid=2 new_invalid=0 total_valid=588 total_invalid=4 next_rows=15
+2026-12-20T08:52:43,c0022,chunk_dispatch,,,"runs=1 active_slots=[0, 1, 2] valid_so_far=588 invalid_so_far=4 blocked=[]"
+2026-12-20T08:52:43,c0022,worker_launch,,,worker=w0 pid=2061196 rows=1 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0022_w0.log
+2026-12-20T08:52:57,c0022,chunk_wait,,,alive_workers=[0]
+2026-12-20T08:54:47,c0022,worker_exit,,,worker=w0 rc=0
+2026-12-20T08:54:47,c0022,near_threshold,EFV_02,E,run_id=v6n_EFV_02_r05_a0_s121000 min_ttc=1.07731 ref_min_ttc=1.07655
+2026-12-20T08:54:47,c0022,chunk_settled,,,runs=1 new_valid=1 new_invalid=0 total_valid=589 total_invalid=4 next_rows=15
+2026-12-20T08:54:47,c0023,chunk_dispatch,,,"runs=1 active_slots=[0, 1, 2] valid_so_far=589 invalid_so_far=4 blocked=[]"
+2026-12-20T08:54:47,c0023,worker_launch,,,worker=w0 pid=2062135 rows=1 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0023_w0.log
+2026-12-20T08:55:01,c0023,chunk_wait,,,alive_workers=[0]
+2026-12-20T08:56:51,c0023,worker_exit,,,worker=w0 rc=0
+2026-12-20T08:56:51,c0023,chunk_settled,,,runs=1 new_valid=1 new_invalid=0 total_valid=590 total_invalid=4 next_rows=15
+2026-12-20T08:56:51,c0024,chunk_dispatch,,,"runs=1 active_slots=[0, 1, 2] valid_so_far=590 invalid_so_far=4 blocked=[]"
+2026-12-20T08:56:51,c0024,worker_launch,,,worker=w0 pid=2063047 rows=1 port=2500 log=/home/lab2439/Work/XXL/v6night_runs/logs/chunks/c0024_w0.log
+2026-12-20T08:57:05,c0024,chunk_wait,,,alive_workers=[0]
+2026-12-20T08:58:55,c0024,worker_exit,,,worker=w0 rc=0
+2026-12-20T08:58:55,c0024,chunk_settled,,,runs=1 new_valid=1 new_invalid=0 total_valid=591 total_invalid=4 next_rows=15
+2026-12-20T08:58:55,,budget_stop,,,dispatch_cutoff_20min_before_end; valid=591 invalid=4
+2026-12-20T08:58:55,,runner_exit,,,reason=dispatch_cutoff_20min_before_end
+2026-12-20T08:58:56,,scenario_restored,,,/home/lab2439/Work/XXL/code/lead/3rd_party/leaderboard/standard/scenario_runner/srunner/scenarios/ghost_pedestrian_v12.py sha256=ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b
+2026-12-20T08:58:56,,scenario_restored,,,/home/lab2439/Work/XXL/code/bench2drive/scenario_runner/srunner/scenarios/ghost_pedestrian_v12.py sha256=ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b
+2026-12-20T08:58:56,,scenario_restore_done,,,restored frozen scenarios
+,final_analysis,final_trigger_status,c1_gap,,value=0
+,final_analysis,final_trigger_status,c1_endpoints_H_middles_U,,value=0
+,final_analysis,final_trigger_status,C1_dt05_all_H,,value=1
+,final_analysis,final_trigger_status,D0_trigger,,value=0
+,final_analysis,final_trigger_status,D1_trigger,,value=0
+,final_analysis,final_trigger_status,D1_all11_H_settled,,value=0
+,final_analysis,final_trigger_status,D4_trigger,,value=0
+,final_analysis,final_trigger_status,D2_trigger,,value=0
+,final_analysis,final_trigger_status,D2R_trigger,,value=0
+,final_analysis,final_trigger_status,D3_trigger,,value=0
+,final_analysis,final_trigger_status,X1_trigger,,value=0
+,final_analysis,final_trigger_status,X2_trigger,,value=1
+,final_analysis,final_trigger_status,C3L_trigger,,value=1
+,final_analysis,final_trigger_status,C3V_trigger,,value=1
+,final_analysis,final_trigger_status,A2_trigger,,value=1
+,final_analysis,final_trigger_status,E_trigger,,value=1
+,final_analysis,final_trigger_status,C3V_01-C3V_02,X2,abs_rate_diff=0.20000 x2_triggered=0
+,final_analysis,final_trigger_status,C3V_02-C3V_03,X2,abs_rate_diff=0.70000 x2_triggered=1
+,final_analysis,final_trigger_status,C3V_05-C3V_06,X2,abs_rate_diff=0.20000 x2_triggered=0

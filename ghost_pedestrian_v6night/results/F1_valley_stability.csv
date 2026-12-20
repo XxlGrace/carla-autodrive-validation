@@ -1,0 +1,9 @@
+valley,n,N,k_end_left,label_end_left,k_end_right,label_end_right,k_mid,valley_confirmed_fixed_prefix
+C1,5,25,5,H,3,H,C1_02=0/U;C1_03=0/U,0
+C1,10,25,10,H,6,H,C1_02=1/U;C1_03=2/U,0
+C1,15,25,15,H,7,H,C1_02=2/U;C1_03=2/U,0
+C1,20,25,20,H,8,H,C1_02=3/U;C1_03=2/U,0
+C2,5,45,3,H,5,H,C2_02=0/U;C2_03=0/U;C2_04=0/U,0
+C2,10,45,3,U,9,H,C2_02=0/U;C2_03=0/U;C2_04=1/U,0
+C2,15,45,4,U,10,H,C2_02=0/U;C2_03=0/U;C2_04=3/U,0
+C2,20,45,5,U,12,H,C2_02=0/L;C2_03=0/L;C2_04=3/U,0

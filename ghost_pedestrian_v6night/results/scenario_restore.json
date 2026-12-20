@@ -1,0 +1,16 @@
+{
+ "files": [
+  {
+   "key": "lead",
+   "installed_path": "/home/lab2439/Work/XXL/code/lead/3rd_party/leaderboard/standard/scenario_runner/srunner/scenarios/ghost_pedestrian_v12.py",
+   "backup": "/home/lab2439/Work/XXL/v6night_runs/state/scenario_backup/lead_ghost_pedestrian_v12.py",
+   "original_sha256": "ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b"
+  },
+  {
+   "key": "vad",
+   "installed_path": "/home/lab2439/Work/XXL/code/bench2drive/scenario_runner/srunner/scenarios/ghost_pedestrian_v12.py",
+   "backup": "/home/lab2439/Work/XXL/v6night_runs/state/scenario_backup/vad_ghost_pedestrian_v12.py",
+   "original_sha256": "ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b"
+  }
+ ]
+}
