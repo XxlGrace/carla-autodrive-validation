@@ -56,3 +56,38 @@ All raw run directories (`summary.json`, `trace.jsonl`, `trace_ext.jsonl`,
 SHA256 `cf5ad7757c35de1df90943c8dd152417036f789e9dba1687f074a64f1900b070`).
 Run `scripts/finalize.sh` only reads the ledger and results; it never
 touches historical V6 data.
+
+## Follow-up P0 / P1 / P2 (2026-12-20)
+
+- **P0 offline audit (`results/p0_zero_audit.csv`, `results/ttc_rect_rect_runs.csv`,
+  `results/ttc_rect_rect_tasks.csv`, `results/p0_summary.json`,
+  `scripts/p0_offline_audit.py`)**:
+  corrected CARLA local axes (local +Y = right), separated first circle vs exact
+  bbox overlap, replaced the fixed 2.3 m/s bump threshold with a baseline-relative
+  residual split into pre/during/post-contact phases, and recomputed swept
+  rectangle-rectangle TTC (offline + full-state reference). Result: 106 old
+  circle-zero uncollided runs -> 97 exact bbox overlaps / 9 circle-only; 49
+  during-contact and 42 post-contact (+0.05 s) walker-velocity anomalies; old
+  threshold had 5 high-vp false positives. Rectangle-rectangle TTC: 277 -> 263
+  failures (196 -> 182 near-misses), 14 run failures flip to safe; offline point
+  H/L/U changes only A2L_01 and EFL_02 (H->U); reference point labels unchanged.
+- **P1 physical-contact validation (`p1_contact_audit/results/`)**:
+  60 runs (6 configs x 10 seeds 130000+), full 3D actor state, yaw/pitch/roll,
+  3D bbox, walker control, both-side collision sensor setup and top/side MP4
+  videos. 60/60 complete, 60/60 3D, 60/60 videos. 16 ego-sensor collisions all
+  on vehicle right (front-right 14, rear-right 2); 31 exact bbox overlaps
+  (front-left 20, front-right 10, rear-right 1); 17 post-contact walker-velocity
+  anomalies (front-left 14, front-right 3), all with zero ego-sensor collision.
+  Vertical bbox overlap median 1466.8 mm (vertical separation ruled out).
+  Walker-side sensor attached but returned 0 events even on 16 ego-confirmed
+  collisions (teardown timing / CARLA walker-sensor limitation to check).
+  Raw data and videos: `~/Work/XXL/v6p1_runs/`.
+- **P2 mirrored actor/crossing validation (`p2_mirror_audit/results/`)**:
+  60 runs (same 6 configs, seeds 140000+, walker direction and occluder mirrored
+  across ego longitudinal axis). 60/60 complete, 3D and videos. VAD configs had
+  0 collisions / 0 exact overlaps / 0 post-contact anomalies; only LEAD had 1
+  rear-left overlap. Compare P1: VAD release speed median rose 0.72-2.21 ->
+  7.52-8.06 m/s and min center distance 1.36-1.79 -> 2.32-3.28 m, showing the
+  actor-level mirror on fixed Town05_Opt did not preserve occlusion/behavior
+  (not a clean test of collision-side asymmetry; a truly symmetric map/route
+  mirror is required). Raw data and videos: `~/Work/XXL/v6p2_runs/`.

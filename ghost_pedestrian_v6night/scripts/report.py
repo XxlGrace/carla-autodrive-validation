@@ -430,6 +430,59 @@ def main():
         lines.append("- **逐点 H/L/U 对比（旧圆形 vs 新矩形 TTC）**：离线主标签下仅 **A2L_01（4/5→1/5，H→U）**、**EFL_02（4/6→3/6，H→U）** 两个点改变 H/L/U；另有 C2_05、C1_03、C1_04、C3V_01、C3V_04、EFV_01、EFV_02 的 k 下降但 H/L/U 不变。完整状态参考标签下 0 个点改变 H/L/U（7 个点 k 下降）。VAD 谷、LEAD 孤立点、D0/D1/D3/D4 与 C2 谷的标签/触发结论均不变；A2L_01 在旧圆形判据下离线与参考已存在巨大差异（离线 0.97 s vs 参考 0.33 s，源于离线标量速度沿航向重建与完整状态速度矢量差异），EFL_02 为 6 次未完成 E 诊断点，两者不作为主结论。逐点对比见 `ttc_rect_rect_tasks.csv`。" % (
             ))
         lines.append("")
+    # P1 physical-contact validation
+    try:
+        p1s = json.load(open(os.path.join(NIGHT, "p1_contact_audit", "results", "p1_summary.json")))
+    except Exception:
+        p1s = None
+    if p1s:
+        p1cfg = p1s.get("agg", [])
+        p1run_ok = p1s.get("n_summary_ok", 0)
+        cq = p1s.get("collision_quadrants", {})
+        pq = p1s.get("post_anomaly_quadrants", {})
+        eq = p1s.get("exact_bbox_quadrants", {})
+        lines.append("### 4.1c P1 物理接触专项复验（60 次；3D 状态、双边碰撞回调与俯视/侧视视频）")
+        lines.append("")
+        lines.append("按建议的 6 个代表性配置各 10 次独立新种子执行（VAD 50 次、LEAD 10 次），30 个 VAD/LEAD 任务分配在 3 个 CARLA 实例；全部完成且 `summary_ok=%d/60`。**60/60 条**均保存完整三维位置/速度/加速度、yaw/pitch/roll、三维 bbox、双边碰撞传感器配置、walker 控制指令，以及第三人称俯视与侧视视频（各自 60 个 mp4，视频目录 `~/Work/XXL/v6p1_runs/runs/<model>/<run>/video_top.mp4`、`video_side.mp4`）。" % p1run_ok)
+        lines.append("")
+        lines.append(md_table(["模型", "v_e", "v_p", "dt", "n", "自车传感器碰撞", "walker传感器事件runs", "精确bbox重叠runs", "接触后walker异常runs", "精确重叠象限"], [
+            [a["model"], a["v"], a["vp"], a["dt"], a["n"], a["ego_sensor_collision"],
+             a["walker_sensor_events_runs"], a["exact_bbox_overlap_runs"],
+             a["post_anomaly_runs"], a.get("quadrants", "")] for a in p1cfg]))
+        lines.append("")
+        lines.append("- **三维状态与垂直分离已排除**：首次精确 bbox 重叠时三维 bounding box 的垂直重叠量中位 %.1f mm（范围 %.1f–%.1f mm），ego 与 walker 在 z 方向深度重叠，TTC/接触差异不是由高度错开造成。" % (
+            p1s.get("z_overlap_at_first_mm_median", 0.0), p1s.get("z_overlap_min_mm", 0.0), p1s.get("z_overlap_max_mm", 0.0)))
+        lines.append("- **碰撞记录仍呈单侧**：自车碰撞传感器共记录 %d 条事件（%d 个运行，VAD 6.0/2/+0.5 10/10、6.5/2/+0.5 2/10、7.0/2/+0.5 4/10，其余配置 0）；全部位于**车辆右侧**（前右 %d、后右 %d），原始回调含 actor id、other actor id/type、frame、时间戳、三维冲量与位置。低失效对照 VAD 7.5/1.5/+1.75 为 0 碰撞/0 bbox 重叠/0 后接触异常；LEAD 7.5/2/+0.5 为 0 碰撞、1 次后右 bbox 重叠、0 后接触异常。" % (
+            p1s.get("n_events_total", 0), p1s.get("n_ego_sensor_collision", 0), cq.get("front_right", 0), cq.get("rear_right", 0)))
+        lines.append("- **接触后运动异常再次复现**：%d 条精确二维 bbox 重叠（前左 %d、前右 %d、后右 %d）；其中 **%d 条**在接触结束后 +0.05 s 出现相对 baseline 的 walker 速度异常（前左 %d、前右 %d），而且这 %d 条**全部** `ego_sensor_collision=0`（自车碰撞传感器未记录）；有碰撞记录的 16 条因碰撞即终止无法观察后接触位移。" % (
+            p1s.get("n_exact_bbox_overlap_runs", 0), eq.get("front_left", 0), eq.get("front_right", 0), eq.get("rear_right", 0),
+            p1s.get("n_post_anomaly_runs", 0), pq.get("front_left", 0), pq.get("front_right", 0), p1s.get("n_post_anomaly_runs", 0)))
+        lines.append("- **walker 侧碰撞传感器**：已成功挂载并监听，但 60 条运行中记录 **0 条事件**，包括 16 条自车传感器明确记录到碰撞的运行；可能原因包括 CARLA 对 walker 挂载 collision sensor 不派发回调，或场景在碰撞后立即销毁 walker 导致事件尚未回调。双侧原始回调对照尚未完全验证，需下一轮在终止前延迟 0.2–0.5 s 再销毁并复核 walker 传感器句柄；本轮已保存全部双边传感器配置、walker 推挤位移和 3D 状态，足以确认接触后异常存在且自车传感器漏记。" % ())
+        lines.append("")
+    try:
+        p2s = json.load(open(os.path.join(NIGHT, "p2_mirror_audit", "results", "p2_summary.json")))
+    except Exception:
+        p2s = None
+    if p2s:
+        p2cfg = p2s.get("agg", [])
+        cq2 = p2s.get("collision_quadrants", {})
+        pq2 = p2s.get("post_anomaly_quadrants", {})
+        eq2 = p2s.get("exact_bbox_quadrants", {})
+        lines.append("### 4.1d P2 镜像场景对照实验（60 次）")
+        lines.append("")
+        lines.append("将行人横穿方向与遮挡车辆关于自车纵向轴做几何镜像（walker 由右侧→左侧改为左侧→右侧，遮挡车移至对侧；Town05_Opt 固定地图道路本身无法重新镜像，此为基于固定地图的 actor/crossing 镜像），保持 6 个配置、自车速度、行人速度、相对时间差、冲突点与接管条件、种子范围与 P1 一致（新种子 140000+）；60/60 完成，60/60 三维字段与 60/60 俯视/侧视视频。")
+        lines.append("")
+        lines.append(md_table(["模型", "v_e", "v_p", "dt", "n", "自车传感器碰撞", "walker传感器事件runs", "精确bbox重叠runs", "接触后walker异常runs", "精确重叠象限"], [
+            [a["model"], a["v"], a["vp"], a["dt"], a["n"], a["ego_sensor_collision"],
+             a["walker_sensor_events_runs"], a["exact_bbox_overlap_runs"], a["post_anomaly_runs"], a.get("quadrants", "")] for a in p2cfg]))
+        lines.append("")
+        lines.append("- 自车碰撞事件 %d 条（%d 个运行），象限：%s；精确 bbox 重叠 %d 个运行，象限：%s；接触后 walker 异常 %d 个运行，象限：%s；walker 侧传感器事件运行数 %d。三维垂直重叠中位 %.1f mm。" % (
+            p2s.get("n_events_total", 0), p2s.get("n_ego_sensor_collision", 0), json.dumps(cq2, ensure_ascii=False),
+            p2s.get("n_exact_bbox_overlap_runs", 0), json.dumps(eq2, ensure_ascii=False),
+            p2s.get("n_post_anomaly_runs", 0), json.dumps(pq2, ensure_ascii=False),
+            p2s.get("n_runs_walker_sensor_events", 0), p2s.get("z_overlap_at_first_mm_median", 0.0)))
+        lines.append("- **P2 结果与判读**：镜像场景 60/60 完成，3D 字段与俯视/侧视视频各 60/60；但 VAD 五个配置的**自车碰撞、精确 bbox 重叠、接触后异常均为 0**（仅 LEAD 7.5/2/+0.5 出现 1 次后左 bbox 重叠、0 碰撞）。与 P1 对比，镜像后 VAD 的释放时刻自车速度中位数从 P1 的 0.72–2.21 m/s 升至 7.52–8.06 m/s，最小车心距中位由 1.36–1.79 m 增至 2.32–3.28 m，说明在固定 Town05_Opt 地图上仅镜像 actor/crossing/遮挡车**没有保持原有遮挡关系**（walker/occluder 换到另一侧后相机可见性与模型行为改变），VAD 根本没有形成接触机会。因此 P2 目前是受遮挡/行为混杂的镜像对照，不能据此判定“异常随横穿方向翻转”或支持车辆碰撞体不对称；需要真正对称的地图/道路布局或固定 ego 轨迹的闭环镜像复验。P1 自身仍显示“记录的 16 次碰撞全在右侧、未记录的 17 次接触后推挤 14 次在左前”的单侧不一致，支持优先检查自车碰撞体/传感器与接触方向机制。")
+        lines.append("")
     lines.append("### 4.2 F3 判据×概率阈值与几何敏感性")
     lines.append("")
     rows = []
@@ -591,7 +644,7 @@ def main():
     lines.append("- 原始轨迹与完整运动状态：服务器 `~/Work/XXL/v6night_runs` 保留全部，并归档至 `~/Work/XXL/v6night_raw_2026-12-20.tar.zst`（14,967,472 bytes，SHA256 `cf5ad7757c35de1df90943c8dd152417036f789e9dba1687f074a64f1900b070`），独立备份分支 `raw-data-backup-v6night` 保存同一归档；`run_ledger.csv` 逐次可恢复；未覆盖 V6-B 或任何历史数据库/轨迹/权重；临时扩展记录场景已恢复为原冻结哈希 `ce96114f…`；本报告不自动对外发布。")
     lines.append("")
     lines.append("**下一步建议**：")
-    lines.append("0. **下一轮最高优先**：对上述 106 条（97 条精确 bbox 重叠；按修正后的相对判据 49 条接触中、42 条接触后出现 walker 速度异常，42 条峰值均在接触结束后 +0.05 s）与 81 条 CARLA 记录碰撞补充逐帧 z、双方碰撞体/骨架状态与双边原生 collision 事件日志；重点核查前左/后右角点接触、右侧记录碰撞与左侧未记录重叠的不对称，确认是碰撞体形状/高度还是传感器漏报。离线 TTC 同时保留矩形–矩形与矩形–圆两套判据（新矩形判据已使 14 条运行由失效转安全、2 个点 H→U，但主结论不变），并分开报告碰撞–近失分解与 failure 总数。")
+    lines.append("0. **下一轮最高优先**：结合 P1/P2 结果，先修复 P1 的 walker 侧传感器收尾时序（碰撞/终止后延迟 0.2–0.5 s 再销毁 actor，确认 walker 侧原生 collision 回调能否送达），并在真正几何对称的地图/道路布局（或固定 ego 轨迹）下重做镜像复验；重点核查 P1 中自车记录的 16 次碰撞全在右侧、17 次接触后 walker 推挤（14 次左前、3 次右前）均未被自车传感器记录的不对称，以及 3D 垂直重叠（中位 1466.8 mm）已排除高度因素。离线 TTC 同时保留矩形–矩形与矩形–圆两套判据（新矩形判据已使 14 条运行由失效转安全、2 个点 H→U，但主结论不变），并分开报告碰撞–近失分解与 failure 总数。")
     lines.append("1. 对预算截止未结清的 `next.csv` 行按原脚本断点续跑（先复核在途与无效记录，禁止整表重派）。")
     lines.append("2. 对已确认低点阻断的路线记录边界；对仍为 U 的节点只做下一轮独立固定样本确认，不把探索性追加当确认。")
     lines.append("3. 若需路径级统计，先冻结节点集合并预注册独立确认批次与同时置信区间方案。")
@@ -603,6 +656,7 @@ def main():
     lines.append("- 账本与队列：`results/run_ledger.csv`、`results/progress.csv`、`results/next.csv`、`results/cells_by_batch.csv`、`results/path_nodes.csv`、`results/decisions.csv`。")
     lines.append("- TTC 与敏感性：`results/ttc_audit.csv`、`results/ttc_crosstab_by_batch.csv`、`results/ttc_impact.csv`、`results/ttc_review_list.csv`、`results/ttc_zero_audit.csv`、`results/ttc_zero_audit_full.csv`、`results/p0_zero_audit.csv`、`results/ttc_rect_rect_runs.csv`、`results/ttc_rect_rect_tasks.csv`、`results/p0_summary.json`、`results/sensitivity.csv`、`results/F1_*.csv`、`results/F2_*.csv`、`results/F3_criteria_threshold.csv`、`results/F4_*.csv`、`results/geometry_flip_points.csv`、`results/C3L_resolution.csv`、`results/C3V_resolution.csv`。")
     lines.append("- 其他：`results/readback_audit.csv`、`results/E_repeatability.csv`、`results/model_overlap.csv`、`results/frozen12_before_after.csv`、`results/stats_confirmation.csv`、`results/A2_error_audit.csv`、`results/trajectory_examples_meta.csv`。")
+    lines.append("- P1/P2 专项：`p1_contact_audit/results/`（p1_runs.csv、p1_collisions.csv、p1_configs.csv、p1_summary.json）、`p2_mirror_audit/results/`（p2_runs.csv、p2_collisions.csv、p2_configs.csv、p2_summary.json）；原始三维轨迹、双边碰撞回调、俯视/侧视视频保留在服务器 `~/Work/XXL/v6p1_runs` 与 `~/Work/XXL/v6p2_runs`（每个 run 下 `video_top.mp4`、`video_side.mp4`）。")
     lines.append("- 论文候选图（PNG + 矢量 PDF，图中标注样本量、Wilson 95% 区间、H/L/U/未测）：")
     for fig, desc in [
         ("fig1_vad_dt_routes", "VAD 原直线（dt=0，含 D0 中点）与时间差路线（dt=+0.5 粗线 + D1 绕行）"),
