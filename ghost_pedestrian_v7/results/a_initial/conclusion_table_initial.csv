@@ -1,0 +1,7 @@
+property,model,parameter_range,evidence,strength,counterexample,affected_by,missing
+LEAD/VAD base failure domains,LEAD/VAD,"base 168 feasible cells/model (v_e 5.5-8, v_p 1-3, dt -1-1.5)",confirmed on historical base grid,confirmed (historical base); night overlay separate,"night flips: lead (5.5,2,0.5) H->U; 6.0/6.5,2,0.5 U->L; vad 3 H->U points",threshold/TTC criterion/geometry (see V6 P0),new V7 20-repeat confirmation at B/C points
+"LEAD isolated H component (5.5,2,0.5)",LEAD,base 6-neighbour H graph,historical 3/5 H; V6-Night independent 6/40 U,not replicated / unstable candidate,"V6-Night 6/40 U; missing link through U (5.5,2,0)",repeat count and criterion,B/C bridge and boundary repeats
+VAD single connected H region,VAD,base H graph 79 cells,"1 component at 20%, 6-neighbour",confirmed on historical base grid,"night H->U at (7.5,1.5,-0.5),(7.5,1.5,1.5),(7.5,2,0)",refinement/extra points; threshold,B1/B3 and C bridge points
+Non-monotonic time valley (B1 points),LEAD/VAD,"v=7.5,vp=1.5, dt=-0.75,-0.25,+1.75",to be produced by V7 B1 n=20/model,pending,,repeat20 formal contrast,B1_* new 20-run batch
+Speed local mutation (B2 points),LEAD/VAD,"vp=1.5,dt=-1, v=7.53125,7.5625",to be produced by V7 B2 n=20/model,pending,,fine speed resolution/heading,B2_* new 20-run batch
+Model overlap/difference,LEAD vs VAD,168 common base cells,"both_H=12, union_H=133, Jaccard=0.090; 8 H/L opposite pairs",confirmed historical snapshot (small n per cell=5-30),many base cells n=5 U,"sample n, criterion, geometry",C_DIFF two same-coordinate pairs at n=20 both models

@@ -1,0 +1,109 @@
+{
+ "aligned_coords": 179,
+ "pair_counts": {
+  "H/H": 16,
+  "H/L": 4,
+  "H/U": 53,
+  "L/H": 6,
+  "L/L": 4,
+  "L/U": 1,
+  "U/H": 65,
+  "U/L": 1,
+  "U/U": 29
+ },
+ "both_H": 16,
+ "union_H": 144,
+ "jaccard": 0.1111111111111111,
+ "opposite_HL_pairs": [
+  {
+   "v": 6.0,
+   "vp": 2.5,
+   "dt": -0.5,
+   "lead_label": "H",
+   "vad_label": "L",
+   "lead_p": "1.00000",
+   "vad_p": "0.00000"
+  },
+  {
+   "v": 6.25,
+   "vp": 2.0,
+   "dt": 0.5,
+   "lead_label": "L",
+   "vad_label": "H",
+   "lead_p": "0.00000",
+   "vad_p": "1.00000"
+  },
+  {
+   "v": 6.5,
+   "vp": 1.5,
+   "dt": -1.0,
+   "lead_label": "H",
+   "vad_label": "L",
+   "lead_p": "1.00000",
+   "vad_p": "0.00000"
+  },
+  {
+   "v": 7.0,
+   "vp": 1.5,
+   "dt": -1.0,
+   "lead_label": "H",
+   "vad_label": "L",
+   "lead_p": "0.90000",
+   "vad_p": "0.00000"
+  },
+  {
+   "v": 7.0,
+   "vp": 1.5,
+   "dt": 0.5,
+   "lead_label": "L",
+   "vad_label": "H",
+   "lead_p": "0.00000",
+   "vad_p": "1.00000"
+  },
+  {
+   "v": 7.0,
+   "vp": 1.5,
+   "dt": 1.0,
+   "lead_label": "L",
+   "vad_label": "H",
+   "lead_p": "0.00000",
+   "vad_p": "1.00000"
+  },
+  {
+   "v": 7.5,
+   "vp": 1.5,
+   "dt": -0.75,
+   "lead_label": "H",
+   "vad_label": "L",
+   "lead_p": "0.95000",
+   "vad_p": "0.00000"
+  },
+  {
+   "v": 7.5,
+   "vp": 1.5,
+   "dt": 0.5,
+   "lead_label": "L",
+   "vad_label": "H",
+   "lead_p": "0.00000",
+   "vad_p": "0.95000"
+  },
+  {
+   "v": 7.5,
+   "vp": 3.0,
+   "dt": 1.0,
+   "lead_label": "L",
+   "vad_label": "H",
+   "lead_p": "0.00000",
+   "vad_p": "1.00000"
+  },
+  {
+   "v": 8.0,
+   "vp": 1.5,
+   "dt": 1.5,
+   "lead_label": "L",
+   "vad_label": "H",
+   "lead_p": "0.00000",
+   "vad_p": "1.00000"
+  }
+ ]
+}

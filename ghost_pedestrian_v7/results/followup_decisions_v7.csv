@@ -1,0 +1,8 @@
+model,task,v,vp,dt,initial_k_n,initial_label,final_decision
+lead,C_BR_LEAD_01,5.50000,2.00000,+0.00000,1/20,U,stop_keep_U_at_60
+lead,C_BR_LEAD_03,6.00000,1.50000,-0.50000,1/20,U,stop_keep_U
+vad,C_BR_VAD_03,5.50000,1.50000,+1.00000,5/20,U,stop_keep_U
+lead,C_BND_LEAD_01,7.75000,1.50000,-1.00000,0/20,L,stop_route_keep_L
+lead,C_BND_LEAD_03,7.50000,3.00000,+0.75000,2/20,U,stop_keep_U
+vad,C_BND_VAD_01,6.00000,2.50000,-0.25000,2/20,U,stop_keep_U
+vad,C_BND_VAD_04,5.75000,2.00000,+0.00000,4/20,U,stop_keep_U

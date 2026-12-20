@@ -1,0 +1,15 @@
+layer_a,layer_b,model,v,vp,dt,label_a,k_n_a,label_b,k_n_b
+V6B_base,V6night,lead,5.5,2.0,0.5,H,3/5,U,6/40
+V6B_base,V6night,lead,6.0,2.0,0.5,U,0/5,L,0/20
+V6B_base,V6night,lead,6.5,2.0,0.5,U,0/5,L,0/20
+V6B_base,V7,lead,6.5,2.0,0.0,U,2/5,H,9/20
+V6B_base,V7,lead,7.0,1.5,0.0,U,6/30,H,13/20
+V6night,V7,lead,7.5625,1.5,-1.0,U,0/10,L,0/20
+V6B_base,V6night,vad,7.5,1.5,-0.5,H,3/5,U,3/10
+V6B_base,V6night,vad,7.5,1.5,1.5,H,10/25,U,2/10
+V6B_base,V6night,vad,7.5,2.0,0.0,H,3/5,U,12/40
+V6B_base,V7,vad,5.5,2.0,0.0,U,0/5,L,0/20
+V6B_base,V7,vad,7.0,1.0,1.0,U,2/5,H,17/20
+V6B_base,V7,vad,7.5,2.0,1.5,U,2/5,H,15/20
+V6night,V7,vad,7.5,1.5,-0.75,U,1/10,L,0/20
+V6night,V7,vad,7.5,1.5,1.75,U,0/10,L,0/20

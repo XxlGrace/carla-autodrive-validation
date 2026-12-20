@@ -1,0 +1,6 @@
+Frozen scenario checksum verification (both trees)
+before V7 (restored frozen V12) VAD: ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b
+before V7 (restored frozen V12) LEAD: ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b
+temporary V7 ext-logging scenario: d09c4b71f06802aebaa509a84213d03313fa1777984908ca388c043c14b66397
+after main batch (restored): ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b
+after follow-up batches (restored): ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b

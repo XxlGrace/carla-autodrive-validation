@@ -1,0 +1,3 @@
+model,n_cells,n_H,n_L,n_U,H_components,H_component_sizes,HL_edges,HU_edges,infeasible_cells
+lead,168,66,7,95,2,65|1,6,48,12
+vad,168,79,4,85,1,79,3,84,12

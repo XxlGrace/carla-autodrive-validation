@@ -1,0 +1,128 @@
+{
+ "base_cells_per_model": 168,
+ "night_cells": 31,
+ "night_flips": 6,
+ "model_overlap_base": {
+  "counts": {
+   "U/H": 62,
+   "U/U": 33,
+   "H/U": 51,
+   "H/H": 12,
+   "H/L": 3,
+   "L/H": 5,
+   "L/U": 1,
+   "L/L": 1
+  },
+  "both_H": 12,
+  "union_H": 133,
+  "jaccard": 0.09022556390977443
+ },
+ "line_scan_rows": 134,
+ "top_mutations": [
+  {
+   "model": "lead",
+   "axis": "v",
+   "fixed": "(1.5, -1.0)",
+   "max_diff": "1.000",
+   "transitions": "7.500:H>L(-1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "v",
+   "fixed": "(2.0, 0.5)",
+   "max_diff": "1.000",
+   "transitions": "5.500:H>U(-0.600)|7.000:U>H(+1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "v",
+   "fixed": "(1.5, -0.5)",
+   "max_diff": "1.000",
+   "transitions": "6.000:U>H(+1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "v",
+   "fixed": "(1.5, 0.5)",
+   "max_diff": "1.000",
+   "transitions": "6.500:U>L(-0.200)|7.500:L>H(+1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "v",
+   "fixed": "(2.0, -1.0)",
+   "max_diff": "1.000",
+   "transitions": "7.500:H>U(-1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "v",
+   "fixed": "(2.5, -1.0)",
+   "max_diff": "1.000",
+   "transitions": "7.500:H>U(-1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "v",
+   "fixed": "(3.0, 0.0)",
+   "max_diff": "1.000",
+   "transitions": "6.000:U>H(+1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "v",
+   "fixed": "(3.0, 0.5)",
+   "max_diff": "1.000",
+   "transitions": "7.000:U>H(+1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "vp",
+   "fixed": "(8.0, 0.5)",
+   "max_diff": "1.000",
+   "transitions": "1.000:U>H(+1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "vp",
+   "fixed": "(8.0, -1.0)",
+   "max_diff": "1.000",
+   "transitions": "1.500:L>U(+0.000)|2.500:U>H(+1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "vp",
+   "fixed": "(6.0, -0.5)",
+   "max_diff": "1.000",
+   "transitions": "1.500:U>H(+1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "vp",
+   "fixed": "(7.5, 0.5)",
+   "max_diff": "1.000",
+   "transitions": "1.000:U>L(-0.200)|1.500:L>H(+1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "dt",
+   "fixed": "(6.0, 2.5)",
+   "max_diff": "1.000",
+   "transitions": "-0.500:H>U(-1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "dt",
+   "fixed": "(6.5, 3.0)",
+   "max_diff": "1.000",
+   "transitions": "0.000:H>U(-1.000)"
+  },
+  {
+   "model": "lead",
+   "axis": "dt",
+   "fixed": "(8.0, 2.5)",
+   "max_diff": "1.000",
+   "transitions": "-1.000:U>H(+1.000)|0.500:H>U(-1.000)"
+  }
+ ]
+}

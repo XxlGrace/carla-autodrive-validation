@@ -1,0 +1,9 @@
+model,graph,n_vertices,n_H,n_L,n_U,n_axial_edges,HH_edges,HL_edges,HU_edges,LU_edges,UU_edges,H_components,H_component_sizes,possible_components,possible_component_sizes,H_articulation_points,H_bridges,H_components_aux18,H_components_aux26,H_aux18_edges,H_aux26_edges
+lead,V6B_base,168,66,7,95,410,134,6,48,23,196,2,65|1,1,161,0,0,3,2,202,307
+vad,V6B_base,168,79,4,85,410,159,3,84,12,151,1,79,1,164,0,0,2,1,247,380
+lead,V7_unified,184,76,12,96,426,148,6,48,26,192,2,75|1,1,172,3,3,2,2,258,399
+vad,V7_unified,185,88,12,85,429,174,7,75,18,148,1,88,1,173,1,1,1,1,292,458
+lead,V7_unified_plus_night,186,75,14,97,428,148,7,42,35,189,1,75,2,170|2,3,3,1,1,258,399
+vad,V7_unified_plus_night,186,86,12,88,430,167,6,75,19,156,2,85|1,1,174,4,4,1,1,282,443
+lead,V7_unified_rect_ttc,184,76,12,96,426,148,6,48,26,192,2,75|1,1,172,3,3,2,2,258,399
+vad,V7_unified_rect_ttc,185,88,12,85,429,174,7,75,18,148,1,88,1,173,1,1,1,1,292,458

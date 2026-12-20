@@ -1,0 +1,7 @@
+{
+ "VAD_middle_gt_left_reject": true,
+ "VAD_middle_gt_right_reject": true,
+ "VAD_nonmonotonic_3pts_established": true,
+ "LEAD_speed_drop_established": true,
+ "note": "VAD non-monotonicity requires both one-sided tests (middle > both ends) after Holm; a single step is not non-monotonicity."
+}

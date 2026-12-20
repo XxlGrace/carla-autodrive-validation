@@ -1,0 +1,42 @@
+{
+ "ledger_rows": 941,
+ "valid": 940,
+ "invalid_retained": 1,
+ "invalid_rows": [
+  {
+   "run_id": "v7_C_BR_LEAD_03_r08_s160648",
+   "task": "C_BR_LEAD_03",
+   "invalid_reason": "no_summary",
+   "out_dir": "/home/lab2439/Work/XXL/v7_runs/runs/lead/v7_C_BR_LEAD_03_r08_s160648"
+  }
+ ],
+ "bad_xml_summary_targets": 0,
+ "bad_seeds": 0,
+ "missing_or_empty_files": [
+  "v7_C_BR_LEAD_03_r08_s160648:trace.jsonl",
+  "v7_C_BR_LEAD_03_r08_s160648:trace_ext.jsonl"
+ ],
+ "runs_with_nonempty_frames": 0,
+ "task_count": 45,
+ "task_min_valid": 20,
+ "task_max_valid": 60,
+ "tasks_gt20": {
+  "C_BR_LEAD_01": 60
+ },
+ "collision_pedestrian_runs": 93,
+ "near_miss_circle_runs": 285,
+ "near_miss_rect_runs": 265,
+ "circle_rect_run_failure_diff": 20,
+ "trace_vs_ext_circle_agree": 906,
+ "trace_vs_ext_circle_disagree": 34,
+ "near_threshold_runs_0p9_1p1": 54,
+ "termination_reasons": {
+  "safe_pass": 845,
+  "pedestrian_collision": 93,
+  "scenario_timeout": 2
+ },
+ "raw_key_file_bytes": 312969377,
+ "raw_runs_dirs": 941,
+ "figures_png": 9,
+ "figures_pdf": 9
+}
