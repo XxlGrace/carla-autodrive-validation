@@ -1,0 +1,26 @@
+{
+ "n_manifest": 60,
+ "n_summary_ok": 60,
+ "n_valid_3d": 60,
+ "n_video_top": 60,
+ "n_video_side": 60,
+ "n_ego_sensor_collision": 0,
+ "n_runs_walker_sensor_events": 0,
+ "n_runs_any_sensor_event": 0,
+ "n_events_total": 0,
+ "events_by_sensor": {},
+ "n_exact_bbox_overlap_runs": 1,
+ "n_post_anomaly_runs": 0,
+ "quadrants_exact_bbox": {
+  "rear_left": 1
+ },
+ "z_overlap_at_first_mm_median": 1472.38,
+ "z_overlap_min_mm": 1472.38,
+ "z_overlap_max_mm": 1472.38
+}
+{'model': 'lead', 'v': '7.50000', 'vp': '2.00000', 'dt': '+0.50000', 'n': 10, 'ego_sensor_collision': 0, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 0, 'exact_bbox_overlap_runs': 1, 'post_anomaly_runs': 0, 'quadrants': '{"rear_left": 1}'}
+{'model': 'vad', 'v': '6.00000', 'vp': '2.00000', 'dt': '+0.00000', 'n': 10, 'ego_sensor_collision': 0, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 0, 'exact_bbox_overlap_runs': 0, 'post_anomaly_runs': 0, 'quadrants': '{}'}
+{'model': 'vad', 'v': '6.00000', 'vp': '2.00000', 'dt': '+0.50000', 'n': 10, 'ego_sensor_collision': 0, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 0, 'exact_bbox_overlap_runs': 0, 'post_anomaly_runs': 0, 'quadrants': '{}'}
+{'model': 'vad', 'v': '6.50000', 'vp': '2.00000', 'dt': '+0.50000', 'n': 10, 'ego_sensor_collision': 0, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 0, 'exact_bbox_overlap_runs': 0, 'post_anomaly_runs': 0, 'quadrants': '{}'}
+{'model': 'vad', 'v': '7.00000', 'vp': '2.00000', 'dt': '+0.50000', 'n': 10, 'ego_sensor_collision': 0, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 0, 'exact_bbox_overlap_runs': 0, 'post_anomaly_runs': 0, 'quadrants': '{}'}
+{'model': 'vad', 'v': '7.50000', 'vp': '1.50000', 'dt': '+1.75000', 'n': 10, 'ego_sensor_collision': 0, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 0, 'exact_bbox_overlap_runs': 0, 'post_anomaly_runs': 0, 'quadrants': '{}'}

@@ -1,0 +1,48 @@
+{
+ "n_manifest": 60,
+ "n_summary_ok": 60,
+ "n_valid_3d": 60,
+ "n_video_top": 60,
+ "n_video_side": 60,
+ "n_ego_sensor_collision": 16,
+ "n_runs_walker_sensor_events": 0,
+ "n_runs_any_sensor_event": 16,
+ "n_events_total": 16,
+ "events_by_sensor": {
+  "ego": 16
+ },
+ "collision_quadrants": {
+  "front_right": 14,
+  "rear_right": 2
+ },
+ "post_anomaly_quadrants": {
+  "front_left": 14,
+  "front_right": 3
+ },
+ "exact_bbox_quadrants": {
+  "front_left": 20,
+  "front_right": 10,
+  "rear_right": 1
+ },
+ "collision_vs_post": {
+  "(0, 1)": 17,
+  "(0, 0)": 27,
+  "(1, 0)": 16
+ },
+ "n_exact_bbox_overlap_runs": 31,
+ "n_post_anomaly_runs": 17,
+ "quadrants_exact_bbox": {
+  "front_left": 20,
+  "front_right": 10,
+  "rear_right": 1
+ },
+ "z_overlap_at_first_mm_median": 1466.84,
+ "z_overlap_min_mm": 1462.54,
+ "z_overlap_max_mm": 1471.58
+}
+{'model': 'lead', 'v': '7.50000', 'vp': '2.00000', 'dt': '+0.50000', 'n': 10, 'ego_sensor_collision': 0, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 0, 'exact_bbox_overlap_runs': 1, 'post_anomaly_runs': 0, 'quadrants': '{"rear_right": 1}'}
+{'model': 'vad', 'v': '6.00000', 'vp': '2.00000', 'dt': '+0.00000', 'n': 10, 'ego_sensor_collision': 0, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 0, 'exact_bbox_overlap_runs': 9, 'post_anomaly_runs': 6, 'quadrants': '{"front_left": 9}'}
+{'model': 'vad', 'v': '6.00000', 'vp': '2.00000', 'dt': '+0.50000', 'n': 10, 'ego_sensor_collision': 10, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 10, 'exact_bbox_overlap_runs': 2, 'post_anomaly_runs': 0, 'quadrants': '{"front_right": 2}'}
+{'model': 'vad', 'v': '6.50000', 'vp': '2.00000', 'dt': '+0.50000', 'n': 10, 'ego_sensor_collision': 2, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 2, 'exact_bbox_overlap_runs': 9, 'post_anomaly_runs': 5, 'quadrants': '{"front_left": 5, "front_right": 4}'}
+{'model': 'vad', 'v': '7.00000', 'vp': '2.00000', 'dt': '+0.50000', 'n': 10, 'ego_sensor_collision': 4, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 4, 'exact_bbox_overlap_runs': 10, 'post_anomaly_runs': 6, 'quadrants': '{"front_left": 6, "front_right": 4}'}
+{'model': 'vad', 'v': '7.50000', 'vp': '1.50000', 'dt': '+1.75000', 'n': 10, 'ego_sensor_collision': 0, 'walker_sensor_events_runs': 0, 'any_sensor_event_runs': 0, 'exact_bbox_overlap_runs': 0, 'post_anomaly_runs': 0, 'quadrants': '{}'}

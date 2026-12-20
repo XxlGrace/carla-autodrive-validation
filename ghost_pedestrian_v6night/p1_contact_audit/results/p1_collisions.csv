@@ -1,0 +1,17 @@
+run_id,model,v,vp,dt,repeat,sensor_side,t,frame,actor_id,actor_type,other_id,other,impulse_x,impulse_y,impulse_z,impulse,ego_x,ego_y,ego_z,walker_x,walker_y,walker_z,local_lx,local_ly,quadrant
+v6p1_vad_v6_vp2_dt0p5_s130100_r0,vad,6.00000,2.00000,+0.50000,0,ego,10.6,2991,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,0.7748,1.1299,front_right
+v6p1_vad_v6_vp2_dt0p5_s130110_r1,vad,6.00000,2.00000,+0.50000,1,ego,10.6,3295,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,0.6166,1.1118,front_right
+v6p1_vad_v6_vp2_dt0p5_s130120_r2,vad,6.00000,2.00000,+0.50000,2,ego,10.55,2820,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,0.8345,1.1881,front_right
+v6p1_vad_v6_vp2_dt0p5_s130130_r3,vad,6.00000,2.00000,+0.50000,3,ego,10.6,2372,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,-0.526,1.1067,rear_right
+v6p1_vad_v6_vp2_dt0p5_s130140_r4,vad,6.00000,2.00000,+0.50000,4,ego,10.6,2896,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,1.8852,1.0827,front_right
+v6p1_vad_v6_vp2_dt0p5_s130150_r5,vad,6.00000,2.00000,+0.50000,5,ego,10.6,2758,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,0.7523,1.1252,front_right
+v6p1_vad_v6_vp2_dt0p5_s130160_r6,vad,6.00000,2.00000,+0.50000,6,ego,10.6,2385,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,1.0785,1.1115,front_right
+v6p1_vad_v6_vp2_dt0p5_s130170_r7,vad,6.00000,2.00000,+0.50000,7,ego,10.6,2747,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,0.6492,1.1325,front_right
+v6p1_vad_v6_vp2_dt0p5_s130180_r8,vad,6.00000,2.00000,+0.50000,8,ego,10.6,2930,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,1.0508,1.1045,front_right
+v6p1_vad_v6_vp2_dt0p5_s130190_r9,vad,6.00000,2.00000,+0.50000,9,ego,10.6,2333,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,0.7657,1.1247,front_right
+v6p1_vad_v6p5_vp2_dt0p5_s130210_r1,vad,6.50000,2.00000,+0.50000,1,ego,10.05,2750,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,2.0628,0.8794,front_right
+v6p1_vad_v6p5_vp2_dt0p5_s130220_r2,vad,6.50000,2.00000,+0.50000,2,ego,9.9,2374,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,-0.0441,1.1564,rear_right
+v6p1_vad_v7_vp2_dt0p5_s130340_r4,vad,7.00000,2.00000,+0.50000,4,ego,9.4,2290,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,1.8185,1.0595,front_right
+v6p1_vad_v7_vp2_dt0p5_s130360_r6,vad,7.00000,2.00000,+0.50000,6,ego,9.4,2336,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,1.746,1.0569,front_right
+v6p1_vad_v7_vp2_dt0p5_s130370_r7,vad,7.00000,2.00000,+0.50000,7,ego,9.4,2265,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,1.7895,1.0564,front_right
+v6p1_vad_v7_vp2_dt0p5_s130380_r8,vad,7.00000,2.00000,+0.50000,8,ego,9.55,2341,115,vehicle.lincoln.mkz_2020,117,walker.pedestrian.0022,0.0,0.0,0.0,0.0,,,,,,,2.1884,0.8385,front_right

@@ -1,0 +1,2 @@
+task,group,logical_repeat,attempt,kind,wave,worker,batch,model,carla_version,run_id,seed,repeat,variable,target_value,v_target,delta_t_target,vp,tp,route_xml,out_dir,t_approach,config_key,note
+P2,P2,0,0,p2,p2,,v6p2,vad,0.9.16,v6p2_vad_v6_vp2_dt0_s140000_r0,140000,0,vref,6.00000,6.00000,+0.00000,2.00000,1.45000,/home/lab2439/Work/XXL/v6p2_runs/routes/vad/v6p2_vad_v6_vp2_dt0_s140000_r0.xml,/home/lab2439/Work/XXL/v6p2_runs/runs/vad/v6p2_vad_v6_vp2_dt0_s140000_r0,3.00000,p2_mirror|vad|v=6.00000|dt=+0.00000|vp=2.00000|T=3.00000,mirror: high-frequency suspected contact

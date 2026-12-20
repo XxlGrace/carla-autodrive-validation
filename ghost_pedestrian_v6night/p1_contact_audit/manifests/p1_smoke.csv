@@ -1,0 +1,2 @@
+task,group,logical_repeat,attempt,kind,wave,worker,batch,model,carla_version,run_id,seed,repeat,variable,target_value,v_target,delta_t_target,vp,tp,route_xml,out_dir,t_approach,config_key,note
+P1,P1,0,0,p1,p1,,v6p1,vad,0.9.16,v6p1_vad_v6_vp2_dt0_s130000_r0,130000,0,vref,6.00000,6.00000,+0.00000,2.00000,1.45000,/home/lab2439/Work/XXL/v6p1_runs/routes/vad/v6p1_vad_v6_vp2_dt0_s130000_r0.xml,/home/lab2439/Work/XXL/v6p1_runs/runs/vad/v6p1_vad_v6_vp2_dt0_s130000_r0,3.00000,p1_contact|vad|v=6.00000|dt=+0.00000|vp=2.00000|T=3.00000,高频疑似接触

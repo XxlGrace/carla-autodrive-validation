@@ -1,0 +1,7 @@
+model,v,vp,dt,n,ego_sensor_collision,walker_sensor_events_runs,any_sensor_event_runs,exact_bbox_overlap_runs,post_anomaly_runs,quadrants
+lead,7.50000,2.00000,+0.50000,10,0,0,0,1,0,"{""rear_left"": 1}"
+vad,6.00000,2.00000,+0.00000,10,0,0,0,0,0,{}
+vad,6.00000,2.00000,+0.50000,10,0,0,0,0,0,{}
+vad,6.50000,2.00000,+0.50000,10,0,0,0,0,0,{}
+vad,7.00000,2.00000,+0.50000,10,0,0,0,0,0,{}
+vad,7.50000,1.50000,+1.75000,10,0,0,0,0,0,{}
