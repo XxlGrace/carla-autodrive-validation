@@ -1,0 +1,122 @@
+{
+ "axis_check": {
+  "crossing": [
+   151.48,
+   -43.11
+  ],
+  "walker_start": [
+   147.48,
+   -43.12
+  ],
+  "crossing_yaw": 89.9,
+  "walker_start_local_lx": -0.016981298232723933,
+  "walker_start_local_ly": 3.999976454369492,
+  "scenario_right_offset_m": 4.0,
+  "carla_local_plus_y_is_right": true
+ },
+ "n_valid_runs": 591,
+ "old_collision": 81,
+ "old_off_failure": 277,
+ "new_off_failure_rect": 263,
+ "old_off_near_miss": 196,
+ "new_off_near_miss_rect": 182,
+ "run_old_to_new_flips": {
+  "off_fail_1_to_0": 14,
+  "off_fail_0_to_1": 0,
+  "ref_fail_1_to_0": 10,
+  "ref_fail_0_to_1": 0
+ },
+ "tasks_changed_off_label": [
+  "A2L_01",
+  "EFL_02"
+ ],
+ "tasks_changed_off_any": [
+  "C2_05",
+  "C1_03",
+  "C1_04",
+  "C3V_01",
+  "C3V_04",
+  "A2L_01",
+  "EFL_02",
+  "EFV_01",
+  "EFV_02"
+ ],
+ "tasks_changed_ref_label": [],
+ "tasks_changed_ref_any": [
+  "C2_05",
+  "C1_03",
+  "C1_04",
+  "C3V_01",
+  "C3V_04",
+  "EFV_01",
+  "EFV_02"
+ ],
+ "obb_ttc_self_test": {
+  "checked_finite": 51,
+  "passed": 51,
+  "mismatch": 0,
+  "n_random": 300
+ },
+ "zero_old_circle_n": 106,
+ "zero_exact_bbox_overlap_any": 97,
+ "zero_circle_only_no_bbox": 9,
+ "zero_new_rect_ttc_zero": 98,
+ "zero_quadrant_first_circle": {
+  "front_left": 85,
+  "rear_right": 17,
+  "front_right": 4
+ },
+ "zero_quadrant_first_bbox": {
+  "front_left": 80,
+  "rear_right": 14,
+  "front_right": 3,
+  "": 9
+ },
+ "zero_first_circle_vs_bbox_delay": {
+  "n_with_both": 97,
+  "median_delay": 0.0,
+  "min_delay": -0.05,
+  "max_delay": 0.0
+ },
+ "zero_anomaly_phase_counts": {
+  "pre": 0,
+  "during": 49,
+  "post": 42,
+  "max_phase": {
+   "during": 47,
+   "post": 7,
+   "none": 52
+  }
+ },
+ "zero_old_fixed_flag": 59,
+ "zero_old_fixed_flag_by_vp": {
+  "2.00000": 50,
+  "1.50000": 1,
+  "3.00000": 3,
+  "1.00000": 3,
+  "2.50000": 2
+ },
+ "zero_new_post_anomaly_by_vp": {
+  "2.00000": 39,
+  "1.00000": 3
+ },
+ "zero_old_vs_new_post_disagree": 17,
+ "zero_threshold_median": 0.5,
+ "zero_old_flag_high_vp_false_positives": 5,
+ "zero_phase_crosstab": {
+  "1/1": 37,
+  "0/1": 5,
+  "0/0": 52,
+  "1/0": 12
+ },
+ "zero_anomaly_any": 54,
+ "zero_post_lag_median": 0.05,
+ "zero_post_lag_min": 0.05,
+ "zero_post_lag_max": 0.05,
+ "zero_residual_pre_median": 0.0003,
+ "zero_residual_pre_max": 0.0003,
+ "zero_residual_during_median": 0.0003,
+ "zero_residual_during_max": 4.588,
+ "zero_residual_post_median": 0.0003,
+ "zero_residual_post_max": 2.2833
+}

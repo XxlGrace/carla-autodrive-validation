@@ -214,15 +214,18 @@ D3 排序规则：若时间差路线（D1 粗点+第一层）未全部确认高�
 
 完整逐次尝试表见 `ttc_audit.csv`，复查清单见 `ttc_review_list.csv`；参考标签与离线标签导致任务 H/L/U 的变化见 `ttc_impact.csv`（本轮改变任务数 0）。最小 TTC 恰等于 1.0 s 不算近失；碰撞直接算失效。参考标签是同一恒速模型的完整状态重建，不是未来真实碰撞的真值。
 
-### 4.1b 未碰撞且离线 minTTC=0 的逐帧审计（下一轮优先检查）
+### 4.1b P0 离线审计修正：106 条未碰撞且离线 minTTC=0 的逐帧复核（下一轮优先检查）
 
-本轮 196 条未碰撞近失中有 **106 条**离线 minTTC 恰为 0；全部 `collision_any=0`、`safe_pass`、`collisions_all=[]`。逐帧审计（`ttc_zero_audit_full.csv`，使用 `trace_ext.jsonl` 完整状态）结论如下：
+本轮已按 P0 要求修正推挤判据、车辆局部左右方向、首次圆形/精确包围盒重叠、接触前/中/后分相和矩形–矩形 TTC；全部结果见 `p0_zero_audit.csv`、`ttc_rect_rect_runs.csv`、`ttc_rect_rect_tasks.csv`、`p0_summary.json`。
 
-- **不是离线航向/速度重建伪影**：106/106 的完整状态参考 minTTC 同样为 0；离线与参考 yaw 差绝对值中位 0.04°、最大 2.90°；改用无中心偏移几何或只按真实 ego 矩形/包围圆计算均不改变“已接触”判断。
-- **包围圆过近似造成 9 条假性 TTC=0**：这些运行中walker外接圆（r=0.2654 m）与自车矩形判定接触，但二维实际 bbox 从未重叠，最小精确 bbox 间隙 1.4–70.1 mm（中位 25.9 mm）；其余 97 条存在精确二维 bbox 重叠（最大穿透深度中位 222 mm、范围 5.5–373 mm）。
-- **几何位置集中在角点**：按首次重叠时自车局部坐标，front-right（lx>0, ly<0）89 条、rear-left（lx<0, ly>0）17 条；无侧向中段重叠。重叠持续 1–14 帧（中位 4 帧≈0.20 s），首次重叠发生在接管后 3.85–4.95 s。
-- **存在 CARLA 碰撞传感器漏报/不对称证据**：59/106 条在重叠时刻出现 walker 明显被推挤（walker 相邻帧速度 >2.3 m/s、最高 4.86 m/s；横向位置跳变最高 0.226 m；正常 safe/记录到的 collision 运行无此现象），其中前右 55 条、后左 4 条。与之对照，81 条 CARLA 记录到的行人碰撞全部位于另一侧（局部 ly>0：前左 57、后左 24），前右角重叠没有一条被记录为行人碰撞。这说明除二维矩形/圆近似外，还涉及 CARLA 碰撞传感器与 walker 碰撞体/接触方向的系统性漏检或不对称；本轮未保存逐帧 z 与原生碰撞体状态，需下一轮联合日志确认。
-- **对主结论的影响**：这 106 条均按主定义（碰撞或 TTC<1 s）已计入 failure；若以完整状态参考标签替换离线标签，全部任务的 H/L/U 变化数为 0（见 `ttc_impact.csv`），主结论不变。但“81 次碰撞 / 196 次近失”的碰撞–近失分解是 CARLA 传感器口径；若下一轮确认部分 walker 推挤为真实接触，碰撞数可能被低估、近失数被高估，而 failure 总数不变；F3 的“仅碰撞”及放宽 TTC 判据的敏感性需单列这一影响。
+- **坐标方向核实**：CARLA 局部 +Y 为车辆右侧（`get_right_vector()`；冻结场景中 walker 起点 = crossing + 4.0 m × right_vector，实算局部 `ly=+4.000 m`）。因此后文 `ly>0` 一律指**车辆右侧**，`ly<0` 为左侧。此前晨报 4.1b 把左右写反，现已修正。
+- **不是离线航向/速度重建伪影**：106/106 条的完整状态参考 minTTC 同样为 0；离线与参考 yaw 差中位约 0.04°、最大约 2.9°。
+- **包围圆与精确 bbox**：9/106 条为仅外接圆（r=0.2654 m）与矩形相交、精确二维 bbox 从未重叠（最小间隙 1.4–70.1 mm），属于圆过近似的假性 TTC=0；97 条存在精确二维 bbox 重叠（穿透中位 222 mm、最大 373 mm）。首次圆形重叠比首次精确 bbox 重叠早 0–0.05 s（46 条早 1 帧，51 条同帧）。
+- **重叠位置（已按正确左右）**：首次圆形重叠位于前左 85、后右 17、前右 4；首次精确 bbox 重叠位于前左 80、后右 14、前右 3，另有 9 条无精确 bbox 重叠。CARLA 实际记录的 81 条行人碰撞则全部在**右侧**（前右 57、后右 24）；本轮 106 条零值运行集中于前左角，右前角仅 4 条。左右方向修正后，“单侧异常”应表述为：记录到的碰撞全在右侧，而未记录的前角重叠主要发生在左侧。
+- **推挤判据与相位（去除固定 2.3 m/s 阈值）**：以接触前 0.5 s 实测 baseline 速度向量为基准，阈值取 max(0.35 m/s, 25% 基准速度)（106 条中位阈值 0.50 m/s），逐帧残差只在接触前/接触中/接触后分别比较。结果：**接触前异常 0 条**（残差最大仅 0.0003 m/s），**接触中异常 49 条**，**接触后异常 42 条**（其中接触中+后均异常 37 条、仅接触中 12 条、仅接触后 5 条，任一段异常共 54 条）；42 条接触后异常的残差峰值全部出现在精确 bbox 重叠结束后 **+0.05 s**（下一物理帧），说明运动异常确实发生在接触之后（不是接触前的高速抖动）。
+- **旧固定阈值的问题**：旧判据在 106 条中标记 59 条，其中 5 条是 `vp=2.5/3.0` 的正常行走速度本身 >2.3 m/s 造成的假阳性（A2L_03 3 条、A2L_02 1 条、A2V_02 1 条）；修正后的相对判据保留 54 条真实异常。真实异常的速度峰值仍高于旧阈值，但相位拆分显示 12 条异常仅发生在重叠期间、5 条仅发生在重叠之后，旧窗口无法区分这一时序。
+- **矩形–矩形 TTC（新判据）与旧圆形判据对比**：用连续 SAT 求解自车 OBB（2.4462×0.9184 m，中心偏移 −0.0063 m）与行人实际 bbox（0.3754×0.3754 m，半宽 0.1877 m）的恒速首次接触时间（随机 51 个有限合成用例与密集采样核对 51/51 通过）。591 条有效运行中：旧圆形判据失效 277（碰撞 81 + 近失 196），新矩形判据失效 263（碰撞 81 + 近失 182）；运行级旧→新 **失效→安全 14 条、安全→失效 0 条**（完整状态参考为 10 条失效→安全）。旧 106 条 minTTC=0 中，新矩形判据下仍有 105 条失效、1 条（C3V_01 第 6 次重复）转为安全；新矩形 minTTC=0 共 98 条（97 条精确 bbox 重叠 + 1 条 C2_05 因离线 yaw 差 −0.59° 使 1.4 mm 间隙闭合，参考矩形 minTTC=0.00076 s，标签仍为失效）。
+- **逐点 H/L/U 对比（旧圆形 vs 新矩形 TTC）**：离线主标签下仅 **A2L_01（4/5→1/5，H→U）**、**EFL_02（4/6→3/6，H→U）** 两个点改变 H/L/U；另有 C2_05、C1_03、C1_04、C3V_01、C3V_04、EFV_01、EFV_02 的 k 下降但 H/L/U 不变。完整状态参考标签下 0 个点改变 H/L/U（7 个点 k 下降）。VAD 谷、LEAD 孤立点、D0/D1/D3/D4 与 C2 谷的标签/触发结论均不变；A2L_01 在旧圆形判据下离线与参考已存在巨大差异（离线 0.97 s vs 参考 0.33 s，源于离线标量速度沿航向重建与完整状态速度矢量差异），EFL_02 为 6 次未完成 E 诊断点，两者不作为主结论。逐点对比见 `ttc_rect_rect_tasks.csv`。
 
 ### 4.2 F3 判据×概率阈值与几何敏感性
 
@@ -466,7 +469,7 @@ D3 排序规则：若时间差路线（D1 粗点+第一层）未全部确认高�
 - 原始轨迹与完整运动状态：服务器 `~/Work/XXL/v6night_runs` 保留全部，并归档至 `~/Work/XXL/v6night_raw_2026-12-20.tar.zst`（14,967,472 bytes，SHA256 `cf5ad7757c35de1df90943c8dd152417036f789e9dba1687f074a64f1900b070`），独立备份分支 `raw-data-backup-v6night` 保存同一归档；`run_ledger.csv` 逐次可恢复；未覆盖 V6-B 或任何历史数据库/轨迹/权重；临时扩展记录场景已恢复为原冻结哈希 `ce96114f…`；本报告不自动对外发布。
 
 **下一步建议**：
-0. **下一轮最高优先**：对上述 106 条未碰撞且离线 minTTC=0 的运行（尤其 59 条出现 walker 推挤与 81 条传感器口径碰撞）补充逐帧 z、碰撞体/骨架状态与原生 collision 事件日志，核查前右/后左角点接触与碰撞传感器漏检/不对称；离线 TTC 同时保留矩形–方形与矩形–圆两套接触判据，并把碰撞–近失分解与 failure 总数分开报告。
+0. **下一轮最高优先**：对上述 106 条（97 条精确 bbox 重叠；按修正后的相对判据 49 条接触中、42 条接触后出现 walker 速度异常，42 条峰值均在接触结束后 +0.05 s）与 81 条 CARLA 记录碰撞补充逐帧 z、双方碰撞体/骨架状态与双边原生 collision 事件日志；重点核查前左/后右角点接触、右侧记录碰撞与左侧未记录重叠的不对称，确认是碰撞体形状/高度还是传感器漏报。离线 TTC 同时保留矩形–矩形与矩形–圆两套判据（新矩形判据已使 14 条运行由失效转安全、2 个点 H→U，但主结论不变），并分开报告碰撞–近失分解与 failure 总数。
 1. 对预算截止未结清的 `next.csv` 行按原脚本断点续跑（先复核在途与无效记录，禁止整表重派）。
 2. 对已确认低点阻断的路线记录边界；对仍为 U 的节点只做下一轮独立固定样本确认，不把探索性追加当确认。
 3. 若需路径级统计，先冻结节点集合并预注册独立确认批次与同时置信区间方案。
@@ -476,7 +479,7 @@ D3 排序规则：若时间差路线（D1 粗点+第一层）未全部确认高�
 
 - 报告：`morning_report.md`；机器可读汇总：`results/summary.json`。
 - 账本与队列：`results/run_ledger.csv`、`results/progress.csv`、`results/next.csv`、`results/cells_by_batch.csv`、`results/path_nodes.csv`、`results/decisions.csv`。
-- TTC 与敏感性：`results/ttc_audit.csv`、`results/ttc_crosstab_by_batch.csv`、`results/ttc_impact.csv`、`results/ttc_review_list.csv`、`results/ttc_zero_audit.csv`、`results/ttc_zero_audit_full.csv`、`results/sensitivity.csv`、`results/F1_*.csv`、`results/F2_*.csv`、`results/F3_criteria_threshold.csv`、`results/F4_*.csv`、`results/geometry_flip_points.csv`、`results/C3L_resolution.csv`、`results/C3V_resolution.csv`。
+- TTC 与敏感性：`results/ttc_audit.csv`、`results/ttc_crosstab_by_batch.csv`、`results/ttc_impact.csv`、`results/ttc_review_list.csv`、`results/ttc_zero_audit.csv`、`results/ttc_zero_audit_full.csv`、`results/p0_zero_audit.csv`、`results/ttc_rect_rect_runs.csv`、`results/ttc_rect_rect_tasks.csv`、`results/p0_summary.json`、`results/sensitivity.csv`、`results/F1_*.csv`、`results/F2_*.csv`、`results/F3_criteria_threshold.csv`、`results/F4_*.csv`、`results/geometry_flip_points.csv`、`results/C3L_resolution.csv`、`results/C3V_resolution.csv`。
 - 其他：`results/readback_audit.csv`、`results/E_repeatability.csv`、`results/model_overlap.csv`、`results/frozen12_before_after.csv`、`results/stats_confirmation.csv`、`results/A2_error_audit.csv`、`results/trajectory_examples_meta.csv`。
 - 论文候选图（PNG + 矢量 PDF，图中标注样本量、Wilson 95% 区间、H/L/U/未测）：
   - `results/figures/fig1_vad_dt_routes.png` / `.pdf`：VAD 原直线（dt=0，含 D0 中点）与时间差路线（dt=+0.5 粗线 + D1 绕行）。
