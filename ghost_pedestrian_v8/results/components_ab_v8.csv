@@ -1,0 +1,9 @@
+row_type,dataset,model,criterion,grid,neighborhood,n_vertices,n_H,n_L,n_U,n_components,component_sizes,old_component_id,old_component_size,new_component_id,new_component_size,note
+component_summary,V6-B_base,lead,C,base_0.5,axial_6,168,32,11,125,3,27|4|1,,,,,
+component_summary,V6-B_base,lead,F,base_0.5,axial_6,168,66,7,95,2,65|1,,,,,
+component_summary,V6-B_base,vad,C,base_0.5,axial_6,168,38,11,119,1,38,,,,,
+component_summary,V6-B_base,vad,F,base_0.5,axial_6,168,79,4,85,1,79,,,,,
+old_to_new_mapping,V6-B_base,lead,C_to_F,base_0.5,axial_6,168,,,,,,C1,27,F1,65,old C H component fully contained in one F H component; all old nodes retained: 27
+old_to_new_mapping,V6-B_base,lead,C_to_F,base_0.5,axial_6,168,,,,,,C2,4,F1,65,old C H component fully contained in one F H component; all old nodes retained: 4
+old_to_new_mapping,V6-B_base,lead,C_to_F,base_0.5,axial_6,168,,,,,,C3,1,F1,65,old C H component fully contained in one F H component; all old nodes retained: 1
+old_to_new_mapping,V6-B_base,vad,C_to_F,base_0.5,axial_6,168,,,,,,C1,38,F1,79,old C H component fully contained in one F H component; all old nodes retained: 38

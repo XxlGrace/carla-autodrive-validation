@@ -1,0 +1,1027 @@
+{
+ "ledger_rows": 6246,
+ "valid": 6080,
+ "invalid_retained": 166,
+ "invalid_rows": [
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.750_r09_s182149",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.750_r10_s182150",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.750_r11_s182151",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.750_r12_s182152",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.750_r13_s182153",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.750_r15_s182155",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.750_r16_s182156",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.750_r17_s182157",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.750_r18_s182158",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r02_s182262",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r03_s182263",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r04_s182264",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r06_s182266",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r07_s182267",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r08_s182268",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r10_s182270",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r11_s182271",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r12_s182272",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r13_s182273",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r15_s182275",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.750_r16_s182276",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.250_vp1.750_dt-0.750_r15_s182775",
+   "task": "D1_lead_v7.250_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.250_vp1.750_dt-0.750_r16_s182776",
+   "task": "D1_lead_v7.250_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.250_vp1.750_dt-0.750_r17_s182777",
+   "task": "D1_lead_v7.250_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.250_vp1.750_dt-0.750_r18_s182778",
+   "task": "D1_lead_v7.250_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.250_vp1.750_dt-0.750_r19_s182779",
+   "task": "D1_lead_v7.250_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.500_r01_s182381",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.500_r03_s182383",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.500_r04_s182384",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.500_r05_s182385",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.500_r06_s182386",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.500_r07_s182387",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.500_r11_s182391",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.250_vp2.000_dt-0.750_r08_s182888",
+   "task": "D1_lead_v7.250_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_summary"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.500_r00_s182500",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.500_r03_s182503",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.500_r04_s182504",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.500_r05_s182505",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.500_r06_s182506",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.500_r07_s182507",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.500_r08_s182508",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.500_r16_s182516",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.500_r17_s182517",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.500_r18_s182518",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.500_r19_s182519",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r01_s183001",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r02_s183002",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r04_s183004",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r05_s183005",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r06_s183006",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r07_s183007",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r09_s183009",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r10_s183010",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r11_s183011",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r13_s183013",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r14_s183014",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r15_s183015",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r16_s183016",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.500_r14_s182194",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.500_r15_s182195",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.500_r16_s182196",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.500_r17_s182197",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.500_r18_s182198",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp1.750_dt-0.500_r19_s182199",
+   "task": "D1_vad_v6.750_vp1.750_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v6.750_vp1.750_dt-1.000_r02_s182082",
+   "task": "D1_lead_v6.750_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.500_r06_s182306",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.500_r07_s182307",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.500_r08_s182308",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.500_r10_s182310",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.500_r11_s182311",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.500_r13_s182313",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.500_r14_s182314",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.500_r16_s182316",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.500_r17_s182317",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.500_r18_s182318",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-0.500_r19_s182319",
+   "task": "D1_vad_v6.750_vp2.000_dt-0.500",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r02_s182422",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r03_s182423",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r04_s182424",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r05_s182425",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r06_s182426",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r08_s182428",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r11_s182431",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r12_s182432",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r13_s182433",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r14_s182434",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r15_s182435",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r17_s182437",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r18_s182438",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-1.000_r19_s182439",
+   "task": "D1_vad_v7.000_vp1.750_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.500_dt-0.750_r05_s182325",
+   "task": "D1_lead_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.500_dt-0.750_r06_s182326",
+   "task": "D1_lead_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.500_dt-0.750_r07_s182327",
+   "task": "D1_lead_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.500_dt-0.750_r08_s182328",
+   "task": "D1_lead_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.500_dt-0.750_r09_s182329",
+   "task": "D1_lead_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.500_dt-0.750_r11_s182331",
+   "task": "D1_lead_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.500_dt-0.750_r12_s182332",
+   "task": "D1_lead_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.500_dt-0.750_r15_s182335",
+   "task": "D1_lead_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.500_dt-0.750_r16_s182336",
+   "task": "D1_lead_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-1.000_r12_s182552",
+   "task": "D1_vad_v7.000_vp2.000_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-1.000_r13_s182553",
+   "task": "D1_vad_v7.000_vp2.000_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-1.000_r14_s182554",
+   "task": "D1_vad_v7.000_vp2.000_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-1.000_r15_s182555",
+   "task": "D1_vad_v7.000_vp2.000_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-1.000_r16_s182556",
+   "task": "D1_vad_v7.000_vp2.000_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-1.000_r17_s182557",
+   "task": "D1_vad_v7.000_vp2.000_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r00_s182440",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r01_s182441",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r02_s182442",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r03_s182443",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r05_s182445",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r06_s182446",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r07_s182447",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r08_s182448",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r10_s182450",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r11_s182451",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r12_s182452",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r15_s182455",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r16_s182456",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r17_s182457",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.000_vp1.750_dt-0.750_r18_s182458",
+   "task": "D1_lead_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.250_vp1.500_dt-0.750_r00_s182660",
+   "task": "D1_vad_v7.250_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.250_vp1.500_dt-0.750_r01_s182661",
+   "task": "D1_vad_v7.250_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.250_vp1.500_dt-0.750_r02_s182662",
+   "task": "D1_vad_v7.250_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.250_vp1.500_dt-0.750_r03_s182663",
+   "task": "D1_vad_v7.250_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.250_vp1.500_dt-0.750_r04_s182664",
+   "task": "D1_vad_v7.250_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.250_vp1.500_dt-0.750_r05_s182665",
+   "task": "D1_vad_v7.250_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-1.000_r09_s182229",
+   "task": "D1_vad_v6.750_vp2.000_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-1.000_r10_s182230",
+   "task": "D1_vad_v6.750_vp2.000_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-1.000_r11_s182231",
+   "task": "D1_vad_v6.750_vp2.000_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-1.000_r12_s182232",
+   "task": "D1_vad_v6.750_vp2.000_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v6.750_vp2.000_dt-1.000_r13_s182233",
+   "task": "D1_vad_v6.750_vp2.000_dt-1.000",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r00_s182340",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r01_s182341",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r02_s182342",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r03_s182343",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r05_s182345",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r06_s182346",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r07_s182347",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r09_s182349",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r10_s182350",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r11_s182351",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r13_s182353",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r14_s182354",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r15_s182355",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.500_dt-0.750_r16_s182356",
+   "task": "D1_vad_v7.000_vp1.500_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r00_s182460",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r01_s182461",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r04_s182464",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r05_s182465",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r06_s182466",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r07_s182467",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r08_s182468",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r10_s182470",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r12_s182472",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r13_s182473",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r14_s182474",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r15_s182475",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp1.750_dt-0.750_r18_s182478",
+   "task": "D1_vad_v7.000_vp1.750_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "not_final"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-0.750_r01_s182581",
+   "task": "D1_vad_v7.000_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-0.750_r02_s182582",
+   "task": "D1_vad_v7.000_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-0.750_r03_s182583",
+   "task": "D1_vad_v7.000_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-0.750_r04_s182584",
+   "task": "D1_vad_v7.000_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-0.750_r05_s182585",
+   "task": "D1_vad_v7.000_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_vad_v7.000_vp2.000_dt-0.750_r06_s182586",
+   "task": "D1_vad_v7.000_vp2.000_dt-0.750",
+   "phase": "main",
+   "invalid_reason": "no_handover|no_release|short_run"
+  },
+  {
+   "run_id": "v8_D1_lead_v7.500_vp1.500_dt-0.500_r17_s186161",
+   "task": "D1_lead_v7.500_vp1.500_dt-0.500",
+   "phase": "retry",
+   "invalid_reason": "no_summary"
+  },
+  {
+   "run_id": "v8_KEYU_D1_vad_v6.250_vp1.500_dt-0.750_r55_s190075",
+   "task": "KEYU_D1_vad_v6.250_vp1.500_dt-0.750",
+   "phase": "keyU_followup",
+   "invalid_reason": "approach_time_error"
+  }
+ ],
+ "bad_xml_summary_targets": 0,
+ "bad_seeds": 0,
+ "missing_or_empty_files": [],
+ "runs_with_nonempty_frames": 0,
+ "phase_counts": {
+  "main": 5356,
+  "retry": 164,
+  "cond_route": 480,
+  "keyU_followup": 80
+ },
+ "main_model_coord_expected": 276,
+ "main_model_coord_with_20_valid": 276,
+ "main_incomplete": [],
+ "self_check_violations": [],
+ "collision_runs": 1407,
+ "ttc_only_runs": 1902,
+ "joint_failure_runs": 3309,
+ "termination_reasons": {
+  "safe_pass": 4658,
+  "pedestrian_collision": 1407,
+  "scenario_timeout": 15
+ },
+ "raw_key_file_bytes": 1933406474,
+ "raw_runs_dirs": 6246
+}

@@ -1,0 +1,9 @@
+block,model,criterion,endpoint_qualification_3d,block3d_refined_H_path,block3d_refined_possible_path,plane_vp_possible_path,plane_dt_possible_path,plane_vp_H_path,plane_dt_H_path,blocked_endpoint_planes,requires_leaving_plane_observation,note
+D1,lead,C,endpoint_H_eligible,0,0,0,0,0,0,,0,no 3D confirmed H path; detour observation not applicable
+D1,lead,F,endpoint_H_eligible,1,1,1,1,1,1,,0,same-plane possible path exists in both endpoint planes; no need to leave plane
+D1,vad,C,endpoint_L_not_eligible,0,0,0,0,0,0,,0,no 3D confirmed H path; detour observation not applicable
+D1,vad,F,endpoint_U_or_unmeasured_qualification_undetermined,0,1,1,0,0,0,,0,no 3D confirmed H path; detour observation not applicable
+D2,lead,C,endpoint_L_not_eligible,0,0,0,0,0,0,,0,no 3D confirmed H path; detour observation not applicable
+D2,lead,F,endpoint_L_not_eligible,0,0,0,0,0,0,,0,no 3D confirmed H path; detour observation not applicable
+D2,vad,C,endpoint_U_or_unmeasured_qualification_undetermined,0,1,1,1,0,0,,0,no 3D confirmed H path; detour observation not applicable
+D2,vad,F,endpoint_H_eligible,1,1,1,1,1,1,,0,same-plane possible path exists in both endpoint planes; no need to leave plane

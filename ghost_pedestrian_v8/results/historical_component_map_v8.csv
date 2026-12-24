@@ -1,0 +1,5 @@
+old_component_id,old_component_size,new_component_id,new_component_size,model,mapped_nodes,all_old_nodes_retained_in_F_H,note
+C1,27,F1,65,lead,27,27,old C H component fully contained in one F H component
+C2,4,F1,65,lead,4,4,old C H component fully contained in one F H component
+C3,1,F1,65,lead,1,1,old C H component fully contained in one F H component
+C1,38,F1,79,vad,38,38,old C H component fully contained in one F H component

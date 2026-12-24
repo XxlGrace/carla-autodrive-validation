@@ -1,0 +1,3 @@
+model,v,vp,dt,group,n_first,k_C,k_F,label_C,label_F,wilson_lo_F,wilson_hi_F,appended_n,appended_k_C,appended_k_F,appended_label_C,appended_label_F,combined_n,combined_k_C,combined_k_F,combined_label_C,combined_label_F
+vad,6.25000,1.50000,-0.75000,D1,20,0,7,L,U,0.18119,0.56715,40,0,13,L,H,60,0,20,L,H
+vad,7.50000,1.50000,-1.00000,B1,20,0,3,L,U,0.05237,0.36042,40,0,6,L,U,60,0,9,L,U
