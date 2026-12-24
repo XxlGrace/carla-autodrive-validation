@@ -1,0 +1,4 @@
+node,scenario,state,confirmed,unresolved,blocked
+"(6.750,1.50,-0.50)",observed,U,9,12,0
+"(6.750,1.50,-0.50)",hypothetical,H,21,0,0
+"(6.750,1.50,-0.50)",hypothetical,L,9,0,12

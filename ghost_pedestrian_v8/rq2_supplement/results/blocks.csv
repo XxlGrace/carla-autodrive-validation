@@ -1,0 +1,3 @@
+block,base_points,path_points,lead_H,vad_H,common_H,union_H,J,pairs,both_confirmed,lead_confirmed_vad_unresolved,other
+D1,63,69,61,9,7,63,0.11111111,21,9,12,0
+D2,63,69,14,61,13,62,0.20967742,78,78,0,0
