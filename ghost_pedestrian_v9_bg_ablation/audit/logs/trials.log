@@ -1,0 +1,6 @@
+[13:32:57] manifest ghost_pedestrian_v9_bg_ablation/configs/v9_trials.csv: 4 rows, port=2700 tm=9700
+[13:35:16] v9_B1_lead_on_s210100_a0_trial rc=0 wall=131.1s summary=final
+[13:36:34] v9_B1_lead_off_s210100_a0_trial rc=0 wall=69.1s summary=final
+[13:38:39] v9_A2_vad_off_s210101_a0_trial rc=0 wall=117.1s summary=final
+[13:40:50] v9_A2_vad_on_s210101_a0_trial rc=0 wall=123.1s summary=final
+[13:40:51] batch finished (4 runs this invocation)

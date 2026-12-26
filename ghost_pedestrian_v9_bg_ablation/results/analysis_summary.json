@@ -1,0 +1,460 @@
+{
+  "cases": {
+    "A1": {
+      "model": "vad",
+      "n_pairs": 20,
+      "seeds": [
+        210000,
+        210001,
+        210002,
+        210003,
+        210004,
+        210005,
+        210006,
+        210007,
+        210008,
+        210009,
+        210010,
+        210011,
+        210012,
+        210013,
+        210014,
+        210015,
+        210016,
+        210017,
+        210018,
+        210019
+      ],
+      "ON": {
+        "k": 2,
+        "n": 20,
+        "rate": 0.1,
+        "wilson": [
+          0.027866481213768224,
+          0.3010336452284873,
+          0.1
+        ],
+        "label": "U"
+      },
+      "OFF": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson": [
+          0.0,
+          0.16112515805281938,
+          0.0
+        ],
+        "label": "L"
+      },
+      "paired": {
+        "on_only_fail": 2,
+        "off_only_fail": 0,
+        "both_fail": 0,
+        "both_safe": 18,
+        "off_minus_on_pp": -10.0,
+        "mcnemar_exact_p": 0.5
+      }
+    },
+    "A2": {
+      "model": "vad",
+      "n_pairs": 20,
+      "seeds": [
+        210000,
+        210001,
+        210002,
+        210003,
+        210004,
+        210005,
+        210006,
+        210007,
+        210008,
+        210009,
+        210010,
+        210011,
+        210012,
+        210013,
+        210014,
+        210015,
+        210016,
+        210017,
+        210018,
+        210019
+      ],
+      "ON": {
+        "k": 19,
+        "n": 20,
+        "rate": 0.95,
+        "wilson": [
+          0.763868806553258,
+          0.9911185511992047,
+          0.95
+        ],
+        "label": "H"
+      },
+      "OFF": {
+        "k": 7,
+        "n": 20,
+        "rate": 0.35,
+        "wilson": [
+          0.18119182410108206,
+          0.5671457233147638,
+          0.35
+        ],
+        "label": "U"
+      },
+      "paired": {
+        "on_only_fail": 12,
+        "off_only_fail": 0,
+        "both_fail": 7,
+        "both_safe": 1,
+        "off_minus_on_pp": -60.0,
+        "mcnemar_exact_p": 0.00048828125
+      }
+    },
+    "A3": {
+      "model": "vad",
+      "n_pairs": 20,
+      "seeds": [
+        210000,
+        210001,
+        210002,
+        210003,
+        210004,
+        210005,
+        210006,
+        210007,
+        210008,
+        210009,
+        210010,
+        210011,
+        210012,
+        210013,
+        210014,
+        210015,
+        210016,
+        210017,
+        210018,
+        210019
+      ],
+      "ON": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson": [
+          0.0,
+          0.16112515805281938,
+          0.0
+        ],
+        "label": "L"
+      },
+      "OFF": {
+        "k": 2,
+        "n": 20,
+        "rate": 0.1,
+        "wilson": [
+          0.027866481213768224,
+          0.3010336452284873,
+          0.1
+        ],
+        "label": "U"
+      },
+      "paired": {
+        "on_only_fail": 0,
+        "off_only_fail": 2,
+        "both_fail": 0,
+        "both_safe": 18,
+        "off_minus_on_pp": 10.0,
+        "mcnemar_exact_p": 0.5
+      }
+    },
+    "B1": {
+      "model": "lead",
+      "n_pairs": 20,
+      "seeds": [
+        210000,
+        210001,
+        210002,
+        210003,
+        210004,
+        210005,
+        210006,
+        210007,
+        210008,
+        210009,
+        210010,
+        210011,
+        210012,
+        210013,
+        210014,
+        210015,
+        210016,
+        210017,
+        210018,
+        210019
+      ],
+      "ON": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson": [
+          0.8388748419471806,
+          1.0,
+          1.0
+        ],
+        "label": "H"
+      },
+      "OFF": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson": [
+          0.8388748419471806,
+          1.0,
+          1.0
+        ],
+        "label": "H"
+      },
+      "paired": {
+        "on_only_fail": 0,
+        "off_only_fail": 0,
+        "both_fail": 20,
+        "both_safe": 0,
+        "off_minus_on_pp": 0.0,
+        "mcnemar_exact_p": 1.0
+      }
+    },
+    "B2": {
+      "model": "lead",
+      "n_pairs": 20,
+      "seeds": [
+        210000,
+        210001,
+        210002,
+        210003,
+        210004,
+        210005,
+        210006,
+        210007,
+        210008,
+        210009,
+        210010,
+        210011,
+        210012,
+        210013,
+        210014,
+        210015,
+        210016,
+        210017,
+        210018,
+        210019
+      ],
+      "ON": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson": [
+          0.0,
+          0.16112515805281938,
+          0.0
+        ],
+        "label": "L"
+      },
+      "OFF": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson": [
+          0.8388748419471806,
+          1.0,
+          1.0
+        ],
+        "label": "H"
+      },
+      "paired": {
+        "on_only_fail": 0,
+        "off_only_fail": 20,
+        "both_fail": 0,
+        "both_safe": 0,
+        "off_minus_on_pp": 100.0,
+        "mcnemar_exact_p": 1.9073486328125e-06
+      }
+    }
+  },
+  "contrasts": {
+    "A2-A1": {
+      "n_pairs": 20,
+      "seeds": [
+        210000,
+        210001,
+        210002,
+        210003,
+        210004,
+        210005,
+        210006,
+        210007,
+        210008,
+        210009,
+        210010,
+        210011,
+        210012,
+        210013,
+        210014,
+        210015,
+        210016,
+        210017,
+        210018,
+        210019
+      ],
+      "ON": {
+        "k_a": 19,
+        "k_b": 2,
+        "n": 20,
+        "rate_a": 0.95,
+        "rate_b": 0.1,
+        "diff_pp": 85.0,
+        "label_a": "H",
+        "label_b": "U"
+      },
+      "OFF": {
+        "k_a": 7,
+        "k_b": 0,
+        "n": 20,
+        "rate_a": 0.35,
+        "rate_b": 0.0,
+        "diff_pp": 35.0,
+        "label_a": "U",
+        "label_b": "L"
+      },
+      "off_minus_on_diff_pp": -50.0,
+      "note": "full eligible seed sets: A2=20, A1=20; common=20"
+    },
+    "A2-A3": {
+      "n_pairs": 20,
+      "seeds": [
+        210000,
+        210001,
+        210002,
+        210003,
+        210004,
+        210005,
+        210006,
+        210007,
+        210008,
+        210009,
+        210010,
+        210011,
+        210012,
+        210013,
+        210014,
+        210015,
+        210016,
+        210017,
+        210018,
+        210019
+      ],
+      "ON": {
+        "k_a": 19,
+        "k_b": 0,
+        "n": 20,
+        "rate_a": 0.95,
+        "rate_b": 0.0,
+        "diff_pp": 95.0,
+        "label_a": "H",
+        "label_b": "L"
+      },
+      "OFF": {
+        "k_a": 7,
+        "k_b": 2,
+        "n": 20,
+        "rate_a": 0.35,
+        "rate_b": 0.1,
+        "diff_pp": 25.0,
+        "label_a": "U",
+        "label_b": "U"
+      },
+      "off_minus_on_diff_pp": -70.0,
+      "note": "full eligible seed sets: A2=20, A3=20; common=20"
+    },
+    "B1-B2": {
+      "n_pairs": 20,
+      "seeds": [
+        210000,
+        210001,
+        210002,
+        210003,
+        210004,
+        210005,
+        210006,
+        210007,
+        210008,
+        210009,
+        210010,
+        210011,
+        210012,
+        210013,
+        210014,
+        210015,
+        210016,
+        210017,
+        210018,
+        210019
+      ],
+      "ON": {
+        "k_a": 20,
+        "k_b": 0,
+        "n": 20,
+        "rate_a": 1.0,
+        "rate_b": 0.0,
+        "diff_pp": 100.0,
+        "label_a": "H",
+        "label_b": "L"
+      },
+      "OFF": {
+        "k_a": 20,
+        "k_b": 20,
+        "n": 20,
+        "rate_a": 1.0,
+        "rate_b": 1.0,
+        "diff_pp": 0.0,
+        "label_a": "H",
+        "label_b": "H"
+      },
+      "off_minus_on_diff_pp": -100.0,
+      "note": "full eligible seed sets: B1=20, B2=20; common=20"
+    }
+  },
+  "background": {
+    "formal_attempts": 200,
+    "formal_valid": 200,
+    "trial_attempts": 4,
+    "off_runs": 100,
+    "off_all_valid": 100,
+    "off_max_extra_vehicles": 0,
+    "off_any_extra_or_spawn": 0,
+    "off_total_bg_frames": 22598,
+    "off_total_dynamic_spawns": 0,
+    "off_total_parked_spawns": 0,
+    "off_max_static_mesh_count": 0,
+    "on_runs": 100,
+    "on_valid": 100,
+    "on_runs_with_background": 100,
+    "on_mean_max_extra_vehicles": 6.28,
+    "on_max_extra_vehicles": 7,
+    "on_total_dynamic_spawns": 638,
+    "on_total_parked_spawns": 0,
+    "on_runs_with_lead_at_handover": 100,
+    "on_lead_at_handover_denom": 100,
+    "on_max_static_mesh_count": 0,
+    "on_lead_at_handover_count": 100,
+    "on_lead_gap_at_handover_mean_m": 7.343000000000004,
+    "on_lead_gap_at_handover_min_m": 7.1778,
+    "on_lead_gap_at_handover_max_m": 7.4102,
+    "on_min_lead_gap_observation_mean_m": 6.429253000000002,
+    "on_min_lead_gap_observation_min_m": 3.1135,
+    "on_first_ego_brake_time_mean_s": 6.018999999999997,
+    "on_first_lead_brake_time_mean_s": 6.702999999999999,
+    "off_lead_at_handover_count": 0
+  },
+  "unpaired_valid": []
+}

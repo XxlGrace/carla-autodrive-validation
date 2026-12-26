@@ -1,0 +1,95 @@
+--- /home/breddy/v9work/orig/lead_leaderboard/route_scenario.py	2026-12-26 13:19:45.000000000 +0800
++++ /home/breddy/v8work/push_repo/ghost_pedestrian_v9_bg_ablation/evaluator_patch/lead/3rd_party/leaderboard/standard/leaderboard/leaderboard/scenarios/route_scenario.py	2026-12-26 13:48:55.306770712 +0800
+@@ -12,6 +12,7 @@
+ from __future__ import print_function
+ 
+ import glob
++import json
+ import os
+ import sys
+ import importlib
+@@ -50,6 +51,25 @@
+ 
+ import leaderboard.utils.parked_vehicles as parked_vehicles
+ 
++def _v9_bg_mode():
++    """Return the V9 background vehicle mode for this process."""
++    return os.environ.get("V9_BACKGROUND_MODE", "default").strip().lower() or "default"
++
++
++def _v9_audit_event(event, **fields):
++    """Append one JSON audit event when V9_AUDIT_DIR is set (never changes simulation)."""
++    audit_dir = os.environ.get("V9_AUDIT_DIR", "")
++    if not audit_dir:
++        return
++    try:
++        os.makedirs(audit_dir, exist_ok=True)
++        rec = {"event": event}
++        rec.update(fields)
++        with open(os.path.join(audit_dir, "v9_bg_events.jsonl"), "a") as fh:
++            fh.write(json.dumps(rec, sort_keys=True) + "\n")
++    except Exception:
++        pass
++
+ 
+ class RouteScenario(BasicScenario):
+ 
+@@ -212,6 +232,17 @@
+ 
+     def spawn_parked_vehicles(self, ego_vehicle, max_scenario_distance=10):
+         """Spawn parked vehicles."""
++        if _v9_bg_mode() == "off":
++            if not getattr(self, "_v9_parked_off_logged", False):
++                self._v9_parked_off_logged = True
++                _v9_audit_event("parked_spawn_skipped", background_mode="off",
++                                route_scenario_module=os.path.abspath(__file__))
++            return
++        if not getattr(self, "_v9_parked_on_logged", False):
++            self._v9_parked_on_logged = True
++            _v9_audit_event("parked_spawn_call_default", background_mode="default",
++                            available_slots=len(self.available_parking_locations),
++                            route_scenario_module=os.path.abspath(__file__))
+         def is_close(slot_location, ego_location):
+             return slot_location.distance(ego_location) < self.PARKED_VEHICLES_INIT_THRESHOLD
+         def is_free(slot_location):
+@@ -241,9 +272,20 @@
+                 self.available_parking_locations.remove(slot)
+ 
+         # Add the actors to _parked_ids
++        _v9_before_parked = len(self._parked_ids)
+         for response in CarlaDataProvider.get_client().apply_batch_sync(new_parked_vehicles):
+             if not response.error:
+                 self._parked_ids.append(response.actor_id)
++        _v9_new_ids = self._parked_ids[_v9_before_parked:]
++        if _v9_new_ids:
++            _v9_audit_event("parked_spawned", background_mode="default",
++                            requested=len(new_parked_vehicles), spawned=len(_v9_new_ids),
++                            new_ids=_v9_new_ids, total_parked=len(self._parked_ids),
++                            route_scenario_module=os.path.abspath(__file__))
++        elif new_parked_vehicles:
++            _v9_audit_event("parked_spawn_failed", background_mode="default",
++                            requested=len(new_parked_vehicles), spawned=0,
++                            route_scenario_module=os.path.abspath(__file__))
+ 
+     # pylint: disable=no-self-use
+     def _draw_waypoints(self, waypoints, vertical_shift, size, downsample=1):
+@@ -416,7 +458,18 @@
+         self.scenario_triggerer = scenario_triggerer
+ 
+         # Add the Background Activity
+-        behavior.add_child(BackgroundBehavior(self.ego_vehicles[0], self.route, name="BackgroundActivity"))
++        # V9 background switch: off skips the entire dynamic vehicle generator, not autopilot only.
++        _v9_mode = _v9_bg_mode()
++        _v9_audit_event(
++            "route_create_behavior", background_mode=_v9_mode,
++            route_scenario_module=os.path.abspath(__file__),
++            background_activity_module=getattr(
++                sys.modules.get("srunner.scenarios.background_activity"), "__file__", None))
++        if _v9_mode != "off":
++            behavior.add_child(BackgroundBehavior(self.ego_vehicles[0], self.route, name="BackgroundActivity"))
++            _v9_audit_event("background_behavior_added", background_mode=_v9_mode)
++        else:
++            _v9_audit_event("background_behavior_skipped", background_mode=_v9_mode)
+ 
+         behavior.add_children(scenario_behaviors)
+         return behavior

@@ -1,0 +1,52 @@
+--- /home/breddy/v9work/orig/lead_leaderboard/scenario_manager.py	2026-12-26 13:19:45.000000000 +0800
++++ /home/breddy/v8work/push_repo/ghost_pedestrian_v9_bg_ablation/evaluator_patch/lead/3rd_party/leaderboard/standard/leaderboard/leaderboard/scenarios/scenario_manager.py	2026-12-26 13:48:55.314934661 +0800
+@@ -12,6 +12,8 @@
+ 
+ from __future__ import print_function
+ import signal
++import json
++import os
+ import sys
+ import time
+ 
+@@ -27,6 +29,25 @@
+ from leaderboard.envs.sensor_interface import SensorReceivedNoData
+ from leaderboard.utils.result_writer import ResultOutputProvider
+ 
++def _v9_bg_mode():
++    """Return the V9 background vehicle mode for this process."""
++    return os.environ.get("V9_BACKGROUND_MODE", "default").strip().lower() or "default"
++
++
++def _v9_audit_event(event, **fields):
++    """Append one JSON audit event when V9_AUDIT_DIR is set (never changes simulation)."""
++    audit_dir = os.environ.get("V9_AUDIT_DIR", "")
++    if not audit_dir:
++        return
++    try:
++        os.makedirs(audit_dir, exist_ok=True)
++        rec = {"event": event}
++        rec.update(fields)
++        with open(os.path.join(audit_dir, "v9_bg_events.jsonl"), "a") as fh:
++            fh.write(json.dumps(rec, sort_keys=True) + "\n")
++    except Exception:
++        pass
++
+ 
+ class ScenarioManager(object):
+ 
+@@ -131,7 +152,13 @@
+         """
+         while self._running:
+             self.scenario.build_scenarios(self.ego_vehicles[0], debug=debug)
+-            self.scenario.spawn_parked_vehicles(self.ego_vehicles[0])
++            if _v9_bg_mode() != "off":
++                self.scenario.spawn_parked_vehicles(self.ego_vehicles[0])
++            else:
++                if not getattr(self, "_v9_parked_loop_off_logged", False):
++                    self._v9_parked_loop_off_logged = True
++                    _v9_audit_event("parked_spawn_loop_skipped", background_mode="off",
++                                    scenario_manager_module=os.path.abspath(__file__))
+             time.sleep(1)
+ 
+     def run_scenario(self):

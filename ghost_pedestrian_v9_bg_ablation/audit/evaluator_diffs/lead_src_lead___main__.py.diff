@@ -1,0 +1,25 @@
+--- /home/breddy/v9work/orig/lead_src/__main__.py	2026-12-26 13:19:45.000000000 +0800
++++ /home/breddy/v8work/push_repo/ghost_pedestrian_v9_bg_ablation/evaluator_patch/lead/src/lead/__main__.py	2026-12-26 13:48:55.302688739 +0800
+@@ -429,6 +429,8 @@
+             str(self.args.repetitions),
+             "--timeout",
+             str(self.args.timeout),
++            "--background-mode",
++            str(self.args.background_mode),
+         ]
+ 
+         if leaderboard_type != LeaderboardType.AUTOPILOT:
+@@ -566,6 +568,13 @@
+         help="Use Fail2Drive leaderboard (requires CARLA/fail2drive_0915 simulator)",
+     )
+ 
++    parser.add_argument(
++        "--background-mode",
++        type=str,
++        choices=["default", "off"],
++        default="default",
++        help="V9 background vehicle switch passed to the evaluator",
++    )
+     # CARLA settings
+     parser.add_argument("--port", type=int, default=2000, help="CARLA server port")
+     parser.add_argument(

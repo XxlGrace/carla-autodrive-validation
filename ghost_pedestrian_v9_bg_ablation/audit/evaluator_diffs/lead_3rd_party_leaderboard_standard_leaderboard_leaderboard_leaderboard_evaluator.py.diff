@@ -1,0 +1,62 @@
+--- /home/breddy/v9work/orig/lead_leaderboard/leaderboard_evaluator.py	2026-12-26 13:19:45.000000000 +0800
++++ /home/breddy/v8work/push_repo/ghost_pedestrian_v9_bg_ablation/evaluator_patch/lead/3rd_party/leaderboard/standard/leaderboard/leaderboard/leaderboard_evaluator.py	2026-12-26 13:48:55.302688739 +0800
+@@ -433,6 +433,41 @@
+ 
+         return crashed
+ 
++def _v9_write_eval_meta(arguments, phase="start"):
++    """Record the switch argument and absolute loaded module paths for V9 audit."""
++    import json as _json
++    import sys as _sys
++    audit_dir = os.environ.get("V9_AUDIT_DIR", "")
++    if not audit_dir:
++        return
++    try:
++        os.makedirs(audit_dir, exist_ok=True)
++        mods = {}
++        for _name in ("leaderboard.scenarios.route_scenario",
++                      "leaderboard.scenarios.scenario_manager",
++                      "srunner.scenarios.background_activity",
++                      "srunner.scenarios.ghost_pedestrian_v12"):
++            _m = _sys.modules.get(_name)
++            mods[_name] = getattr(_m, "__file__", None)
++        rec = {
++            "phase": phase,
++            "background_mode_arg": getattr(arguments, "background_mode", None),
++            "background_mode_env": os.environ.get("V9_BACKGROUND_MODE"),
++            "python": _sys.executable,
++            "cwd": os.getcwd(),
++            "evaluator_script": os.path.abspath(__file__),
++            "modules": mods,
++            "routes": getattr(arguments, "routes", None),
++            "port": getattr(arguments, "port", None),
++            "traffic_manager_port": getattr(arguments, "traffic_manager_port", None),
++            "traffic_manager_seed": getattr(arguments, "traffic_manager_seed", None),
++            "checkpoint": getattr(arguments, "checkpoint", None),
++        }
++        with open(os.path.join(audit_dir, "v9_eval_meta.json"), "w") as fh:
++            _json.dump(rec, fh, indent=2)
++    except Exception:
++        pass
++
+ def main():
+     description = "CARLA AD Leaderboard Evaluation: evaluate your Agent in CARLA scenarios\n"
+ 
+@@ -468,6 +503,8 @@
+     )
+ 
+     # simulation setup
++    parser.add_argument('--background-mode', choices=['default', 'off'], default='default',
++                        help='V9 background vehicle switch: default or off')
+     parser.add_argument(
+         '--routes', required=True,
+         help='Name of the routes file to be executed.',
+@@ -509,6 +546,8 @@
+     )
+ 
+     arguments = parser.parse_args()
++    os.environ['V9_BACKGROUND_MODE'] = arguments.background_mode
++    _v9_write_eval_meta(arguments, 'start')
+ 
+     statistics_manager = StatisticsManager(arguments.checkpoint, arguments.debug_checkpoint)
+     leaderboard_evaluator = LeaderboardEvaluator(arguments, statistics_manager)

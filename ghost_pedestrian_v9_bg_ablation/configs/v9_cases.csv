@@ -1,0 +1,6 @@
+case_id,model,v_target,vp,delta_t_target,reference_task,reference_k,reference_n
+A1,vad,7.50000,1.50000,-0.750,B1_VAD_01,0,20
+A2,vad,7.50000,1.50000,-0.250,B1_VAD_02,20,20
+A3,vad,7.50000,1.50000,+1.750,B1_VAD_03,0,20
+B1,lead,7.53125,1.50000,-1.000,B2_LEAD_01,20,20
+B2,lead,7.56250,1.50000,-1.000,B2_LEAD_02,0,20

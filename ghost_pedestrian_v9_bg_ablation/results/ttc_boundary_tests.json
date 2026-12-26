@@ -1,0 +1,64 @@
+{
+  "scorer": "v9_paper_ttc_only_2026-12-26",
+  "geometry": {
+    "ego_hl": 2.4462,
+    "ego_hw": 0.9184,
+    "ped_r": 0.2654,
+    "threshold": 1.0
+  },
+  "tests": [
+    {
+      "test": "initial_overlap",
+      "ok": true,
+      "detail": {
+        "ttc": 0.0,
+        "min_ttc": 0.0,
+        "failure": 1
+      }
+    },
+    {
+      "test": "no_future_intersection",
+      "ok": true,
+      "detail": {
+        "ttc": "inf",
+        "min_ttc": "inf",
+        "failure": 0
+      }
+    },
+    {
+      "test": "threshold_exactly_1s",
+      "ok": true,
+      "detail": {
+        "ttc_exact": 1.0,
+        "exact_failure": 0,
+        "below_failure": 1,
+        "above_failure": 0
+      }
+    },
+    {
+      "test": "pipeline_exact_1s",
+      "ok": true,
+      "detail": {
+        "ttc": 1.0,
+        "failure": 0
+      }
+    },
+    {
+      "test": "missing_state_rejected",
+      "ok": true,
+      "detail": {
+        "rejected": true
+      }
+    },
+    {
+      "test": "post_handover_window",
+      "ok": true,
+      "detail": {
+        "min_ttc": "inf",
+        "failure": 0,
+        "frames": 1
+      }
+    }
+  ],
+  "all_ok": true
+}

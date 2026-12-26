@@ -1,0 +1,118 @@
+--- /home/breddy/v9work/orig/vad_scenario_runner/background_activity.py	2026-12-26 13:19:45.000000000 +0800
++++ /home/breddy/v8work/push_repo/ghost_pedestrian_v9_bg_ablation/evaluator_patch/bench2drive/scenario_runner/srunner/scenarios/background_activity.py	2026-12-26 13:48:55.286360844 +0800
+@@ -11,6 +11,8 @@
+ from collections import OrderedDict
+ import py_trees
+ 
++import json
++import os
+ import carla
+ 
+ from agents.navigation.local_planner import RoadOption
+@@ -19,6 +21,26 @@
+ from srunner.scenariomanager.scenarioatomics.atomic_behaviors import AtomicBehavior
+ from srunner.tools.scenario_helper import get_same_dir_lanes, get_opposite_dir_lanes
+ 
++
++def _v9_bg_mode():
++    """Return the V9 background vehicle mode for this process."""
++    return os.environ.get("V9_BACKGROUND_MODE", "default").strip().lower() or "default"
++
++
++def _v9_audit_event(event, **fields):
++    """Append one JSON audit event when V9_AUDIT_DIR is set (never changes simulation)."""
++    audit_dir = os.environ.get("V9_AUDIT_DIR", "")
++    if not audit_dir:
++        return
++    try:
++        os.makedirs(audit_dir, exist_ok=True)
++        rec = {"event": event}
++        rec.update(fields)
++        with open(os.path.join(audit_dir, "v9_bg_events.jsonl"), "a") as fh:
++            fh.write(json.dumps(rec, sort_keys=True) + "\n")
++    except Exception:
++        pass
++
+ JUNCTION_ENTRY = 'entry'
+ JUNCTION_MIDDLE = 'middle'
+ JUNCTION_EXIT = 'exit'
+@@ -292,6 +314,10 @@
+ 
+     def initialise(self):
+         """Creates the background activity actors. Pressuposes that the ego is at a road"""
++        if _v9_bg_mode() == "off":
++            _v9_audit_event("background_initialise_blocked", background_mode="off",
++                            module=os.path.abspath(__file__))
++            return
+         self._create_junction_dict()
+         ego_wp = self._route[0]
+         same_dir_wps = get_same_dir_lanes(ego_wp)
+@@ -301,6 +327,12 @@
+         self._initialise_road_checker()
+ 
+     def update(self):
++        if _v9_bg_mode() == "off":
++            if not getattr(self, "_v9_update_blocked_logged", False):
++                self._v9_update_blocked_logged = True
++                _v9_audit_event("background_update_blocked", background_mode="off",
++                                module=os.path.abspath(__file__))
++            return py_trees.common.Status.RUNNING
+         prev_ego_index = self._route_index
+ 
+         # Check if the TM destroyed an actor
+@@ -2130,6 +2162,10 @@
+ 
+     def _spawn_actor(self, spawn_wp, ego_dist=0):
+         """Spawns an actor"""
++        if _v9_bg_mode() == "off":
++            _v9_audit_event("background_spawn_blocked", method="_spawn_actor",
++                            module=os.path.abspath(__file__))
++            return None
+         ego_location = CarlaDataProvider.get_location(self._ego_actor)
+         if ego_location.distance(spawn_wp.transform.location) < ego_dist:
+             return None
+@@ -2147,10 +2183,16 @@
+         if not actor:
+             return actor
+         self._initialise_actor(actor)
++        _v9_audit_event("background_dynamic_spawn", method="_spawn_actor",
++                        count=1, ids=[actor.id], module=os.path.abspath(__file__))
+         return actor
+ 
+     def _spawn_actors(self, spawn_wps, ego_dist=0):
+         """Spawns several actors in batch"""
++        if _v9_bg_mode() == "off":
++            _v9_audit_event("background_spawn_blocked", method="_spawn_actors",
++                            module=os.path.abspath(__file__))
++            return []
+         spawn_transforms = []
+         ego_location = CarlaDataProvider.get_location(self._ego_actor)
+         for wp in spawn_wps:
+@@ -2170,11 +2212,18 @@
+ 
+         for actor in actors:
+             self._initialise_actor(actor)
++        _v9_audit_event("background_dynamic_spawn", method="_spawn_actors",
++                        count=len(actors), ids=[actor.id for actor in actors],
++                        module=os.path.abspath(__file__))
+ 
+         return actors
+ 
+     def _spawn_source_actor(self, source, ego_dist=20):
+         """Given a source, spawns an actor at that source"""
++        if _v9_bg_mode() == "off":
++            _v9_audit_event("background_spawn_blocked", method="_spawn_source_actor",
++                            module=os.path.abspath(__file__))
++            return None
+         ego_location = CarlaDataProvider.get_location(self._ego_actor)
+         source_transform = source.wp.transform
+         if ego_location.distance(source_transform.location) < ego_dist:
+@@ -2192,6 +2241,8 @@
+             return actor
+ 
+         self._initialise_actor(actor)
++        _v9_audit_event("background_dynamic_spawn", method="_spawn_source_actor",
++                        count=1, ids=[actor.id], module=os.path.abspath(__file__))
+         return actor
+ 
+     def _is_location_behind_ego(self, location):

@@ -1,0 +1,6 @@
+historical used seed count: 10526
+V9 pool rows: 32 seed min/max: 210000 210101
+V9 seed collisions with historical: 0
+generated V9 route XML count: 204
+distinct route (v, vp, dt, seed): 102
+fresh seed pool verified
