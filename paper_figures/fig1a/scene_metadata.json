@@ -1,0 +1,584 @@
+{
+ "figure": "Fig. 1(a) CARLA scene top view",
+ "generated_at": "2026-12-26T10:12:51",
+ "task": "B3_VAD_01",
+ "model": "vad",
+ "visualization_only_note": "The screenshot comes from a separate visualization reproduction with the same configuration, route geometry, weather, blueprints, seed and VAD weights as the selected V7 run. It is not claimed to be the exact same raw frame as the original statistical run.",
+ "requested_parameters": {
+  "v_e_mps": 7.5,
+  "v_p_mps": 1.5,
+  "delta_t_s": -0.625,
+  "seed": 160221,
+  "tp_s": 1.85,
+  "t_approach_s": 3.0,
+  "model": "vad",
+  "task": "B3_VAD_01"
+ },
+ "reference_run": {
+  "run_id": "v7_B3_VAD_01_r01_s160221",
+  "seed": 160221,
+  "logical_repeat": "1",
+  "route_xml": "/home/lab2439/Work/XXL/v7_runs/routes/vad/v7_B3_VAD_01_r01_s160221.xml",
+  "out_dir": "/home/lab2439/Work/XXL/v7_runs/runs/vad/v7_B3_VAD_01_r01_s160221",
+  "handover_time_s": 5.15000007674098,
+  "handover_frame_from_release_only": 2057,
+  "handover_pose_from_trace": {
+   "t": 5.15,
+   "ego_x": 151.46733,
+   "ego_y": -67.98857,
+   "ego_yaw_deg": 90.25749,
+   "source": "/home/lab2439/Work/XXL/v7_runs/runs/vad/v7_B3_VAD_01_r01_s160221/trace_ext.jsonl"
+  },
+  "summary_selected": {
+   "status": "final",
+   "v_target_mps": 7.5,
+   "delta_t_target_s": -0.625,
+   "walker_speed_mps": 1.5,
+   "tp_used_s": 1.85,
+   "t_approach_target_s": 3.0,
+   "t_handover_s": 5.15000007674098,
+   "v_at_handover_mps": 7.4867,
+   "d_at_handover_m": 22.4286,
+   "yaw_at_handover_deg": 90.257,
+   "handover_ok": true,
+   "release_plan_s": 5.67080007674098,
+   "release_actual_s": 5.700000084936619,
+   "release_lag_s": 0.029,
+   "p_plan_s": 7.520800076740979,
+   "p_actual_s": 7.550000112503767,
+   "p_time_error_s": 0.029,
+   "release_frame": 2057,
+   "termination_reason": "safe_pass",
+   "num_records": 207,
+   "geometry": {
+    "town": "Town05_Opt",
+    "crossing": [
+     151.48,
+     -43.11
+    ],
+    "crossing_yaw": 89.9,
+    "crossing_road_id": 19,
+    "crossing_lane_id": -1,
+    "crossing_ahead_m": 55.0,
+    "walker_start_off_m": 4.0,
+    "walker_end_off_m": -5.0,
+    "occluder_before_m": 2.0,
+    "occluder": {
+     "x": 148.73,
+     "y": -46.6,
+     "yaw": 89.9,
+     "lane_type": "Parking",
+     "blueprint": "vehicle.nissan.patrol",
+     "length_m": 4.6,
+     "width_m": 1.93,
+     "height_m": 1.85,
+     "bbox_bottom_z": 0.046,
+     "road_z": 0.039,
+     "nose_gap_m": 1.2
+    },
+    "walker_spawn_fallback": false,
+    "walker": {
+     "start": [
+      147.48,
+      -43.12
+     ],
+     "end": [
+      156.48,
+      -43.13
+     ],
+     "start_off_m": 4.0,
+     "s_offset_m": 0.0,
+     "walk_yaw": -0.1,
+     "blueprint": "walker.pedestrian.0022",
+     "walk_distance_m": 9.0
+    }
+   }
+  },
+  "selection_rule": "paper Table III run 2 = second run in ascending seed order"
+ },
+ "visualization_run": {
+  "run_id": "paperfig_B3_VAD_01_r01_s160221",
+  "out_dir": "/home/lab2439/Work/XXL/paper_figures_runs/paperfig_B3_VAD_01_r01_s160221",
+  "route_xml": "/home/lab2439/Work/XXL/paper_figures_runs/paperfig_B3_VAD_01_r01_s160221/route_paper.xml",
+  "summary": {
+   "status": "final",
+   "v_target_mps": 7.5,
+   "delta_t_target_s": -0.625,
+   "walker_speed_mps": 1.5,
+   "tp_used_s": 1.85,
+   "t_approach_target_s": 3.0,
+   "t_handover_s": 5.15000007674098,
+   "v_at_handover_mps": 7.4867,
+   "d_at_handover_m": 22.4286,
+   "yaw_at_handover_deg": 90.257,
+   "handover_ok": true,
+   "release_plan_s": 5.67080007674098,
+   "release_actual_s": 5.700000084936619,
+   "release_lag_s": 0.029,
+   "p_plan_s": 7.520800076740979,
+   "p_actual_s": 7.550000112503767,
+   "p_time_error_s": 0.029,
+   "release_frame": 5061,
+   "termination_reason": "safe_pass",
+   "num_records": 211,
+   "collision_pedestrian": false,
+   "min_distance_m": 2.054,
+   "visible_time_s": 1.65,
+   "occlusion_mean_before_release": 0.882,
+   "in_fov_mean_before_release": 1.0,
+   "geometry": {
+    "town": "Town05_Opt",
+    "crossing": [
+     151.48,
+     -43.11
+    ],
+    "crossing_yaw": 89.9,
+    "crossing_road_id": 19,
+    "crossing_lane_id": -1,
+    "crossing_ahead_m": 55.0,
+    "walker_start_off_m": 4.0,
+    "walker_end_off_m": -5.0,
+    "occluder_before_m": 2.0,
+    "occluder": {
+     "x": 148.73,
+     "y": -46.6,
+     "yaw": 89.9,
+     "lane_type": "Parking",
+     "blueprint": "vehicle.nissan.patrol",
+     "length_m": 4.6,
+     "width_m": 1.93,
+     "height_m": 1.85,
+     "bbox_bottom_z": 0.046,
+     "road_z": 0.039,
+     "nose_gap_m": 1.2
+    },
+    "walker_spawn_fallback": false,
+    "walker": {
+     "start": [
+      147.48,
+      -43.12
+     ],
+     "end": [
+      156.48,
+      -43.13
+     ],
+     "start_off_m": 4.0,
+     "s_offset_m": 0.0,
+     "walk_yaw": -0.1,
+     "blueprint": "walker.pedestrian.0022",
+     "walk_distance_m": 9.0
+    }
+   }
+  },
+  "handover_frame": 5050,
+  "release_frame": 5061,
+  "visible_frame": 5094,
+  "p_reached_frame": 5098,
+  "events": {
+   "handover": {
+    "frame": 5050,
+    "t": 5.15000007674098
+   },
+   "release": {
+    "frame": 5061,
+    "t": 5.700000084936619
+   },
+   "first_visible": {
+    "frame": 5094,
+    "t": 7.350000109523535
+   },
+   "conflict_point": {
+    "frame": 5098,
+    "t": 7.550000112503767
+   }
+  },
+  "frame_checks": {
+   "t0_minus_0.25": {
+    "frame": 5045,
+    "source": "/home/lab2439/Work/XXL/paper_figures_runs/paperfig_B3_VAD_01_r01_s160221/paper_frames/top_005045.png"
+   },
+   "t0": {
+    "target_frame": 5050,
+    "trace_t": 5.15,
+    "trace_phase": "interaction"
+   },
+   "t0_plus_0.25": {
+    "frame": 5055,
+    "source": "/home/lab2439/Work/XXL/paper_figures_runs/paperfig_B3_VAD_01_r01_s160221/paper_frames/top_005055.png"
+   },
+   "handover_phase": "interaction",
+   "handover_trace_t": 5.15,
+   "t0_handover": {
+    "frame": 5050,
+    "source": "/home/lab2439/Work/XXL/paper_figures_runs/paperfig_B3_VAD_01_r01_s160221/paper_frames/top_005050.png"
+   },
+   "release": {
+    "frame": 5061,
+    "source": "/home/lab2439/Work/XXL/paper_figures_runs/paperfig_B3_VAD_01_r01_s160221/paper_frames/top_005061.png"
+   },
+   "first_visible": {
+    "frame": 5094,
+    "source": "/home/lab2439/Work/XXL/paper_figures_runs/paperfig_B3_VAD_01_r01_s160221/paper_frames/top_005094.png"
+   },
+   "conflict_point": {
+    "frame": 5098,
+    "source": "/home/lab2439/Work/XXL/paper_figures_runs/paperfig_B3_VAD_01_r01_s160221/paper_frames/top_005098.png"
+   }
+  },
+  "trace_by_frame": {
+   "5045": {
+    "t": 4.9,
+    "phase": "warmup"
+   },
+   "5050": {
+    "t": 5.15,
+    "phase": "interaction"
+   },
+   "5055": {
+    "t": 5.4,
+    "phase": "interaction"
+   },
+   "5061": {
+    "t": 5.7,
+    "phase": "interaction"
+   },
+   "5094": {
+    "t": 7.35,
+    "phase": "interaction"
+   },
+   "5098": {
+    "t": 7.55,
+    "phase": "interaction"
+   }
+  },
+  "validation": {
+   "same_route_geometry": true,
+   "same_map_weather_blueprints": true,
+   "same_seed": true,
+   "original_route_sha256": "b9ea0cdb0b052372b3a110664c729c1bde78171f75de7308087c8c5ae7264466",
+   "paper_route_sha256": "5c03cf3db94fc5828392b156bd4f8395a1d1c4bde2a75628b20be02d724e5f5a",
+   "rendered_with": "CARLA 0.9.16 OffScreen RGB camera, 20 Hz synchronous"
+  }
+ },
+ "camera": {
+  "top": {
+   "location": [
+    150.59919728646517,
+    -55.546084738015686,
+    33.038604736328125
+   ],
+   "rotation": [
+    -90.0,
+    -0.052581787109375,
+    0.0
+   ],
+   "pitch_deg": -90.0,
+   "yaw_deg": -0.052581787109375,
+   "fov_horizontal_deg": 55.0,
+   "camera_height_m": 33.0
+  },
+  "oblique": {
+   "location": [
+    144.78040937343573,
+    -55.54074468756566,
+    33.038604736328125
+   ],
+   "rotation": [
+    -80.0,
+    -0.052581787109375,
+    0.0
+   ],
+   "pitch_deg": -80.0,
+   "yaw_deg": -0.052581787109375,
+   "fov_horizontal_deg": 55.0,
+   "camera_height_m": 33.0
+  },
+  "intrinsics": {
+   "fx": 3688.285683784639,
+   "fy": 3688.285683784639,
+   "cx": 1920.0,
+   "cy": 1080.0,
+   "width": 3840,
+   "height": 2160
+  },
+  "camera_center_xy": [
+   150.59919728646517,
+   -55.546084738015686
+  ],
+  "center_basis": "midpoint of selected reference handover ego position and conflict point",
+  "camera_yaw_rule": "crossing waypoint yaw - 90 deg (forward=image right, right=image down)",
+  "reference_handover_ego_xy": [
+   151.46733,
+   -67.98857
+  ],
+  "actual_handover_ego_xy": [
+   151.4673309326172,
+   -67.98857116699219
+  ],
+  "actual_handover_midpoint": [
+   150.59919775277376,
+   -55.54608532151178
+  ],
+  "center_error_vs_actual_midpoint_m": 7.469346669178236e-07,
+  "camera_motion_blur_intensity": 0.0,
+  "camera_lens_k": 0.0,
+  "camera_lens_kcube": 0.0
+ },
+ "scene": {
+  "town": "Town05_Opt",
+  "crossing_yaw_deg": 89.94741821289062,
+  "crossing_location": [
+   151.48106384277344,
+   -43.10520553588867,
+   0.038604736328125
+  ],
+  "road_forward": [
+   0.000917748489882797,
+   0.9999995827674866,
+   0.0
+  ],
+  "road_right": [
+   -0.9999995827674866,
+   0.000917748489882797,
+   -0.0
+  ],
+  "road_forward_right_rule": "CARLA crossing waypoint get_forward_vector / get_right_vector",
+  "conflict_point_P": [
+   149.73106457293034,
+   -43.10359947603138,
+   0.038604736328125
+  ],
+  "p_off_m": 1.75,
+  "handover_objects": {
+   "t": 5.15000007674098,
+   "frame": 5050,
+   "speed_mps": 7.486703565250402,
+   "d_front_m": 22.428555386453695,
+   "ego": {
+    "transform": {
+     "location": [
+      151.4673309326172,
+      -67.98857116699219,
+      0.034056778997182846
+     ],
+     "rotation": [
+      0.001850981148891151,
+      90.25749206542969,
+      0.008088956587016582
+     ]
+    },
+    "bbox": {
+     "extent": [
+      2.44619083404541,
+      0.9183566570281982,
+      0.7451388239860535
+     ],
+     "location": [
+      -0.0062905242666602135,
+      1.2457370530682965e-06,
+      0.7488452196121216
+     ]
+    },
+    "velocity": [
+     -0.030624443665146828,
+     7.486640930175781,
+     1.0013579867518274e-06
+    ],
+    "type_id": "vehicle.lincoln.mkz_2020"
+   },
+   "occluder": {
+    "transform": {
+     "location": [
+      148.7278594970703,
+      -46.60493469238281,
+      0.038604736328125
+     ],
+     "rotation": [
+      0.0,
+      89.9474105834961,
+      0.0
+     ]
+    },
+    "bbox": {
+     "extent": [
+      2.3022549152374268,
+      0.9657964706420898,
+      0.9274230599403381
+     ],
+     "location": [
+      -0.057378094643354416,
+      0.00016218185191974044,
+      0.9351239800453186
+     ]
+    },
+    "type_id": "vehicle.nissan.patrol"
+   },
+   "walker": {
+    "transform": {
+     "location": [
+      147.48104858398438,
+      -43.119773864746094,
+      0.9901047348976135
+     ],
+     "rotation": [
+      0.0,
+      -0.0525817833840847,
+      0.0
+     ]
+    },
+    "bbox": {
+     "extent": [
+      0.18767888844013214,
+      0.18767888844013214,
+      0.9300000071525574
+     ],
+     "location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "velocity": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "type_id": "walker.pedestrian.0022"
+   },
+   "crossing": [
+    151.48106384277344,
+    -43.10520553588867,
+    0.038604736328125
+   ],
+   "conflict_point": [
+    149.73106457293034,
+    -43.10359947603138,
+    0.038604736328125
+   ],
+   "sensor_world": [
+    151.4658966064453,
+    -67.7386474609375,
+    2.284064769744873
+   ],
+   "actual_handover_midpoint": [
+    150.59919775277376,
+    -55.54608532151178
+   ]
+  },
+  "geometry_from_summary": {
+   "town": "Town05_Opt",
+   "crossing": [
+    151.48,
+    -43.11
+   ],
+   "crossing_yaw": 89.9,
+   "crossing_road_id": 19,
+   "crossing_lane_id": -1,
+   "crossing_ahead_m": 55.0,
+   "walker_start_off_m": 4.0,
+   "walker_end_off_m": -5.0,
+   "occluder_before_m": 2.0,
+   "occluder": {
+    "x": 148.73,
+    "y": -46.6,
+    "yaw": 89.9,
+    "lane_type": "Parking",
+    "blueprint": "vehicle.nissan.patrol",
+    "length_m": 4.6,
+    "width_m": 1.93,
+    "height_m": 1.85,
+    "bbox_bottom_z": 0.046,
+    "road_z": 0.039,
+    "nose_gap_m": 1.2
+   },
+   "walker_spawn_fallback": false,
+   "walker": {
+    "start": [
+     147.48,
+     -43.12
+    ],
+    "end": [
+     156.48,
+     -43.13
+    ],
+    "start_off_m": 4.0,
+    "s_offset_m": 0.0,
+    "walk_yaw": -0.1,
+    "blueprint": "walker.pedestrian.0022",
+    "walk_distance_m": 9.0
+   }
+  },
+  "lead_camera_observation_pose_local": [
+   0.25,
+   0.0,
+   2.25
+  ],
+  "lead_camera_observation_world_at_t0": [
+   151.4658966064453,
+   -67.7386474609375,
+   2.284064769744873
+  ]
+ },
+ "files": {
+  "raw_handover": "raw_handover.png",
+  "raw_oblique": "raw_oblique.png",
+  "candidates": [
+   "conflict_point.png",
+   "first_visible.png",
+   "release.png",
+   "t0_handover.png",
+   "t0_minus_0.25.png",
+   "t0_plus_0.25.png"
+  ],
+  "candidate_frames": {
+   "raw_handover.png": {
+    "camera": "top",
+    "event": "handover",
+    "frame": 5050
+   },
+   "raw_oblique.png": {
+    "camera": "oblique",
+    "event": "handover",
+    "frame": 5050
+   },
+   "t0_minus_0.25.png": {
+    "camera": "top",
+    "event": "t0_minus_0.25",
+    "frame": 5045
+   },
+   "t0_handover.png": {
+    "camera": "top",
+    "event": "handover",
+    "frame": 5050
+   },
+   "t0_plus_0.25.png": {
+    "camera": "top",
+    "event": "t0_plus_0.25",
+    "frame": 5055
+   },
+   "release.png": {
+    "camera": "top",
+    "event": "release",
+    "frame": 5061
+   },
+   "first_visible.png": {
+    "camera": "top",
+    "event": "first_visible",
+    "frame": 5094
+   },
+   "conflict_point.png": {
+    "camera": "top",
+    "event": "conflict_point",
+    "frame": 5098
+   }
+  },
+  "route_paper": "route_paper.xml",
+  "reference_run": "reference_run.json"
+ },
+ "scenario_restore": {
+  "frozen_scenario_path": "/home/lab2439/Work/XXL/code/bench2drive/scenario_runner/srunner/scenarios/ghost_pedestrian_v12.py",
+  "frozen_sha_before": "ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b",
+  "frozen_sha_after": "ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b",
+  "restored_exactly": true
+ }
+}
