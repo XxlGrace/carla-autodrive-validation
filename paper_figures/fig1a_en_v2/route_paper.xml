@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<routes>
+  <route id="0" town="Town05_Opt">
+    <weathers>
+      <weather route_percentage="0" cloudiness="10.0" precipitation="0.0" precipitation_deposits="0.0" wetness="0.0" wind_intensity="0.0" sun_azimuth_angle="180.0" sun_altitude_angle="45.0" fog_density="0.0" fog_distance="0.0" />
+    </weathers>
+    <waypoints>
+      <position x="150.6" y="-97.8" z="0.0" />
+      <position x="151.4" y="-78.2" z="0.0" />
+      <position x="151.5" y="-58.2" z="0.0" />
+      <position x="151.5" y="-38.2" z="0.0" />
+      <position x="151.5" y="-14.2" z="0.0" />
+    </waypoints>
+    <scenarios>
+      <scenario type="GhostPedestrianV12" name="GP7_vad_v7_B3_VAD_01_r01_s160221">
+        <trigger_point x="150.6" y="-97.8" z="0.0" yaw="80" />
+        <ghost_params walker_speed="1.50000" crossing_ahead="55.00000" occluder_nose="1.20000" walker_start_off="4.00000" walker_end_off="-5.00000" end_after="18" seed="160221" save_frames="0" trigger_distance="20" release_mode="schedule" d0="55.00000" delta_t="-0.62500" vref="7.50000" p_off="1.75000" tp="1.85000" t_approach="3.00000" handover_mode="pid" walker_blueprint="walker.pedestrian.0022" output_dir="/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2" save_top="0" save_chase="0" paper_capture="1" paper_width="3840" paper_height="2160" paper_height_m="33.0" paper_pitch_top="-90.0" paper_pitch_oblique="-80.0" paper_fov="55.0" paper_ref_ego_x="151.46733" paper_ref_ego_y="-67.98857" />
+      </scenario>
+    </scenarios>
+  </route>
+</routes>

@@ -1,0 +1,202 @@
+{
+  "tag": "E_op_m2",
+  "definition": {
+    "tag": "E_op_m2",
+    "height_m": 25.0,
+    "pitch_deg": -80.0,
+    "fov_h_deg": 69.0,
+    "shift_right_m": -2.0,
+    "shift_forward_m": 0.0,
+    "aim_mode": "aim_road",
+    "label": "E_op_m2_op h=25 m pitch=-80 deg FOV=69 deg shift_right=-2 m (aimed)",
+    "side": "opposite"
+  },
+  "run_id": "fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2",
+  "run_dir": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2",
+  "route_xml": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2/route_paper.xml",
+  "raw_path": "/home/lab2439/Work/XXL/repo/carla-autodrive-validation/paper_figures/fig1a_en_v2/candidates/E_op_m2.png",
+  "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2/paper_frames/E_op_m2_005010.png",
+  "frame": 5010,
+  "handover_time_s": 5.15000007674098,
+  "summary": {
+    "status": "final",
+    "t_handover_s": 5.15000007674098,
+    "d_at_handover_m": 22.4286,
+    "v_at_handover_mps": 7.4867,
+    "yaw_at_handover_deg": 90.257,
+    "release_plan_s": 5.67080007674098,
+    "release_actual_s": 5.700000084936619,
+    "p_plan_s": 7.520800076740979,
+    "p_actual_s": 7.550000112503767,
+    "release_frame": 5021,
+    "termination_reason": "safe_pass",
+    "num_records": 210,
+    "collision_pedestrian": false,
+    "geometry": {
+      "town": "Town05_Opt",
+      "crossing": [
+        151.48,
+        -43.11
+      ],
+      "crossing_yaw": 89.9,
+      "crossing_road_id": 19,
+      "crossing_lane_id": -1,
+      "crossing_ahead_m": 55.0,
+      "walker_start_off_m": 4.0,
+      "walker_end_off_m": -5.0,
+      "occluder_before_m": 2.0,
+      "occluder": {
+        "x": 148.73,
+        "y": -46.6,
+        "yaw": 89.9,
+        "lane_type": "Parking",
+        "blueprint": "vehicle.nissan.patrol",
+        "length_m": 4.6,
+        "width_m": 1.93,
+        "height_m": 1.85,
+        "bbox_bottom_z": 0.046,
+        "road_z": 0.039,
+        "nose_gap_m": 1.2
+      },
+      "walker_spawn_fallback": false,
+      "walker": {
+        "start": [
+          147.48,
+          -43.12
+        ],
+        "end": [
+          156.48,
+          -43.13
+        ],
+        "start_off_m": 4.0,
+        "s_offset_m": 0.0,
+        "walk_yaw": -0.1,
+        "blueprint": "walker.pedestrian.0022",
+        "walk_distance_m": 9.0
+      }
+    }
+  },
+  "camera": {
+    "tag": "E_op_m2",
+    "nominal": {
+      "tag": "E_op_m2",
+      "height_m": 25.0,
+      "pitch_deg": -80.0,
+      "fov_h_deg": 69.0,
+      "shift_right_m": -2.0,
+      "shift_forward_m": 0.0,
+      "aim_mode": "aim_road",
+      "label": "E_op_m2_op h=25 m pitch=-80 deg FOV=69 deg shift_right=-2 m (aimed)",
+      "side": "opposite"
+    },
+    "location": [
+      157.00736913047803,
+      -55.55196583050222,
+      25.038604736328125
+    ],
+    "rotation": [
+      -75.62308249899836,
+      179.94741821289062,
+      180.0
+    ],
+    "pitch_deg": -75.62308249899836,
+    "yaw_deg": 179.94741821289062,
+    "roll_deg": 180.0,
+    "fov_horizontal_deg": 69.0,
+    "camera_height_m": 25.0,
+    "shift_right_m": -2.0,
+    "shift_forward_m": 0.0,
+    "aim_mode": "aim_road",
+    "intrinsics": {
+      "fx": 2793.6173350510944,
+      "fy": 2793.6173350510944,
+      "cx": 1920.0,
+      "cy": 1080.0,
+      "width": 3840,
+      "height": 2160
+    },
+    "optical_axis_ground_point": [
+      150.59919731131177,
+      -55.54608488737141,
+      0.038604736328125
+    ],
+    "target_center": [
+      150.59919728646517,
+      -55.546084738015686,
+      0.038604736328125
+    ]
+  },
+  "comparison_to_reference": {
+    "handover_time_s": {
+      "vis": 5.15000007674098,
+      "orig": 5.15000007674098,
+      "diff": 0.0
+    },
+    "handover_distance_m": {
+      "vis": 22.4286,
+      "orig": 22.4286,
+      "diff": 0.0
+    },
+    "handover_speed_mps": {
+      "vis": 7.4867,
+      "orig": 7.4867,
+      "diff": 0.0
+    },
+    "release_time_s": {
+      "vis": 5.700000084936619,
+      "orig": 5.700000084936619,
+      "diff": 0.0
+    },
+    "conflict_point_time_s": {
+      "vis": 7.550000112503767,
+      "orig": 7.550000112503767,
+      "diff": 0.0
+    },
+    "handover_yaw_deg": {
+      "vis": 90.257,
+      "orig": 90.257,
+      "diff": 0.0
+    }
+  },
+  "scenario_restore": {
+    "frozen_sha_before": "ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b",
+    "frozen_sha_after": "ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b",
+    "restored_exactly": true
+  },
+  "trace_frame": {
+    "t": 5.15,
+    "frame": 5010,
+    "phase": "interaction",
+    "ego_x": 151.46733,
+    "ego_y": -67.98857,
+    "ego_speed": 7.4867,
+    "ego_longitudinal_distance": -24.883,
+    "ego_lateral_offset": -0.009,
+    "throttle": 0.557,
+    "brake": 0.0,
+    "steer": -0.001,
+    "applied_throttle": 0.557,
+    "applied_brake": 0.0,
+    "applied_steer": -0.001,
+    "model_throttle": 0.557,
+    "model_brake": 0.0,
+    "model_steer": -0.001,
+    "governor_active": false,
+    "pedestrian_released": false,
+    "pedestrian_at_p": false,
+    "walker_x": 147.48105,
+    "walker_y": -43.11977,
+    "dist_ego_walker": 25.186,
+    "dist_ego_crossing": 24.883,
+    "released": false,
+    "oracle_active": false,
+    "occlusion": 1.0,
+    "in_fov": 1.0,
+    "decel": 0.331,
+    "ped_lateral": 4.0,
+    "ego_front_cross": 22.433,
+    "walker_speed": 0.0,
+    "walker_cmd": null,
+    "walker_cmd_n": 0
+  }
+}

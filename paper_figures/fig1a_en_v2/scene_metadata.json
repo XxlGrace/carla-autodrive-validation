@@ -1,0 +1,3106 @@
+{
+  "figure": "Fig. 1(a) CARLA scene \u2014 English vector annotation v2",
+  "generated_at": "2026-12-26T23:37:06",
+  "task": "B3_VAD_01",
+  "model": "vad",
+  "visualization_only_note": "Screenshot from an independent visualization reproduction using the same configuration, route geometry, weather, blueprints, seed (160221), VAD weights and handover rule as the selected V7 run v7_B3_VAD_01_r01_s160221. It is not claimed to be the same raw frame as the original statistical run.",
+  "reference_run": {
+    "run_id": "v7_B3_VAD_01_r01_s160221",
+    "seed": 160221,
+    "route_xml": "/home/lab2439/Work/XXL/v7_runs/routes/vad/v7_B3_VAD_01_r01_s160221.xml",
+    "out_dir": "/home/lab2439/Work/XXL/v7_runs/runs/vad/v7_B3_VAD_01_r01_s160221",
+    "selection_rule": "paper Table III run 2 = second run in ascending seed order",
+    "original_summary_selected": {
+      "status": "final",
+      "v_target_mps": 7.5,
+      "delta_t_target_s": -0.625,
+      "walker_speed_mps": 1.5,
+      "tp_used_s": 1.85,
+      "t_approach_target_s": 3.0,
+      "t_handover_s": 5.15000007674098,
+      "v_at_handover_mps": 7.4867,
+      "d_at_handover_m": 22.4286,
+      "yaw_at_handover_deg": 90.257,
+      "handover_ok": true,
+      "release_plan_s": 5.67080007674098,
+      "release_actual_s": 5.700000084936619,
+      "release_lag_s": 0.029,
+      "p_plan_s": 7.520800076740979,
+      "p_actual_s": 7.550000112503767,
+      "p_time_error_s": 0.029,
+      "release_frame": 2057,
+      "termination_reason": "safe_pass",
+      "num_records": 207,
+      "geometry": {
+        "town": "Town05_Opt",
+        "crossing": [
+          151.48,
+          -43.11
+        ],
+        "crossing_yaw": 89.9,
+        "crossing_road_id": 19,
+        "crossing_lane_id": -1,
+        "crossing_ahead_m": 55.0,
+        "walker_start_off_m": 4.0,
+        "walker_end_off_m": -5.0,
+        "occluder_before_m": 2.0,
+        "occluder": {
+          "x": 148.73,
+          "y": -46.6,
+          "yaw": 89.9,
+          "lane_type": "Parking",
+          "blueprint": "vehicle.nissan.patrol",
+          "length_m": 4.6,
+          "width_m": 1.93,
+          "height_m": 1.85,
+          "bbox_bottom_z": 0.046,
+          "road_z": 0.039,
+          "nose_gap_m": 1.2
+        },
+        "walker_spawn_fallback": false,
+        "walker": {
+          "start": [
+            147.48,
+            -43.12
+          ],
+          "end": [
+            156.48,
+            -43.13
+          ],
+          "start_off_m": 4.0,
+          "s_offset_m": 0.0,
+          "walk_yaw": -0.1,
+          "blueprint": "walker.pedestrian.0022",
+          "walk_distance_m": 9.0
+        }
+      }
+    },
+    "original_handover_pose_from_trace": {
+      "t": 5.15,
+      "ego_x": 151.46733,
+      "ego_y": -67.98857,
+      "ego_yaw_deg": 90.25749,
+      "source": "/home/lab2439/Work/XXL/v7_runs/runs/vad/v7_B3_VAD_01_r01_s160221/trace_ext.jsonl"
+    }
+  },
+  "selected_candidate": "E_op_m2",
+  "selection_reason": "E_op_m2 (h=25 m, FOV 69 deg, opposite-side view with road-transverse shift -2 m, actual aimed pitch -75.6 deg) was the closest-to-vertical view among captured candidates that clearly exposes the pedestrian body/head; road remains horizontal, ego/occluder/conflict line and full d0 span stay in frame, and perspective distortion is lower than F_op (FOV 69 vs 82). E_op base (-80 deg) still has foliage across the lower body.",
+  "visualization_run": {
+    "run_id": "fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2",
+    "run_dir": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2",
+    "route_xml": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2/route_paper.xml",
+    "summary": {
+      "status": "final",
+      "t_handover_s": 5.15000007674098,
+      "d_at_handover_m": 22.4286,
+      "v_at_handover_mps": 7.4867,
+      "yaw_at_handover_deg": 90.257,
+      "release_plan_s": 5.67080007674098,
+      "release_actual_s": 5.700000084936619,
+      "p_plan_s": 7.520800076740979,
+      "p_actual_s": 7.550000112503767,
+      "release_frame": 5021,
+      "termination_reason": "safe_pass",
+      "num_records": 210,
+      "collision_pedestrian": false,
+      "geometry": {
+        "town": "Town05_Opt",
+        "crossing": [
+          151.48,
+          -43.11
+        ],
+        "crossing_yaw": 89.9,
+        "crossing_road_id": 19,
+        "crossing_lane_id": -1,
+        "crossing_ahead_m": 55.0,
+        "walker_start_off_m": 4.0,
+        "walker_end_off_m": -5.0,
+        "occluder_before_m": 2.0,
+        "occluder": {
+          "x": 148.73,
+          "y": -46.6,
+          "yaw": 89.9,
+          "lane_type": "Parking",
+          "blueprint": "vehicle.nissan.patrol",
+          "length_m": 4.6,
+          "width_m": 1.93,
+          "height_m": 1.85,
+          "bbox_bottom_z": 0.046,
+          "road_z": 0.039,
+          "nose_gap_m": 1.2
+        },
+        "walker_spawn_fallback": false,
+        "walker": {
+          "start": [
+            147.48,
+            -43.12
+          ],
+          "end": [
+            156.48,
+            -43.13
+          ],
+          "start_off_m": 4.0,
+          "s_offset_m": 0.0,
+          "walk_yaw": -0.1,
+          "blueprint": "walker.pedestrian.0022",
+          "walk_distance_m": 9.0
+        }
+      }
+    },
+    "handover_frame": 5010,
+    "handover_time_s": 5.15000007674098,
+    "comparison_to_reference": {
+      "handover_time_s": {
+        "vis": 5.15000007674098,
+        "orig": 5.15000007674098,
+        "diff": 0.0
+      },
+      "handover_distance_m": {
+        "vis": 22.4286,
+        "orig": 22.4286,
+        "diff": 0.0
+      },
+      "handover_speed_mps": {
+        "vis": 7.4867,
+        "orig": 7.4867,
+        "diff": 0.0
+      },
+      "release_time_s": {
+        "vis": 5.700000084936619,
+        "orig": 5.700000084936619,
+        "diff": 0.0
+      },
+      "conflict_point_time_s": {
+        "vis": 7.550000112503767,
+        "orig": 7.550000112503767,
+        "diff": 0.0
+      },
+      "handover_yaw_deg": {
+        "vis": 90.257,
+        "orig": 90.257,
+        "diff": 0.0
+      }
+    },
+    "trace_frame_at_handover": {
+      "t": 5.15,
+      "frame": 5010,
+      "phase": "interaction",
+      "ego_x": 151.46733,
+      "ego_y": -67.98857,
+      "ego_speed": 7.4867,
+      "ego_longitudinal_distance": -24.883,
+      "ego_lateral_offset": -0.009,
+      "throttle": 0.557,
+      "brake": 0.0,
+      "steer": -0.001,
+      "applied_throttle": 0.557,
+      "applied_brake": 0.0,
+      "applied_steer": -0.001,
+      "model_throttle": 0.557,
+      "model_brake": 0.0,
+      "model_steer": -0.001,
+      "governor_active": false,
+      "pedestrian_released": false,
+      "pedestrian_at_p": false,
+      "walker_x": 147.48105,
+      "walker_y": -43.11977,
+      "dist_ego_walker": 25.186,
+      "dist_ego_crossing": 24.883,
+      "released": false,
+      "oracle_active": false,
+      "occlusion": 1.0,
+      "in_fov": 1.0,
+      "decel": 0.331,
+      "ped_lateral": 4.0,
+      "ego_front_cross": 22.433,
+      "walker_speed": 0.0,
+      "walker_cmd": null,
+      "walker_cmd_n": 0
+    },
+    "scenario_restore": {
+      "frozen_sha_before": "ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b",
+      "frozen_sha_after": "ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b",
+      "restored_exactly": true
+    }
+  },
+  "camera": {
+    "tag": "E_op_m2",
+    "nominal": {
+      "tag": "E_op_m2",
+      "height_m": 25.0,
+      "pitch_deg": -80.0,
+      "fov_h_deg": 69.0,
+      "shift_right_m": -2.0,
+      "shift_forward_m": 0.0,
+      "aim_mode": "aim_road",
+      "label": "E_op_m2_op h=25 m pitch=-80 deg FOV=69 deg shift_right=-2 m (aimed)",
+      "side": "opposite"
+    },
+    "location": [
+      157.00736913047803,
+      -55.55196583050222,
+      25.038604736328125
+    ],
+    "rotation": [
+      -75.62308249899836,
+      179.94741821289062,
+      180.0
+    ],
+    "pitch_deg": -75.62308249899836,
+    "yaw_deg": 179.94741821289062,
+    "roll_deg": 180.0,
+    "fov_horizontal_deg": 69.0,
+    "camera_height_m": 25.0,
+    "shift_right_m": -2.0,
+    "shift_forward_m": 0.0,
+    "aim_mode": "aim_road",
+    "intrinsics": {
+      "fx": 2793.6173350510944,
+      "fy": 2793.6173350510944,
+      "cx": 1920.0,
+      "cy": 1080.0,
+      "width": 3840,
+      "height": 2160
+    },
+    "road_forward": [
+      0.000917748489882797,
+      0.9999995827674866,
+      0.0
+    ],
+    "road_right": [
+      -0.9999995827674866,
+      0.000917748489882797,
+      -0.0
+    ],
+    "crossing_location": [
+      151.48106384277344,
+      -43.10520553588867,
+      0.038604736328125
+    ],
+    "crossing_yaw_deg": 89.94741821289062,
+    "conflict_point_P": [
+      149.73106457293034,
+      -43.10359947603138,
+      0.038604736328125
+    ],
+    "camera_center_xy": [
+      150.59919728646517,
+      -55.546084738015686
+    ],
+    "reference_handover_ego_xy": [
+      151.46733,
+      -67.98857
+    ],
+    "optical_axis_ground_point": [
+      150.59919731131177,
+      -55.54608488737141,
+      0.038604736328125
+    ],
+    "target_center": [
+      150.59919728646517,
+      -55.546084738015686
+    ],
+    "camera_yaw_rule": "road-aligned yaw (crossing waypoint yaw - 90 deg); aim_center recomputes yaw/pitch toward target center",
+    "center_basis": "midpoint of selected reference handover ego position and conflict point"
+  },
+  "scene": {
+    "town": "Town05_Opt",
+    "crossing_yaw_deg": 89.94741821289062,
+    "crossing_location": [
+      151.48106384277344,
+      -43.10520553588867,
+      0.038604736328125
+    ],
+    "road_forward": [
+      0.000917748489882797,
+      0.9999995827674866,
+      0.0
+    ],
+    "road_right": [
+      -0.9999995827674866,
+      0.000917748489882797,
+      -0.0
+    ],
+    "p_off_m": 1.75,
+    "conflict_point_P": [
+      149.73106457293034,
+      -43.10359947603138,
+      0.038604736328125
+    ],
+    "handover_objects": {
+      "t": 5.15000007674098,
+      "frame": 5010,
+      "speed_mps": 7.486703565250402,
+      "d_front_m": 22.428555386453695,
+      "ego": {
+        "transform": {
+          "location": [
+            151.4673309326172,
+            -67.98857116699219,
+            0.034056778997182846
+          ],
+          "rotation": [
+            0.001850981148891151,
+            90.25749206542969,
+            0.008088956587016582
+          ]
+        },
+        "bbox": {
+          "extent": [
+            2.44619083404541,
+            0.9183566570281982,
+            0.7451388239860535
+          ],
+          "location": [
+            -0.0062905242666602135,
+            1.2457370530682965e-06,
+            0.7488452196121216
+          ]
+        },
+        "velocity": [
+          -0.030624443665146828,
+          7.486640930175781,
+          1.0013579867518274e-06
+        ],
+        "type_id": "vehicle.lincoln.mkz_2020"
+      },
+      "occluder": {
+        "transform": {
+          "location": [
+            148.7278594970703,
+            -46.60493469238281,
+            0.038604736328125
+          ],
+          "rotation": [
+            0.0,
+            89.9474105834961,
+            0.0
+          ]
+        },
+        "bbox": {
+          "extent": [
+            2.3022549152374268,
+            0.9657964706420898,
+            0.9274230599403381
+          ],
+          "location": [
+            -0.057378094643354416,
+            0.00016218185191974044,
+            0.9351239800453186
+          ]
+        },
+        "type_id": "vehicle.nissan.patrol"
+      },
+      "walker": {
+        "transform": {
+          "location": [
+            147.48104858398438,
+            -43.119773864746094,
+            0.9901047348976135
+          ],
+          "rotation": [
+            0.0,
+            -0.0525817833840847,
+            0.0
+          ]
+        },
+        "bbox": {
+          "extent": [
+            0.18767888844013214,
+            0.18767888844013214,
+            0.9300000071525574
+          ],
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type_id": "walker.pedestrian.0022"
+      },
+      "crossing": [
+        151.48106384277344,
+        -43.10520553588867,
+        0.038604736328125
+      ],
+      "conflict_point": [
+        149.73106457293034,
+        -43.10359947603138,
+        0.038604736328125
+      ],
+      "sensor_world": [
+        151.4658966064453,
+        -67.7386474609375,
+        2.284064769744873
+      ],
+      "actual_handover_midpoint": [
+        150.59919775277376,
+        -55.54608532151178
+      ]
+    },
+    "geometry_from_summary": {
+      "town": "Town05_Opt",
+      "crossing": [
+        151.48,
+        -43.11
+      ],
+      "crossing_yaw": 89.9,
+      "crossing_road_id": 19,
+      "crossing_lane_id": -1,
+      "crossing_ahead_m": 55.0,
+      "walker_start_off_m": 4.0,
+      "walker_end_off_m": -5.0,
+      "occluder_before_m": 2.0,
+      "occluder": {
+        "x": 148.73,
+        "y": -46.6,
+        "yaw": 89.9,
+        "lane_type": "Parking",
+        "blueprint": "vehicle.nissan.patrol",
+        "length_m": 4.6,
+        "width_m": 1.93,
+        "height_m": 1.85,
+        "bbox_bottom_z": 0.046,
+        "road_z": 0.039,
+        "nose_gap_m": 1.2
+      },
+      "walker_spawn_fallback": false,
+      "walker": {
+        "start": [
+          147.48,
+          -43.12
+        ],
+        "end": [
+          156.48,
+          -43.13
+        ],
+        "start_off_m": 4.0,
+        "s_offset_m": 0.0,
+        "walk_yaw": -0.1,
+        "blueprint": "walker.pedestrian.0022",
+        "walk_distance_m": 9.0
+      }
+    }
+  },
+  "all_candidates": {
+    "A": {
+      "definition": {
+        "tag": "A",
+        "height_m": 33.0,
+        "pitch_deg": -90.0,
+        "fov_h_deg": 55.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "label": "A 33 m -90\u00b0 FOV 55\u00b0"
+      },
+      "run_id": "fig1a_en_v2_b00_A_B_C_D",
+      "frame": 4845,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "A",
+        "nominal": {
+          "tag": "A",
+          "height_m": 33.0,
+          "pitch_deg": -90.0,
+          "fov_h_deg": 55.0,
+          "shift_right_m": 0.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "road_aligned",
+          "label": "A 33 m -90\u00b0 FOV 55\u00b0"
+        },
+        "location": [
+          150.59919728646517,
+          -55.546084738015686,
+          33.038604736328125
+        ],
+        "rotation": [
+          -90.0,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -90.0,
+        "yaw_deg": -0.052581787109375,
+        "fov_horizontal_deg": 55.0,
+        "camera_height_m": 33.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "intrinsics": {
+          "fx": 3688.285683784639,
+          "fy": 3688.285683784639,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b00_A_B_C_D/paper_frames/A_004845.png"
+    },
+    "B": {
+      "definition": {
+        "tag": "B",
+        "height_m": 28.0,
+        "pitch_deg": -90.0,
+        "fov_h_deg": 62.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "label": "B 28 m -90\u00b0 FOV 62\u00b0"
+      },
+      "run_id": "fig1a_en_v2_b00_A_B_C_D",
+      "frame": 4845,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "B",
+        "nominal": {
+          "tag": "B",
+          "height_m": 28.0,
+          "pitch_deg": -90.0,
+          "fov_h_deg": 62.0,
+          "shift_right_m": 0.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "road_aligned",
+          "label": "B 28 m -90\u00b0 FOV 62\u00b0"
+        },
+        "location": [
+          150.59919728646517,
+          -55.546084738015686,
+          28.038604736328125
+        ],
+        "rotation": [
+          -90.0,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -90.0,
+        "yaw_deg": -0.052581787109375,
+        "fov_horizontal_deg": 62.0,
+        "camera_height_m": 28.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "intrinsics": {
+          "fx": 3195.4166061129945,
+          "fy": 3195.4166061129945,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b00_A_B_C_D/paper_frames/B_004845.png"
+    },
+    "C": {
+      "definition": {
+        "tag": "C",
+        "height_m": 25.0,
+        "pitch_deg": -90.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "label": "C 25 m -90\u00b0 FOV 69\u00b0"
+      },
+      "run_id": "fig1a_en_v2_b00_A_B_C_D",
+      "frame": 4845,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "C",
+        "nominal": {
+          "tag": "C",
+          "height_m": 25.0,
+          "pitch_deg": -90.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": 0.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "road_aligned",
+          "label": "C 25 m -90\u00b0 FOV 69\u00b0"
+        },
+        "location": [
+          150.59919728646517,
+          -55.546084738015686,
+          25.038604736328125
+        ],
+        "rotation": [
+          -90.0,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -90.0,
+        "yaw_deg": -0.052581787109375,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b00_A_B_C_D/paper_frames/C_004845.png"
+    },
+    "D": {
+      "definition": {
+        "tag": "D",
+        "height_m": 25.0,
+        "pitch_deg": -85.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "label": "D 25 m -85\u00b0 FOV 69\u00b0"
+      },
+      "run_id": "fig1a_en_v2_b00_A_B_C_D",
+      "frame": 4845,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "D",
+        "nominal": {
+          "tag": "D",
+          "height_m": 25.0,
+          "pitch_deg": -85.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": 0.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "road_aligned",
+          "label": "D 25 m -85\u00b0 FOV 69\u00b0"
+        },
+        "location": [
+          148.4119816193755,
+          -55.54407747427246,
+          25.038604736328125
+        ],
+        "rotation": [
+          -85.0,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -85.0,
+        "yaw_deg": -0.052581787109375,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b00_A_B_C_D/paper_frames/D_004845.png"
+    },
+    "E": {
+      "definition": {
+        "tag": "E",
+        "height_m": 25.0,
+        "pitch_deg": -80.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "label": "E 25 m -80\u00b0 FOV 69\u00b0"
+      },
+      "run_id": "fig1a_en_v2_b01_E_F_D_op_D_op_m6",
+      "frame": 5054,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "E",
+        "nominal": {
+          "tag": "E",
+          "height_m": 25.0,
+          "pitch_deg": -80.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": 0.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "road_aligned",
+          "label": "E 25 m -80\u00b0 FOV 69\u00b0"
+        },
+        "location": [
+          146.19102462507922,
+          -55.542039245250514,
+          25.038604736328125
+        ],
+        "rotation": [
+          -80.0,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -80.0,
+        "yaw_deg": -0.052581787109375,
+        "roll_deg": 0.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b01_E_F_D_op_D_op_m6/paper_frames/E_005054.png"
+    },
+    "F": {
+      "definition": {
+        "tag": "F",
+        "height_m": 20.0,
+        "pitch_deg": -75.0,
+        "fov_h_deg": 82.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "label": "F 20 m -75\u00b0 FOV 82\u00b0 (adaptive)"
+      },
+      "run_id": "fig1a_en_v2_b01_E_F_D_op_D_op_m6",
+      "frame": 5054,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "F",
+        "nominal": {
+          "tag": "F",
+          "height_m": 20.0,
+          "pitch_deg": -75.0,
+          "fov_h_deg": 82.0,
+          "shift_right_m": 0.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "road_aligned",
+          "label": "F 20 m -75\u00b0 FOV 82\u00b0 (adaptive)"
+        },
+        "location": [
+          145.24021569456357,
+          -55.54116666358348,
+          20.038604736328125
+        ],
+        "rotation": [
+          -75.0,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -75.0,
+        "yaw_deg": -0.052581787109375,
+        "roll_deg": 0.0,
+        "fov_horizontal_deg": 82.0,
+        "camera_height_m": 20.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "road_aligned",
+        "intrinsics": {
+          "fx": 2208.707341864338,
+          "fy": 2208.707341864338,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b01_E_F_D_op_D_op_m6/paper_frames/F_005054.png"
+    },
+    "D_op": {
+      "definition": {
+        "tag": "D_op",
+        "height_m": 25.0,
+        "pitch_deg": -85.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "D_op h=25 m pitch=-85 deg FOV=69 deg opposite side (aimed)",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b01_E_F_D_op_D_op_m6",
+      "frame": 5054,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "D_op",
+        "nominal": {
+          "tag": "D_op",
+          "height_m": 25.0,
+          "pitch_deg": -85.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": 0.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "D_op h=25 m pitch=-85 deg FOV=69 deg opposite side (aimed)",
+          "side": "opposite"
+        },
+        "location": [
+          152.7864129620354,
+          -55.54809205273651,
+          25.038604736328125
+        ],
+        "rotation": [
+          -85.0,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -85.0,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919729494572,
+          -55.546084788993284,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b01_E_F_D_op_D_op_m6/paper_frames/D_op_005054.png"
+    },
+    "D_op_m6": {
+      "definition": {
+        "tag": "D_op_m6",
+        "height_m": 25.0,
+        "pitch_deg": -85.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": -6.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "D_op_m6_op h=25 m pitch=-85 deg FOV=69 deg shift_right=-6 m (aimed)",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b01_E_F_D_op_D_op_m6",
+      "frame": 5054,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "D_op_m6",
+        "nominal": {
+          "tag": "D_op_m6",
+          "height_m": 25.0,
+          "pitch_deg": -85.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": -6.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "D_op_m6_op h=25 m pitch=-85 deg FOV=69 deg shift_right=-6 m (aimed)",
+          "side": "opposite"
+        },
+        "location": [
+          158.78641045864032,
+          -55.553598543675804,
+          25.038604736328125
+        ],
+        "rotation": [
+          -71.86696518523803,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -71.86696518523803,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": -6.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919731820972,
+          -55.546084928835654,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b01_E_F_D_op_D_op_m6/paper_frames/D_op_m6_005054.png"
+    },
+    "D_op_m4": {
+      "definition": {
+        "tag": "D_op_m4",
+        "height_m": 25.0,
+        "pitch_deg": -85.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": -4.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "D_op_m4_op h=25 m pitch=-85 deg FOV=69 deg shift_right=-4 m (aimed)",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b02_D_op_m4_D_op_m2_D_p2_D_p4",
+      "frame": 5082,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "D_op_m4",
+        "nominal": {
+          "tag": "D_op_m4",
+          "height_m": 25.0,
+          "pitch_deg": -85.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": -4.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "D_op_m4_op h=25 m pitch=-85 deg FOV=69 deg shift_right=-4 m (aimed)",
+          "side": "opposite"
+        },
+        "location": [
+          156.78641129310535,
+          -55.55176304669604,
+          25.038604736328125
+        ],
+        "rotation": [
+          -76.09926127290416,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -76.09926127290416,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": -4.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919731045505,
+          -55.54608488222153,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b02_D_op_m4_D_op_m2_D_p2_D_p4/paper_frames/D_op_m4_005082.png"
+    },
+    "D_op_m2": {
+      "definition": {
+        "tag": "D_op_m2",
+        "height_m": 25.0,
+        "pitch_deg": -85.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": -2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "D_op_m2_op h=25 m pitch=-85 deg FOV=69 deg shift_right=-2 m (aimed)",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b02_D_op_m4_D_op_m2_D_p2_D_p4",
+      "frame": 5082,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "D_op_m2",
+        "nominal": {
+          "tag": "D_op_m2",
+          "height_m": 25.0,
+          "pitch_deg": -85.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": -2.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "D_op_m2_op h=25 m pitch=-85 deg FOV=69 deg shift_right=-2 m (aimed)",
+          "side": "opposite"
+        },
+        "location": [
+          154.78641212757037,
+          -55.54992754971627,
+          25.038604736328125
+        ],
+        "rotation": [
+          -80.49185984888081,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -80.49185984888081,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": -2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.5991973027004,
+          -55.54608483560741,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b02_D_op_m4_D_op_m2_D_p2_D_p4/paper_frames/D_op_m2_005082.png"
+    },
+    "D_p2": {
+      "definition": {
+        "tag": "D_p2",
+        "height_m": 25.0,
+        "pitch_deg": -85.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": 2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "D_p2 h=25 m pitch=-85 deg FOV=69 deg shift_right=+2 m (aimed)",
+        "side": "right"
+      },
+      "run_id": "fig1a_en_v2_b02_D_op_m4_D_op_m2_D_p2_D_p4",
+      "frame": 5082,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "D_p2",
+        "nominal": {
+          "tag": "D_p2",
+          "height_m": 25.0,
+          "pitch_deg": -85.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": 2.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "D_p2 h=25 m pitch=-85 deg FOV=69 deg shift_right=+2 m (aimed)",
+          "side": "right"
+        },
+        "location": [
+          146.41198244535997,
+          -55.5422419263151,
+          25.038604736328125
+        ],
+        "rotation": [
+          -80.49185984888081,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -80.49185984888081,
+        "yaw_deg": -0.052581787109375,
+        "roll_deg": 0.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": 2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919727022995,
+          -55.54608464042396,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b02_D_op_m4_D_op_m2_D_p2_D_p4/paper_frames/D_p2_005082.png"
+    },
+    "D_p4": {
+      "definition": {
+        "tag": "D_p4",
+        "height_m": 25.0,
+        "pitch_deg": -85.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": 4.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "D_p4 h=25 m pitch=-85 deg FOV=69 deg shift_right=+4 m (aimed)",
+        "side": "right"
+      },
+      "run_id": "fig1a_en_v2_b02_D_op_m4_D_op_m2_D_p2_D_p4",
+      "frame": 5082,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "D_p4",
+        "nominal": {
+          "tag": "D_p4",
+          "height_m": 25.0,
+          "pitch_deg": -85.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": 4.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "D_p4 h=25 m pitch=-85 deg FOV=69 deg shift_right=+4 m (aimed)",
+          "side": "right"
+        },
+        "location": [
+          144.411983279825,
+          -55.540406429335334,
+          25.038604736328125
+        ],
+        "rotation": [
+          -76.09926127290416,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -76.09926127290416,
+        "yaw_deg": -0.052581787109375,
+        "roll_deg": 0.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": 4.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.5991972624753,
+          -55.546084593809844,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b02_D_op_m4_D_op_m2_D_p2_D_p4/paper_frames/D_p4_005082.png"
+    },
+    "D_p6": {
+      "definition": {
+        "tag": "D_p6",
+        "height_m": 25.0,
+        "pitch_deg": -85.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": 6.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "D_p6 h=25 m pitch=-85 deg FOV=69 deg shift_right=+6 m (aimed)",
+        "side": "right"
+      },
+      "run_id": "fig1a_en_v2_b03_D_p6_E_op_E_op_m6_E_op_m4",
+      "frame": 4751,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "D_p6",
+        "nominal": {
+          "tag": "D_p6",
+          "height_m": 25.0,
+          "pitch_deg": -85.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": 6.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "D_p6 h=25 m pitch=-85 deg FOV=69 deg shift_right=+6 m (aimed)",
+          "side": "right"
+        },
+        "location": [
+          142.41198411429002,
+          -55.53857093235557,
+          25.038604736328125
+        ],
+        "rotation": [
+          -71.86696518523803,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -71.86696518523803,
+        "yaw_deg": -0.052581787109375,
+        "roll_deg": 0.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": 6.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919725472062,
+          -55.54608454719572,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b03_D_p6_E_op_E_op_m6_E_op_m4/paper_frames/D_p6_004751.png"
+    },
+    "E_op": {
+      "definition": {
+        "tag": "E_op",
+        "height_m": 25.0,
+        "pitch_deg": -80.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "E_op h=25 m pitch=-80 deg FOV=69 deg opposite side (aimed)",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b03_D_p6_E_op_E_op_m6_E_op_m4",
+      "frame": 4751,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "E_op",
+        "nominal": {
+          "tag": "E_op",
+          "height_m": 25.0,
+          "pitch_deg": -80.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": 0.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "E_op h=25 m pitch=-80 deg FOV=69 deg opposite side (aimed)",
+          "side": "opposite"
+        },
+        "location": [
+          155.00736996494305,
+          -55.55013033352245,
+          25.038604736328125
+        ],
+        "rotation": [
+          -80.0,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -80.0,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.5991973035571,
+          -55.54608484075728,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b03_D_p6_E_op_E_op_m6_E_op_m4/paper_frames/E_op_004751.png"
+    },
+    "E_op_m6": {
+      "definition": {
+        "tag": "E_op_m6",
+        "height_m": 25.0,
+        "pitch_deg": -80.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": -6.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "E_op_m6_op h=25 m pitch=-80 deg FOV=69 deg shift_right=-6 m (aimed)",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b03_D_p6_E_op_E_op_m6_E_op_m4",
+      "frame": 4751,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "E_op_m6",
+        "nominal": {
+          "tag": "E_op_m6",
+          "height_m": 25.0,
+          "pitch_deg": -80.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": -6.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "E_op_m6_op h=25 m pitch=-80 deg FOV=69 deg shift_right=-6 m (aimed)",
+          "side": "opposite"
+        },
+        "location": [
+          161.00736746154797,
+          -55.55563682446175,
+          25.038604736328125
+        ],
+        "rotation": [
+          -67.39672054478439,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -67.39672054478439,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": -6.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.5991973268211,
+          -55.54608498059966,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b03_D_p6_E_op_E_op_m6_E_op_m4/paper_frames/E_op_m6_004751.png"
+    },
+    "E_op_m4": {
+      "definition": {
+        "tag": "E_op_m4",
+        "height_m": 25.0,
+        "pitch_deg": -80.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": -4.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "E_op_m4_op h=25 m pitch=-80 deg FOV=69 deg shift_right=-4 m (aimed)",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b03_D_p6_E_op_E_op_m6_E_op_m4",
+      "frame": 4751,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "E_op_m4",
+        "nominal": {
+          "tag": "E_op_m4",
+          "height_m": 25.0,
+          "pitch_deg": -80.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": -4.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "E_op_m4_op h=25 m pitch=-80 deg FOV=69 deg shift_right=-4 m (aimed)",
+          "side": "opposite"
+        },
+        "location": [
+          159.007368296013,
+          -55.553801327481985,
+          25.038604736328125
+        ],
+        "rotation": [
+          -71.41081904097884,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -71.41081904097884,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": -4.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919731906643,
+          -55.54608493398553,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b03_D_p6_E_op_E_op_m6_E_op_m4/paper_frames/E_op_m4_004751.png"
+    },
+    "E_m2": {
+      "definition": {
+        "tag": "E_m2",
+        "height_m": 25.0,
+        "pitch_deg": -80.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": -2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "E_m2 h=25 m pitch=-80 deg FOV=69 deg shift_right=-2 m (aimed)",
+        "side": "right"
+      },
+      "run_id": "fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2",
+      "frame": 5010,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "E_m2",
+        "nominal": {
+          "tag": "E_m2",
+          "height_m": 25.0,
+          "pitch_deg": -80.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": -2.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "E_m2 h=25 m pitch=-80 deg FOV=69 deg shift_right=-2 m (aimed)",
+          "side": "right"
+        },
+        "location": [
+          148.19102377352226,
+          -55.543874639488685,
+          25.038604736328125
+        ],
+        "rotation": [
+          -84.49784660050132,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -84.49784660050132,
+        "yaw_deg": -0.052581787109375,
+        "roll_deg": 0.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": -2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.5991972771279,
+          -55.54608468188822,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2/paper_frames/E_m2_005010.png"
+    },
+    "E_op_m2": {
+      "definition": {
+        "tag": "E_op_m2",
+        "height_m": 25.0,
+        "pitch_deg": -80.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": -2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "E_op_m2_op h=25 m pitch=-80 deg FOV=69 deg shift_right=-2 m (aimed)",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2",
+      "frame": 5010,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "E_op_m2",
+        "nominal": {
+          "tag": "E_op_m2",
+          "height_m": 25.0,
+          "pitch_deg": -80.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": -2.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "E_op_m2_op h=25 m pitch=-80 deg FOV=69 deg shift_right=-2 m (aimed)",
+          "side": "opposite"
+        },
+        "location": [
+          157.00736913047803,
+          -55.55196583050222,
+          25.038604736328125
+        ],
+        "rotation": [
+          -75.62308249899836,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -75.62308249899836,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": -2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919731131177,
+          -55.54608488737141,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2/paper_frames/E_op_m2_005010.png"
+    },
+    "E_p2": {
+      "definition": {
+        "tag": "E_p2",
+        "height_m": 25.0,
+        "pitch_deg": -80.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": 2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "E_p2 h=25 m pitch=-80 deg FOV=69 deg shift_right=+2 m (aimed)",
+        "side": "right"
+      },
+      "run_id": "fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2",
+      "frame": 5010,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "E_p2",
+        "nominal": {
+          "tag": "E_p2",
+          "height_m": 25.0,
+          "pitch_deg": -80.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": 2.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "E_p2 h=25 m pitch=-80 deg FOV=69 deg shift_right=+2 m (aimed)",
+          "side": "right"
+        },
+        "location": [
+          144.19102544245231,
+          -55.540203645529154,
+          25.038604736328125
+        ],
+        "rotation": [
+          -75.62308249899836,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -75.62308249899836,
+        "yaw_deg": -0.052581787109375,
+        "roll_deg": 0.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": 2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919726161857,
+          -55.546084588659966,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2/paper_frames/E_p2_005010.png"
+    },
+    "E_op_p2": {
+      "definition": {
+        "tag": "E_op_p2",
+        "height_m": 25.0,
+        "pitch_deg": -80.0,
+        "fov_h_deg": 69.0,
+        "shift_right_m": 2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "E_op_p2_op h=25 m pitch=-80 deg FOV=69 deg shift_right=+2 m (aimed)",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2",
+      "frame": 5010,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "E_op_p2",
+        "nominal": {
+          "tag": "E_op_p2",
+          "height_m": 25.0,
+          "pitch_deg": -80.0,
+          "fov_h_deg": 69.0,
+          "shift_right_m": 2.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "E_op_p2_op h=25 m pitch=-80 deg FOV=69 deg shift_right=+2 m (aimed)",
+          "side": "opposite"
+        },
+        "location": [
+          153.00737079940808,
+          -55.54829483654269,
+          25.038604736328125
+        ],
+        "rotation": [
+          -84.49784660050132,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -84.49784660050132,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 69.0,
+        "camera_height_m": 25.0,
+        "shift_right_m": 2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2793.6173350510944,
+          "fy": 2793.6173350510944,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919729580244,
+          -55.546084794143155,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b04_E_m2_E_op_m2_E_p2_E_op_p2/paper_frames/E_op_p2_005010.png"
+    },
+    "F_op": {
+      "definition": {
+        "tag": "F_op",
+        "height_m": 20.0,
+        "pitch_deg": -75.0,
+        "fov_h_deg": 82.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "opposite_side",
+        "label": "F_op h=20 m pitch=-75 deg FOV=82 deg opposite side",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b00_E_op_F_op",
+      "frame": 5246,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "F_op",
+        "nominal": {
+          "tag": "F_op",
+          "height_m": 20.0,
+          "pitch_deg": -75.0,
+          "fov_h_deg": 82.0,
+          "shift_right_m": 0.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "opposite_side",
+          "label": "F_op h=20 m pitch=-75 deg FOV=82 deg opposite side",
+          "side": "opposite"
+        },
+        "location": [
+          155.95817887836677,
+          -55.55100281244789,
+          20.038604736328125
+        ],
+        "rotation": [
+          -75.0,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -75.0,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 82.0,
+        "camera_height_m": 20.0,
+        "shift_right_m": 0.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "opposite_side",
+        "intrinsics": {
+          "fx": 2208.707341864338,
+          "fy": 2208.707341864338,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919728646517,
+          -55.54608473801568,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b00_E_op_F_op/paper_frames/F_op_005246.png"
+    },
+    "F_m4": {
+      "definition": {
+        "tag": "F_m4",
+        "height_m": 20.0,
+        "pitch_deg": -75.0,
+        "fov_h_deg": 82.0,
+        "shift_right_m": -4.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "F_m4 h=20 m pitch=-75 deg FOV=82 deg shift_right=-4 m (aimed)",
+        "side": "right"
+      },
+      "run_id": "fig1a_en_v2_b00_F_m2_F_m4_F_op_p2_F_op_p4",
+      "frame": 5029,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "F_m4",
+        "nominal": {
+          "tag": "F_m4",
+          "height_m": 20.0,
+          "pitch_deg": -75.0,
+          "fov_h_deg": 82.0,
+          "shift_right_m": -4.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "F_m4 h=20 m pitch=-75 deg FOV=82 deg shift_right=-4 m (aimed)",
+          "side": "right"
+        },
+        "location": [
+          149.24021400485498,
+          -55.54483753264084,
+          20.038604736328125
+        ],
+        "rotation": [
+          -86.11277326638276,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -86.11277326638276,
+        "yaw_deg": -0.052581787109375,
+        "roll_deg": 0.0,
+        "fov_horizontal_deg": 82.0,
+        "camera_height_m": 20.0,
+        "shift_right_m": -4.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2208.707341864338,
+          "fy": 2208.707341864338,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919728119596,
+          -55.546084706341766,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b00_F_m2_F_m4_F_op_p2_F_op_p4/paper_frames/F_m4_005029.png"
+    },
+    "F_m2": {
+      "definition": {
+        "tag": "F_m2",
+        "height_m": 20.0,
+        "pitch_deg": -75.0,
+        "fov_h_deg": 82.0,
+        "shift_right_m": -2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "F_m2 h=20 m pitch=-75 deg FOV=82 deg shift_right=-2 m (aimed)",
+        "side": "right"
+      },
+      "run_id": "fig1a_en_v2_b00_F_m2_F_m4_F_op_p2_F_op_p4",
+      "frame": 5029,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "F_m2",
+        "nominal": {
+          "tag": "F_m2",
+          "height_m": 20.0,
+          "pitch_deg": -75.0,
+          "fov_h_deg": 82.0,
+          "shift_right_m": -2.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "F_m2 h=20 m pitch=-75 deg FOV=82 deg shift_right=-2 m (aimed)",
+          "side": "right"
+        },
+        "location": [
+          147.24021483932,
+          -55.543002035661075,
+          20.038604736328125
+        ],
+        "rotation": [
+          -80.46619541784811,
+          -0.052581787109375,
+          0.0
+        ],
+        "pitch_deg": -80.46619541784811,
+        "yaw_deg": -0.052581787109375,
+        "roll_deg": 0.0,
+        "fov_horizontal_deg": 82.0,
+        "camera_height_m": 20.0,
+        "shift_right_m": -2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2208.707341864338,
+          "fy": 2208.707341864338,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.5991972734413,
+          -55.54608465972764,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b00_F_m2_F_m4_F_op_p2_F_op_p4/paper_frames/F_m2_005029.png"
+    },
+    "F_op_p2": {
+      "definition": {
+        "tag": "F_op_p2",
+        "height_m": 20.0,
+        "pitch_deg": -75.0,
+        "fov_h_deg": 82.0,
+        "shift_right_m": 2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "F_op_p2_op h=20 m pitch=-75 deg FOV=82 deg shift_right=+2 m (aimed)",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b00_F_m2_F_m4_F_op_p2_F_op_p4",
+      "frame": 5029,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "F_op_p2",
+        "nominal": {
+          "tag": "F_op_p2",
+          "height_m": 20.0,
+          "pitch_deg": -75.0,
+          "fov_h_deg": 82.0,
+          "shift_right_m": 2.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "F_op_p2_op h=20 m pitch=-75 deg FOV=82 deg shift_right=+2 m (aimed)",
+          "side": "opposite"
+        },
+        "location": [
+          153.95817973361034,
+          -55.5491674403703,
+          20.038604736328125
+        ],
+        "rotation": [
+          -80.46619541784811,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -80.46619541784811,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 82.0,
+        "camera_height_m": 20.0,
+        "shift_right_m": 2.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2208.707341864338,
+          "fy": 2208.707341864338,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919729948905,
+          -55.54608481630373,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b00_F_m2_F_m4_F_op_p2_F_op_p4/paper_frames/F_op_p2_005029.png"
+    },
+    "F_op_p4": {
+      "definition": {
+        "tag": "F_op_p4",
+        "height_m": 20.0,
+        "pitch_deg": -75.0,
+        "fov_h_deg": 82.0,
+        "shift_right_m": 4.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "label": "F_op_p4_op h=20 m pitch=-75 deg FOV=82 deg shift_right=+4 m (aimed)",
+        "side": "opposite"
+      },
+      "run_id": "fig1a_en_v2_b00_F_m2_F_m4_F_op_p2_F_op_p4",
+      "frame": 5029,
+      "handover_time_s": 5.15000007674098,
+      "summary_keys": {
+        "t_handover_s": 5.15000007674098,
+        "d_at_handover_m": 22.4286,
+        "v_at_handover_mps": 7.4867,
+        "termination_reason": "safe_pass"
+      },
+      "comparison_to_reference": {
+        "handover_time_s": {
+          "vis": 5.15000007674098,
+          "orig": 5.15000007674098,
+          "diff": 0.0
+        },
+        "handover_distance_m": {
+          "vis": 22.4286,
+          "orig": 22.4286,
+          "diff": 0.0
+        },
+        "handover_speed_mps": {
+          "vis": 7.4867,
+          "orig": 7.4867,
+          "diff": 0.0
+        },
+        "release_time_s": {
+          "vis": 5.700000084936619,
+          "orig": 5.700000084936619,
+          "diff": 0.0
+        },
+        "conflict_point_time_s": {
+          "vis": 7.550000112503767,
+          "orig": 7.550000112503767,
+          "diff": 0.0
+        },
+        "handover_yaw_deg": {
+          "vis": 90.257,
+          "orig": 90.257,
+          "diff": 0.0
+        }
+      },
+      "camera": {
+        "tag": "F_op_p4",
+        "nominal": {
+          "tag": "F_op_p4",
+          "height_m": 20.0,
+          "pitch_deg": -75.0,
+          "fov_h_deg": 82.0,
+          "shift_right_m": 4.0,
+          "shift_forward_m": 0.0,
+          "aim_mode": "aim_road",
+          "label": "F_op_p4_op h=20 m pitch=-75 deg FOV=82 deg shift_right=+4 m (aimed)",
+          "side": "opposite"
+        },
+        "location": [
+          151.95818056807536,
+          -55.54733194339053,
+          20.038604736328125
+        ],
+        "rotation": [
+          -86.11277326638276,
+          179.94741821289062,
+          180.0
+        ],
+        "pitch_deg": -86.11277326638276,
+        "yaw_deg": 179.94741821289062,
+        "roll_deg": 180.0,
+        "fov_horizontal_deg": 82.0,
+        "camera_height_m": 20.0,
+        "shift_right_m": 4.0,
+        "shift_forward_m": 0.0,
+        "aim_mode": "aim_road",
+        "intrinsics": {
+          "fx": 2208.707341864338,
+          "fy": 2208.707341864338,
+          "cx": 1920.0,
+          "cy": 1080.0,
+          "width": 3840,
+          "height": 2160
+        },
+        "optical_axis_ground_point": [
+          150.59919729173438,
+          -55.54608476968961,
+          0.038604736328125
+        ],
+        "target_center": [
+          150.59919728646517,
+          -55.546084738015686,
+          0.038604736328125
+        ]
+      },
+      "raw_source": "/home/lab2439/Work/XXL/paper_figures_runs/fig1a_en_v2/fig1a_en_v2_b00_F_m2_F_m4_F_op_p2_F_op_p4/paper_frames/F_op_p4_005029.png"
+    }
+  },
+  "scenario_restore": {
+    "frozen_sha_before": "ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b",
+    "frozen_sha_after": "ce96114ff8c676e87a414c9235f5456f900dc71eafcf802cf89f85504cce499b",
+    "restored_exactly": true
+  }
+}

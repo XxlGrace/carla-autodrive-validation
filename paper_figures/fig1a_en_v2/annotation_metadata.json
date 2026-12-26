@@ -1,0 +1,409 @@
+{
+  "generated_at": "2026-12-26T23:42:28",
+  "source_raw": "/home/lab2439/Work/XXL/repo/carla-autodrive-validation/paper_figures/fig1a_en_v2/raw_handover.png",
+  "source_raw_sha256": "f0e236640445d355a88c87eac29d127fb8c0f87ac3b665e34fe9aa6e8468a069",
+  "scenario_metadata": "/home/lab2439/Work/XXL/repo/carla-autodrive-validation/paper_figures/fig1a_en_v2/scene_metadata.json",
+  "selected_candidate": "E_op_m2",
+  "camera": {
+    "tag": "E_op_m2",
+    "nominal": {
+      "tag": "E_op_m2",
+      "height_m": 25.0,
+      "pitch_deg": -80.0,
+      "fov_h_deg": 69.0,
+      "shift_right_m": -2.0,
+      "shift_forward_m": 0.0,
+      "aim_mode": "aim_road",
+      "label": "E_op_m2_op h=25 m pitch=-80 deg FOV=69 deg shift_right=-2 m (aimed)",
+      "side": "opposite"
+    },
+    "location": [
+      157.00736913047803,
+      -55.55196583050222,
+      25.038604736328125
+    ],
+    "rotation": [
+      -75.62308249899836,
+      179.94741821289062,
+      180.0
+    ],
+    "pitch_deg": -75.62308249899836,
+    "yaw_deg": 179.94741821289062,
+    "roll_deg": 180.0,
+    "fov_horizontal_deg": 69.0,
+    "camera_height_m": 25.0,
+    "shift_right_m": -2.0,
+    "shift_forward_m": 0.0,
+    "aim_mode": "aim_road",
+    "intrinsics": {
+      "fx": 2793.6173350510944,
+      "fy": 2793.6173350510944,
+      "cx": 1920.0,
+      "cy": 1080.0,
+      "width": 3840,
+      "height": 2160
+    },
+    "road_forward": [
+      0.000917748489882797,
+      0.9999995827674866,
+      0.0
+    ],
+    "road_right": [
+      -0.9999995827674866,
+      0.000917748489882797,
+      -0.0
+    ],
+    "crossing_location": [
+      151.48106384277344,
+      -43.10520553588867,
+      0.038604736328125
+    ],
+    "crossing_yaw_deg": 89.94741821289062,
+    "conflict_point_P": [
+      149.73106457293034,
+      -43.10359947603138,
+      0.038604736328125
+    ],
+    "camera_center_xy": [
+      150.59919728646517,
+      -55.546084738015686
+    ],
+    "reference_handover_ego_xy": [
+      151.46733,
+      -67.98857
+    ],
+    "optical_axis_ground_point": [
+      150.59919731131177,
+      -55.54608488737141,
+      0.038604736328125
+    ],
+    "target_center": [
+      150.59919728646517,
+      -55.546084738015686
+    ],
+    "camera_yaw_rule": "road-aligned yaw (crossing waypoint yaw - 90 deg); aim_center recomputes yaw/pitch toward target center",
+    "center_basis": "midpoint of selected reference handover ego position and conflict point"
+  },
+  "versions": {
+    "fig1a_en.pdf": {
+      "distance_label": "$d_0$",
+      "distance_value": null
+    },
+    "fig1a_en_distance.pdf": {
+      "distance_label": "$d_0 = 22.43\\ \\mathrm{m}$",
+      "distance_value_m": 22.4286
+    },
+    "fig1a_print_preview.pdf": {
+      "width_mm": 85.0,
+      "distance_label": "$d_0$"
+    }
+  },
+  "annotations": {
+    "conflict_line": {
+      "label": "Conflict line",
+      "color": "#C62828",
+      "linestyle": "dashed",
+      "through_world": [
+        149.73106457293034,
+        -43.10359947603138,
+        0.038604736328125
+      ],
+      "endpoint_a_world": [
+        156.68106167316438,
+        -43.109977828036065,
+        0.038604736328125
+      ],
+      "endpoint_b_world": [
+        145.78106622099875,
+        -43.09997436949634,
+        0.038604736328125
+      ],
+      "endpoint_a_px": [
+        3350.286386710718,
+        404.0003547407026
+      ],
+      "endpoint_b_px": [
+        3206.9545434321167,
+        1563.9189484286453
+      ],
+      "label_anchor_world": [
+        156.02757450010392,
+        -46.90937970603409,
+        0.038604736328125
+      ],
+      "label_pixel": [
+        2906.8868822707213,
+        480.3662419884656
+      ],
+      "ha": "right"
+    },
+    "conflict_point_P": {
+      "label": "$P$",
+      "world": [
+        149.73106457293034,
+        -43.10359947603138,
+        0.038604736328125
+      ],
+      "pixel": [
+        3255.4519528407327,
+        1171.4517504075584
+      ],
+      "radius_px": 29.010920429946434,
+      "color": "#C62828",
+      "label_pixel": [
+        3189.243810501135,
+        1113.4039463405165
+      ],
+      "ha": "center",
+      "va": "center"
+    },
+    "ego": {
+      "label": "Ego vehicle",
+      "color": "#1657B0",
+      "target_world": [
+        151.46735795694417,
+        -67.99486163333317,
+        1.3417561165988445
+      ],
+      "target_pixel": [
+        490.5520256479008,
+        1019.3141292304699
+      ],
+      "label_anchor_world": [
+        155.31446544285586,
+        -71.14839365073679,
+        0.038604736328125
+      ],
+      "label_pixel": [
+        151.10359490344308,
+        560.4360651902014
+      ],
+      "ha": "left"
+    },
+    "v_e": {
+      "label": "$v_e$",
+      "color": "#1657B0",
+      "meaning": "target ego speed 7.5 m/s",
+      "start_world": [
+        151.47043241438527,
+        -64.64486303106209,
+        0.038604736328125
+      ],
+      "end_world": [
+        151.4733692095529,
+        -61.44486436620613,
+        0.038604736328125
+      ],
+      "start_pixel": [
+        926.782721836969,
+        986.9836892874214
+      ],
+      "end_pixel": [
+        1276.1236886912052,
+        986.9836813341959
+      ],
+      "label_pixel": [
+        1095.6944368333016,
+        909.6534405610187
+      ]
+    },
+    "occluder": {
+      "label": "Parked\noccluding vehicle",
+      "color": "#252525",
+      "target_world": [
+        148.72764465032398,
+        -46.662312613996704,
+        1.6692960113286972
+      ],
+      "target_pixel": [
+        2924.766711071393,
+        1331.7828460614598
+      ],
+      "label_anchor_world": [
+        152.27190724108678,
+        -52.915568013432576,
+        0.038604736328125
+      ],
+      "label_pixel": [
+        2209.560090747691,
+        902.0002290365046
+      ],
+      "ha": "left"
+    },
+    "walker_start": {
+      "label": "Pedestrian\nstarting position",
+      "color": "#D97706",
+      "world": [
+        147.48104858398438,
+        -43.119773864746094,
+        0.9901047348976135
+      ],
+      "pixel": [
+        3272.357328354502,
+        1435.7173669535666
+      ],
+      "circle_radius_px": 84.56277340966965,
+      "circle_radius_world_m": 0.828,
+      "label_anchor_world": [
+        144.92678211744933,
+        -47.76743166596571,
+        0.038604736328125
+      ],
+      "label_pixel": [
+        2717.8419256527122,
+        1644.6758400920635
+      ],
+      "ha": "left",
+      "va": "top"
+    },
+    "v_p": {
+      "label": "$v_p$",
+      "color": "#D97706",
+      "meaning": "preset pedestrian speed 1.5 m/s direction",
+      "start_world": [
+        147.93161731027058,
+        -42.500274123121606,
+        1.0401047348976136
+      ],
+      "end_world": [
+        150.5316157053338,
+        -42.50316301022723,
+        1.0401047348976136
+      ],
+      "start_pixel": [
+        3348.7551220910455,
+        1391.562470540714
+      ],
+      "end_pixel": [
+        3385.8045841791372,
+        1116.6070001245407
+      ],
+      "label_pixel": [
+        3443.389608023388,
+        1170.5866903506017
+      ]
+    },
+    "d0": {
+      "label": "$d_0$",
+      "color": "#252525",
+      "value_m": 22.4286,
+      "ego_front_longitudinal_world": [
+        153.5104791736666,
+        -65.53567756235178,
+        0.038604736328125
+      ],
+      "conflict_line_end_world": [
+        153.53106298744677,
+        -43.10708692029293,
+        0.038604736328125
+      ],
+      "start_pixel": [
+        807.711544348813,
+        764.92254461767
+      ],
+      "end_pixel": [
+        3305.6870202372475,
+        764.9224865989281
+      ],
+      "ego_front_ground_world": [
+        151.46960294488807,
+        -65.54867181991811,
+        0.038604736328125
+      ],
+      "ego_front_ground_pixel": [
+        828.1147319640577,
+        986.9836915337337
+      ],
+      "arrow_world_start": [
+        153.5104791736666,
+        -65.53567756235178,
+        0.038604736328125
+      ],
+      "arrow_world_end": [
+        153.53106298744677,
+        -43.10708692029293,
+        0.038604736328125
+      ],
+      "label_pixel": [
+        2614.1561212581278,
+        635.796031111727
+      ],
+      "lat_offset_m": -2.05,
+      "text": "d0"
+    }
+  },
+  "fonts": {
+    "label": "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+    "math": "STIX (mathtext)"
+  },
+  "font_sizes_pt": {
+    "label": 8.0,
+    "math": 9.3,
+    "d0": 8.2
+  },
+  "styles": {
+    "blue": "#1657B0",
+    "orange": "#D97706",
+    "red": "#C62828",
+    "dark": "#252525",
+    "black": "#252525"
+  },
+  "paper_column_width_mm": 85.0,
+  "vector_objects_note": "Text, leader lines, arrows, hollow circle, filled P and dashed lines are matplotlib vector patches/text; only the underlying raw screenshot is raster.",
+  "outputs": [
+    "fig1a_en.pdf",
+    "fig1a_en.png",
+    "fig1a_en_distance.pdf",
+    "fig1a_en_distance.png",
+    "fig1a_print_preview.pdf",
+    "fig1a_print_preview.png"
+  ],
+  "annotations_distance_variant": {
+    "label": "$d_0 = 22.43\\ \\mathrm{m}$",
+    "color": "#252525",
+    "value_m": 22.4286,
+    "ego_front_longitudinal_world": [
+      153.5104791736666,
+      -65.53567756235178,
+      0.038604736328125
+    ],
+    "conflict_line_end_world": [
+      153.53106298744677,
+      -43.10708692029293,
+      0.038604736328125
+    ],
+    "start_pixel": [
+      807.711544348813,
+      764.92254461767
+    ],
+    "end_pixel": [
+      3305.6870202372475,
+      764.9224865989281
+    ],
+    "ego_front_ground_world": [
+      151.46960294488807,
+      -65.54867181991811,
+      0.038604736328125
+    ],
+    "ego_front_ground_pixel": [
+      828.1147319640577,
+      986.9836915337337
+    ],
+    "arrow_world_start": [
+      153.5104791736666,
+      -65.53567756235178,
+      0.038604736328125
+    ],
+    "arrow_world_end": [
+      153.53106298744677,
+      -43.10708692029293,
+      0.038604736328125
+    ],
+    "label_pixel": [
+      2614.1561212581278,
+      635.796031111727
+    ],
+    "lat_offset_m": -2.05,
+    "text": "d0 = 22.43 m"
+  }
+}
