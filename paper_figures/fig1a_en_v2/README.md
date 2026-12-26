@@ -93,6 +93,7 @@ trajectories/candidates remain on the server (`/home/lab2439/Work/XXL/paper_figu
 - Version B `fig1a_en_distance.pdf` labels `$d_0 = 22.43\\ \\mathrm{m}$`; the
   measured reproduction value is 22.4286 m, which rounds to 22.43 m.
 - Palette: blue `#1657B0`, orange `#D97706`, red `#C62828`, dark gray `#252525`.
+- Annotation polish (same raw frame, camera, scene and geometry): the Parked occluding vehicle and Ego vehicle leaders start below their complete text bounding boxes (never through letters); Conflict line sits near the upper end of the dashed line; d0 is near the middle of the dimension line, clear of the upper background vehicle and separated from Conflict line; v_p is shifted right of the arrowhead; the pedestrian-start circle linewidths are 0.78 pt (orange) / 1.35 pt (white halo); text white stroke is 1.22 pt (about 28% thinner than the previous 1.7 pt). All physical anchors (P, conflict-line endpoints, v_e/v_p arrow endpoints, d0 endpoints and ego-front reference) are byte-for-byte unchanged in `annotation_metadata.json`.
 - Fonts: labels use Liberation Sans (Arial-metric-compatible; Arial/Helvetica are
   not installed on the capture server), math uses STIX mathtext (Times-like).
   Label size 8.0 pt, math 9.3 pt, d0 8.2 pt at 85 mm final column width.

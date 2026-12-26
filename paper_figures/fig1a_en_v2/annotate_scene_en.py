@@ -119,12 +119,28 @@ def arrow(ax, p0, p1, color, lw=1.0, style="-|>", mutation=8.5, zorder=11, halo=
 
 
 def add_text(ax, x, y, s, color, size, fp, ha="center", va="center",
-             rotation=0.0, stroke=1.7, zorder=13, linespacing=1.08):
+             rotation=0.0, stroke=1.22, zorder=13, linespacing=1.08):
     t = ax.text(x, y, s, color=color, fontsize=size, ha=ha, va=va,
                 fontproperties=fp, rotation=rotation, zorder=zorder,
                 linespacing=linespacing,
                 path_effects=[pe.withStroke(linewidth=stroke, foreground="white", alpha=0.92)])
     return t
+
+
+def text_bbox_data(ax, text_artist):
+    """Return (x0, x1, y0, y1) of a text artist in image pixel coordinates (y down)."""
+    fig = ax.figure
+    try:
+        renderer = fig.canvas.get_renderer()
+    except Exception:
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+    bb = text_artist.get_window_extent(renderer=renderer)
+    inv = ax.transData.inverted()
+    pts = inv.transform([[bb.x0, bb.y0], [bb.x1, bb.y0],
+                         [bb.x0, bb.y1], [bb.x1, bb.y1]])
+    xs = pts[:, 0]; ys = pts[:, 1]
+    return float(xs.min()), float(xs.max()), float(ys.min()), float(ys.max())
 
 
 def build_annotations(meta, include_distance=False, d0_round=2):
@@ -152,6 +168,8 @@ def build_annotations(meta, include_distance=False, d0_round=2):
         "fonts": {"label": font_label_path or "DejaVu Sans", "math": "STIX (mathtext)"},
         "styles": {"blue": BLUE, "orange": ORANGE, "red": RED, "dark": DARK, "black": BLACK},
         "font_sizes_pt": {"label": fs_label, "math": fs_math, "d0": fs_d0},
+        "text_stroke_pt": 1.22,
+        "walker_circle_linewidth_pt": {"white_halo": 1.35, "orange": 0.78},
         "distance_d0_m": d0_m, "include_distance_value": bool(include_distance),
         "annotations": {},
     }
@@ -165,16 +183,18 @@ def build_annotations(meta, include_distance=False, d0_round=2):
     ax_plot(ax_cl := plt.gca(), [pa[0], pb[0]], [pa[1], pb[1]], RED, lw=lw,
             ls=(0, (4.2, 2.4)), zorder=4)
     # English label for the conflict line, placed near its upper end in open road.
-    cl_label_world = [cross[i] + right[i] * (-4.55) + fwd[i] * (-3.8) for i in range(3)]
+    cl_label_world = [cross[i] + right[i] * (-4.70) + fwd[i] * (-0.70) for i in range(3)]
     cll = project(meta, cl_label_world)
-    add_text(plt.gca(), cll[0], cll[1], "Conflict line", RED, fs_label, font_label,
-             ha="right", va="center")
+    cl_text = add_text(plt.gca(), cll[0], cll[1], "Conflict line", RED, fs_label, font_label,
+                       ha="right", va="center")
+    cx0, cx1, cy0, cy1 = text_bbox_data(ax, cl_text)
     A["conflict_line"] = {"label": "Conflict line", "color": RED, "linestyle": "dashed",
                           "through_world": Pw,
                           "endpoint_a_world": cl_a, "endpoint_b_world": cl_b,
                           "endpoint_a_px": [pa[0], pa[1]], "endpoint_b_px": [pb[0], pb[1]],
                           "label_anchor_world": cl_label_world,
-                          "label_pixel": [cll[0], cll[1]], "ha": "right"}
+                          "label_pixel": [cll[0], cll[1]], "ha": "right",
+                          "text_bbox_pixel": [cx0, cy0, cx1, cy1]}
 
     # ---- conflict point P ----
     Pp = project(meta, Pw)
@@ -199,14 +219,18 @@ def build_annotations(meta, include_distance=False, d0_round=2):
     Ep = project(meta, ego_roof)
     ego_label_world = off(meta, [ego_c[0], ego_c[1], ground_z], -3.15, -3.85)
     El = project(meta, ego_label_world)
-    # leader from label toward ego roof
-    line_halo(plt.gca(), [El[0] + 0.0, Ep[0]], [El[1], Ep[1]], BLUE, lw=lw, zorder=9)
-    add_text(plt.gca(), El[0], El[1], "Ego vehicle", BLUE, fs_label, font_label,
-             ha="left", va="center")
+    ego_text = add_text(plt.gca(), El[0], El[1], "Ego vehicle", BLUE, fs_label, font_label,
+                        ha="left", va="center")
+    ex0, ex1, ey0, ey1 = text_bbox_data(ax, ego_text)
+    ego_leader_start = (0.40 * ex0 + 0.60 * ex1, ey1 + 12.0)
+    line_halo(plt.gca(), [ego_leader_start[0], Ep[0]], [ego_leader_start[1], Ep[1]],
+              BLUE, lw=lw, zorder=9)
     A["ego"] = {"label": "Ego vehicle", "color": BLUE,
                 "target_world": ego_roof, "target_pixel": [Ep[0], Ep[1]],
                 "label_anchor_world": ego_label_world,
-                "label_pixel": [El[0], El[1]], "ha": "left"}
+                "label_pixel": [El[0], El[1]], "ha": "left",
+                "text_bbox_pixel": [ex0, ey0, ex1, ey1],
+                "leader_start_pixel": [ego_leader_start[0], ego_leader_start[1]]}
 
     # ---- v_e arrow (target speed along road forward, placed ahead of ego) ----
     ve_w0 = off(meta, [ego_c[0], ego_c[1], ground_z], 3.35, 0.0)
@@ -229,13 +253,18 @@ def build_annotations(meta, include_distance=False, d0_round=2):
     Op = project(meta, occ_roof)
     occ_label_world = off(meta, [occ_c[0], occ_c[1], ground_z], -6.25, -3.55)
     Ol = project(meta, occ_label_world)
-    line_halo(plt.gca(), [Ol[0] + 0.0, Op[0]], [Ol[1], Op[1]], DARK, lw=lw, zorder=9)
-    add_text(plt.gca(), Ol[0], Ol[1], "Parked\noccluding vehicle", DARK,
-             fs_label, font_label, ha="left", va="center")
+    occ_text = add_text(plt.gca(), Ol[0], Ol[1], "Parked\noccluding vehicle", DARK,
+                        fs_label, font_label, ha="left", va="center")
+    ox0, ox1, oy0, oy1 = text_bbox_data(ax, occ_text)
+    occ_leader_start = (0.50 * ox0 + 0.50 * ox1, oy1 + 12.0)
+    line_halo(plt.gca(), [occ_leader_start[0], Op[0]],
+              [occ_leader_start[1], Op[1]], DARK, lw=lw, zorder=9)
     A["occluder"] = {"label": "Parked\noccluding vehicle", "color": DARK,
                      "target_world": occ_roof, "target_pixel": [Op[0], Op[1]],
                      "label_anchor_world": occ_label_world,
-                     "label_pixel": [Ol[0], Ol[1]], "ha": "left"}
+                     "label_pixel": [Ol[0], Ol[1]], "ha": "left",
+                     "text_bbox_pixel": [ox0, oy0, ox1, oy1],
+                     "leader_start_pixel": [occ_leader_start[0], occ_leader_start[1]]}
 
     # ---- pedestrian starting position ----
     walker = ho["walker"]
@@ -244,23 +273,30 @@ def build_annotations(meta, include_distance=False, d0_round=2):
     W_right = project(meta, [wk_loc[0] + right[0] * 0.72, wk_loc[1] + right[1] * 0.72, wk_loc[2]])
     r_w = max(10.0, math.hypot(W_right[0] - Wp[0], W_right[1] - Wp[1])) * 1.15
     ax.add_patch(Circle((Wp[0], Wp[1]), r_w * 1.05, fill=False, edgecolor="white",
-                        lw=2.0, alpha=0.9, zorder=9))
+                        lw=1.35, alpha=0.9, zorder=9))
     ax.add_patch(Circle((Wp[0], Wp[1]), r_w, fill=False, edgecolor=ORANGE,
-                        lw=1.15, zorder=10))
+                        lw=0.78, zorder=10))
     # label to lower-right of pedestrian in clean sidewalk/grass area
     wk_label_world = off(meta, [wk_loc[0], wk_loc[1], ground_z], -4.65, 2.55)
     Wl = project(meta, wk_label_world)
-    # leader from circle lower-right edge to label
-    line_halo(plt.gca(), [Wp[0], Wl[0] - 0.0], [Wp[1] + r_w, Wl[1] - 0.02 * r_w], ORANGE,
-              lw=lw, zorder=9)
-    add_text(plt.gca(), Wl[0], Wl[1], "Pedestrian\nstarting position", ORANGE,
-             fs_label, font_label, ha="left", va="top")
+    wk_text = add_text(plt.gca(), Wl[0], Wl[1], "Pedestrian\nstarting position", ORANGE,
+                       fs_label, font_label, ha="left", va="top")
+    wx0, wx1, wy0, wy1 = text_bbox_data(ax, wk_text)
+    wk_leader_end = (wx0 + 6.0, wy0 - 10.0)
+    vx, vy = wk_leader_end[0] - Wp[0], wk_leader_end[1] - Wp[1]
+    vn = math.hypot(vx, vy) or 1.0
+    wk_leader_start = (Wp[0] + vx / vn * (r_w + 6.0), Wp[1] + vy / vn * (r_w + 6.0))
+    line_halo(plt.gca(), [wk_leader_start[0], wk_leader_end[0]],
+              [wk_leader_start[1], wk_leader_end[1]], ORANGE, lw=lw, zorder=9)
     A["walker_start"] = {"label": "Pedestrian\nstarting position", "color": ORANGE,
                          "world": [wk_loc[0], wk_loc[1], wk_loc[2]],
                          "pixel": [Wp[0], Wp[1]], "circle_radius_px": r_w,
                          "circle_radius_world_m": 0.72 * 1.15,
                          "label_anchor_world": wk_label_world,
-                         "label_pixel": [Wl[0], Wl[1]], "ha": "left", "va": "top"}
+                         "label_pixel": [Wl[0], Wl[1]], "ha": "left", "va": "top",
+                         "text_bbox_pixel": [wx0, wy0, wx1, wy1],
+                         "leader_start_pixel": [wk_leader_start[0], wk_leader_start[1]],
+                         "leader_end_pixel": [wk_leader_end[0], wk_leader_end[1]]}
 
     # ---- v_p arrow (planned crossing direction; clip space) ----
     ws = geom["walker"]["start"]; we = geom["walker"]["end"]
@@ -274,8 +310,8 @@ def build_annotations(meta, include_distance=False, d0_round=2):
              wk_loc[1] + uy * 3.05 + fwd[1] * vp_fwd_off, wk_loc[2] + 0.05]
     vp0, vp1 = project(meta, vp_w0), project(meta, vp_w1)
     arrow(plt.gca(), (vp0[0], vp0[1]), (vp1[0], vp1[1]), ORANGE, lw=1.15, zorder=11)
-    vp_label_world = [wk_loc[0] + ux * 2.55 + fwd[0] * (vp_fwd_off + 0.58),
-                      wk_loc[1] + uy * 2.55 + fwd[1] * (vp_fwd_off + 0.58),
+    vp_label_world = [wk_loc[0] + ux * 2.55 + fwd[0] * (vp_fwd_off + 1.00),
+                      wk_loc[1] + uy * 2.55 + fwd[1] * (vp_fwd_off + 1.00),
                       wk_loc[2] + 0.05]
     vpl = project(meta, vp_label_world)
     add_text(plt.gca(), vpl[0], vpl[1], "$v_p$", ORANGE, fs_math, font_math,
@@ -306,15 +342,16 @@ def build_annotations(meta, include_distance=False, d0_round=2):
     # double-headed arrow
     arrow(plt.gca(), (pf[0], pf[1]), (pc[0], pc[1]), BLACK, lw=1.0,
           style="<|-|>", mutation=8.2, zorder=10, halo=True)
-    d0_frac = 0.72
+    d0_frac = 0.66
     d0_mid_world = off(meta,
         [p_front[0] + d0_frac * (p_conf[0] - p_front[0]),
          p_front[1] + d0_frac * (p_conf[1] - p_front[1]), ground_z],
-        0.0, -1.15)
+        0.0, -0.95)
     d0m = project(meta, d0_mid_world)
     d0_text = ("$d_0 = %.2f\\ \\mathrm{m}$" % d0_m) if include_distance else "$d_0$"
-    add_text(plt.gca(), d0m[0], d0m[1], d0_text, BLACK, fs_d0, font_math,
-             ha="center", va="center")
+    d0_artist = add_text(plt.gca(), d0m[0], d0m[1], d0_text, BLACK, fs_d0, font_math,
+                         ha="center", va="center")
+    dx0, dx1, dy0, dy1 = text_bbox_data(ax, d0_artist)
     A["d0"] = {"label": d0_text, "color": BLACK,
                "value_m": d0_m, "ego_front_longitudinal_world": p_front,
                "conflict_line_end_world": p_conf,
@@ -322,6 +359,7 @@ def build_annotations(meta, include_distance=False, d0_round=2):
                "ego_front_ground_world": eg_front, "ego_front_ground_pixel": [efp[0], efp[1]],
                "arrow_world_start": p_front, "arrow_world_end": p_conf,
                "label_pixel": [d0m[0], d0m[1]], "lat_offset_m": lat_d0,
+               "text_bbox_pixel": [dx0, dy0, dx1, dy1],
                "text": ("d0 = %.2f m" % d0_m) if include_distance else "d0"}
     return ann
 
@@ -347,7 +385,8 @@ def render(meta, raw_path, out_pdf, out_png, include_distance, fig_width_mm=85.0
     ax.set_xlim(0, W); ax.set_ylim(H, 0); ax.axis("off")
     ann = build_annotations(meta, include_distance=include_distance)
     fig.savefig(out_pdf, format="pdf", bbox_inches=None, pad_inches=0)
-    fig.savefig(out_png, format="png", dpi=dpi, bbox_inches=None, pad_inches=0)
+    if out_png:
+        fig.savefig(out_png, format="png", dpi=dpi, bbox_inches=None, pad_inches=0)
     plt.close(fig)
     return ann
 
@@ -374,7 +413,7 @@ def main():
                    outdir / "fig1a_en_distance.png", include_distance=True,
                    fig_width_mm=85.0, dpi=600)
     # print preview at exact 85 mm column width (same vector figure, dedicated file)
-    render(meta, raw, outdir / "fig1a_print_preview.pdf", outdir / "fig1a_print_preview.png",
+    render(meta, raw, outdir / "fig1a_print_preview.pdf", None,
            include_distance=False, fig_width_mm=85.0, dpi=600)
     ann = {
         "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
@@ -395,7 +434,7 @@ def main():
         "paper_column_width_mm": 85.0,
         "vector_objects_note": "Text, leader lines, arrows, hollow circle, filled P and dashed lines are matplotlib vector patches/text; only the underlying raw screenshot is raster.",
         "outputs": ["fig1a_en.pdf", "fig1a_en.png", "fig1a_en_distance.pdf",
-                    "fig1a_en_distance.png", "fig1a_print_preview.pdf", "fig1a_print_preview.png"],
+                    "fig1a_en_distance.png", "fig1a_print_preview.pdf"],
     }
     # annotation metadata for version B uses same geometry with d0 text variant
     ann["annotations_distance_variant"] = ann_b["annotations"]["d0"]
