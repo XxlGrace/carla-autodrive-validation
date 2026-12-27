@@ -1,0 +1,1 @@
+version,run_id,task,model,v_target,vp,delta_t_target,seed,handover_frame,handover_released,handover_walker_speed_mps,handover_ttc_s,before_min_ttc_s,after_min_ttc_s,before_failure_ttc,after_failure_ttc,before_joint_failure,after_joint_failure,after_min_frame,after_min_time_s,handover_is_after_min_frame

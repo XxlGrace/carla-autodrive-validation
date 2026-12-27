@@ -1,0 +1,52 @@
+{
+  "version": "v7",
+  "ledger": "/home/lab2439/Work/XXL/repo/carla-autodrive-validation/ghost_pedestrian_v7/results/run_ledger_v7.csv",
+  "valid_runs": 940,
+  "audited_runs": 940,
+  "issues": [],
+  "checks": {
+    "summary_final": 940,
+    "same_len_trace_ext": 940,
+    "row_aligned": 940,
+    "handover_row_found": 940,
+    "handover_first_interaction": 940,
+    "prev_warmup": 940,
+    "handover_t_round_match": 940,
+    "handover_state_complete": 940,
+    "before_reproduced": 940,
+    "handover_excluded_before": 940,
+    "handover_included_after": 940,
+    "window_frames_added_one": 940,
+    "window_end_same": 940,
+    "ttc_failure_label_changed": 0,
+    "joint_failure_label_changed": 0,
+    "min_ttc_changed": 0,
+    "handover_released": 0,
+    "handover_walker_speed_positive": 0,
+    "handover_ttc_finite": 0,
+    "handover_ttc_lt1": 0
+  },
+  "global_before_failures_ttc": 378,
+  "global_after_failures_ttc": 378,
+  "global_before_failures_joint": 378,
+  "global_after_failures_joint": 378,
+  "config_count": 45,
+  "changed_run_count": 0,
+  "handover_speed_mps_stats": {
+    "n_total": 940,
+    "n_gt_0p03": 0,
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0,
+    "histogram_rounded_0p1": {
+      "0.0": 940
+    }
+  },
+  "handover_ttc_stats": {
+    "n_finite": 0,
+    "n_inf": 940,
+    "n_lt1": 0,
+    "min_finite": null
+  },
+  "changed_configs": []
+}
