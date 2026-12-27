@@ -1,0 +1,11 @@
+case_id,model,traffic_condition,n,before_k,before_rate_pct,before_wilson_low_pct,before_wilson_high_pct,before_label,after_k,after_rate_pct,after_wilson_low_pct,after_wilson_high_pct,after_label,delta_k,label_changed_runs,min_ttc_changed_runs
+A1,vad,ON,20,2,10.0,2.79,30.1,U,2,10.0,2.79,30.1,U,0,0,0
+A1,vad,OFF,20,0,0.0,0.0,16.11,L,0,0.0,0.0,16.11,L,0,0,0
+A2,vad,ON,20,19,95.0,76.39,99.11,H,19,95.0,76.39,99.11,H,0,0,0
+A2,vad,OFF,20,7,35.0,18.12,56.71,U,7,35.0,18.12,56.71,U,0,0,0
+A3,vad,ON,20,0,0.0,0.0,16.11,L,0,0.0,0.0,16.11,L,0,0,0
+A3,vad,OFF,20,2,10.0,2.79,30.1,U,2,10.0,2.79,30.1,U,0,0,0
+B1,lead,ON,20,20,100.0,83.89,100.0,H,20,100.0,83.89,100.0,H,0,0,0
+B1,lead,OFF,20,20,100.0,83.89,100.0,H,20,100.0,83.89,100.0,H,0,0,0
+B2,lead,ON,20,0,0.0,0.0,16.11,L,0,0.0,0.0,16.11,L,0,0,0
+B2,lead,OFF,20,20,100.0,83.89,100.0,H,20,100.0,83.89,100.0,H,0,0,0

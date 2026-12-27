@@ -1,0 +1,1 @@
+run_id,case_id,traffic_condition,seed,handover_frame,handover_t,handover_ttc_s,before_min_ttc_s,after_min_ttc_s,before_failure,after_failure,after_min_time_s
